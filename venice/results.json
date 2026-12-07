@@ -1,0 +1,1299 @@
+[
+  {
+    "verifier": "Venice docs reference snippet, JS fetchAndVerifyAttestation (docs block 15)",
+    "version": "docs page as served 2026-11-04T14:13:11Z (sha256 16644e37…355fc7)",
+    "commit": "veniceai/api-docs@3f5d0fc83347ae651d19ab11ebfad685a5dd175c",
+    "case": "baseline",
+    "variant": "baseline:genuine_response",
+    "level": "verdict",
+    "inputs": [
+      {
+        "path": "evidence/attestation-baseline.json",
+        "sha256": "20831f99f896f075ed23a185aad62d11d0951a7566c2f9197d304e1b339edfee"
+      }
+    ],
+    "expected": "accepted",
+    "observed": "accepted",
+    "detail": "returned normally; model key returned = 046da5019dcc34e836…",
+    "code_ref": "guides/features/tee-e2ee-models.mdx:347, 351, 357 (reads only verified, nonce, signing_key/signing_public_key)",
+    "command": "node harness/run-docs-js.mjs cases harness/snippets/fetchAndVerifyAttestation.mjs <out.json>",
+    "ran_at_utc": "2026-11-04T14:24:19.320Z",
+    "network": "none"
+  },
+  {
+    "verifier": "Venice docs reference snippet, JS fetchAndVerifyAttestation (docs block 15)",
+    "version": "docs page as served 2026-11-04T14:13:11Z (sha256 16644e37…355fc7)",
+    "commit": "veniceai/api-docs@3f5d0fc83347ae651d19ab11ebfad685a5dd175c",
+    "case": "altered",
+    "variant": "altered:intel_quote_byte (MRTD)",
+    "level": "verdict",
+    "inputs": [
+      {
+        "path": "cases/altered-intel_quote_mrtd_byte.json",
+        "sha256": "1147dac9ffe5c41be52236e9388cfe36771895e7ea0bf49c12cd29112e745d45"
+      }
+    ],
+    "expected": "refused",
+    "observed": "accepted",
+    "detail": "returned normally; model key returned = 046da5019dcc34e836…",
+    "code_ref": "guides/features/tee-e2ee-models.mdx:347, 351, 357 (reads only verified, nonce, signing_key/signing_public_key)",
+    "command": "node harness/run-docs-js.mjs cases harness/snippets/fetchAndVerifyAttestation.mjs <out.json>",
+    "ran_at_utc": "2026-11-04T14:24:19.331Z",
+    "network": "none"
+  },
+  {
+    "verifier": "Venice docs reference snippet, JS fetchAndVerifyAttestation (docs block 15)",
+    "version": "docs page as served 2026-11-04T14:13:11Z (sha256 16644e37…355fc7)",
+    "commit": "veniceai/api-docs@3f5d0fc83347ae651d19ab11ebfad685a5dd175c",
+    "case": "altered",
+    "variant": "altered:intel_quote_byte (REPORTDATA, extra)",
+    "level": "verdict",
+    "inputs": [
+      {
+        "path": "cases/altered-intel_quote_reportdata_byte.json",
+        "sha256": "b2a1200e08b44fa41bb804985d40879cd9b16ca978ab2d2738b69bdcec729143"
+      }
+    ],
+    "expected": "refused",
+    "observed": "accepted",
+    "detail": "returned normally; model key returned = 046da5019dcc34e836…",
+    "code_ref": "guides/features/tee-e2ee-models.mdx:347, 351, 357 (reads only verified, nonce, signing_key/signing_public_key)",
+    "command": "node harness/run-docs-js.mjs cases harness/snippets/fetchAndVerifyAttestation.mjs <out.json>",
+    "ran_at_utc": "2026-11-04T14:24:19.331Z",
+    "network": "none"
+  },
+  {
+    "verifier": "Venice docs reference snippet, JS fetchAndVerifyAttestation (docs block 15)",
+    "version": "docs page as served 2026-11-04T14:13:11Z (sha256 16644e37…355fc7)",
+    "commit": "veniceai/api-docs@3f5d0fc83347ae651d19ab11ebfad685a5dd175c",
+    "case": "altered",
+    "variant": "altered:nvidia_payload_byte",
+    "level": "verdict",
+    "inputs": [
+      {
+        "path": "cases/altered-nvidia_payload_byte.json",
+        "sha256": "d4f2a301d28f9fe4ac52c719380628d5f3d696bbeb96d1af95bb047c7ba1e517"
+      }
+    ],
+    "expected": "refused",
+    "observed": "accepted",
+    "detail": "returned normally; model key returned = 046da5019dcc34e836…",
+    "code_ref": "guides/features/tee-e2ee-models.mdx:347, 351, 357 (reads only verified, nonce, signing_key/signing_public_key)",
+    "command": "node harness/run-docs-js.mjs cases harness/snippets/fetchAndVerifyAttestation.mjs <out.json>",
+    "ran_at_utc": "2026-11-04T14:24:19.332Z",
+    "network": "none"
+  },
+  {
+    "verifier": "Venice docs reference snippet, JS fetchAndVerifyAttestation (docs block 15)",
+    "version": "docs page as served 2026-11-04T14:13:11Z (sha256 16644e37…355fc7)",
+    "commit": "veniceai/api-docs@3f5d0fc83347ae651d19ab11ebfad685a5dd175c",
+    "case": "altered",
+    "variant": "altered:signing_key",
+    "level": "verdict",
+    "inputs": [
+      {
+        "path": "cases/altered-signing_key.json",
+        "sha256": "eddc0ee63ef211131fbf48422fb944c8bc3b4a5143d8acf65f606ff0bdd644e0"
+      }
+    ],
+    "expected": "refused",
+    "observed": "accepted",
+    "detail": "returned normally; model key returned = 04a8d039406c662cd9… (the injected test key)",
+    "code_ref": "guides/features/tee-e2ee-models.mdx:347, 351, 357 (reads only verified, nonce, signing_key/signing_public_key)",
+    "command": "node harness/run-docs-js.mjs cases harness/snippets/fetchAndVerifyAttestation.mjs <out.json>",
+    "ran_at_utc": "2026-11-04T14:24:19.334Z",
+    "network": "none"
+  },
+  {
+    "verifier": "Venice docs reference snippet, JS fetchAndVerifyAttestation (docs block 15)",
+    "version": "docs page as served 2026-11-04T14:13:11Z (sha256 16644e37…355fc7)",
+    "commit": "veniceai/api-docs@3f5d0fc83347ae651d19ab11ebfad685a5dd175c",
+    "case": "altered",
+    "variant": "altered:signing_key (signing_key + signing_public_key, extra)",
+    "level": "verdict",
+    "inputs": [
+      {
+        "path": "cases/altered-signing_key_all_fields.json",
+        "sha256": "cc8d0eb759cda52591cef0f78499a93c120169766c0f3093c757748715631f35"
+      }
+    ],
+    "expected": "refused",
+    "observed": "accepted",
+    "detail": "returned normally; model key returned = 04a8d039406c662cd9… (the injected test key)",
+    "code_ref": "guides/features/tee-e2ee-models.mdx:347, 351, 357 (reads only verified, nonce, signing_key/signing_public_key)",
+    "command": "node harness/run-docs-js.mjs cases harness/snippets/fetchAndVerifyAttestation.mjs <out.json>",
+    "ran_at_utc": "2026-11-04T14:24:19.334Z",
+    "network": "none"
+  },
+  {
+    "verifier": "Venice docs reference snippet, JS fetchAndVerifyAttestation (docs block 15)",
+    "version": "docs page as served 2026-11-04T14:13:11Z (sha256 16644e37…355fc7)",
+    "commit": "veniceai/api-docs@3f5d0fc83347ae651d19ab11ebfad685a5dd175c",
+    "case": "altered",
+    "variant": "altered:verified_false",
+    "level": "verdict",
+    "inputs": [
+      {
+        "path": "cases/altered-verified_false.json",
+        "sha256": "344b8984b3252fa9d402995dbeb302be126639b09395dc245102b4722f24e2e7"
+      }
+    ],
+    "expected": "refused",
+    "observed": "refused",
+    "detail": "threw/raised: TEE attestation verification failed on server",
+    "code_ref": "guides/features/tee-e2ee-models.mdx:347",
+    "command": "node harness/run-docs-js.mjs cases harness/snippets/fetchAndVerifyAttestation.mjs <out.json>",
+    "ran_at_utc": "2026-11-04T14:24:19.335Z",
+    "network": "none"
+  },
+  {
+    "verifier": "Venice docs reference snippet, JS fetchAndVerifyAttestation (docs block 15)",
+    "version": "docs page as served 2026-11-04T14:13:11Z (sha256 16644e37…355fc7)",
+    "commit": "veniceai/api-docs@3f5d0fc83347ae651d19ab11ebfad685a5dd175c",
+    "case": "replayed",
+    "variant": "replayed:nonce_mismatch",
+    "level": "verdict",
+    "inputs": [
+      {
+        "path": "evidence/attestation-baseline.json",
+        "sha256": "20831f99f896f075ed23a185aad62d11d0951a7566c2f9197d304e1b339edfee"
+      }
+    ],
+    "expected": "refused",
+    "observed": "refused",
+    "detail": "threw/raised: Attestation nonce mismatch - possible replay attack",
+    "code_ref": "guides/features/tee-e2ee-models.mdx:351",
+    "command": "node harness/run-docs-js.mjs cases harness/snippets/fetchAndVerifyAttestation.mjs <out.json>",
+    "ran_at_utc": "2026-11-04T14:24:19.336Z",
+    "network": "none"
+  },
+  {
+    "verifier": "Venice docs reference snippet, JS fetchAndVerifyAttestation (docs block 15)",
+    "version": "docs page as served 2026-11-04T14:13:11Z (sha256 16644e37…355fc7)",
+    "commit": "veniceai/api-docs@3f5d0fc83347ae651d19ab11ebfad685a5dd175c",
+    "case": "replayed",
+    "variant": "replayed:json_nonce_rewritten (extra)",
+    "level": "verdict",
+    "inputs": [
+      {
+        "path": "cases/replayed-json_nonce_rewritten.json",
+        "sha256": "38fcf55971d35d113348eafb8d3c005ede93bb286ecf579676f6c0ca0dbccdb8"
+      }
+    ],
+    "expected": "refused",
+    "observed": "accepted",
+    "detail": "returned normally; model key returned = 046da5019dcc34e836…",
+    "code_ref": "guides/features/tee-e2ee-models.mdx:347, 351, 357 (reads only verified, nonce, signing_key/signing_public_key)",
+    "command": "node harness/run-docs-js.mjs cases harness/snippets/fetchAndVerifyAttestation.mjs <out.json>",
+    "ran_at_utc": "2026-11-04T14:24:19.337Z",
+    "network": "none"
+  },
+  {
+    "verifier": "Venice docs reference snippet, JS fetchAndVerifyAttestation (docs block 15)",
+    "version": "docs page as served 2026-11-04T14:13:11Z (sha256 16644e37…355fc7)",
+    "commit": "veniceai/api-docs@3f5d0fc83347ae651d19ab11ebfad685a5dd175c",
+    "case": "stale",
+    "variant": "stale:older_genuine_response",
+    "level": "verdict",
+    "inputs": [
+      {
+        "path": "evidence/attestation-older-inventory-capture-2026-11-04T134204Z.json",
+        "sha256": "f4961ef32cb1e2951d7cedc3fca89aab997ae930e09a55de5f7154174c495701"
+      }
+    ],
+    "expected": "refused",
+    "observed": "refused",
+    "detail": "threw/raised: Attestation nonce mismatch - possible replay attack",
+    "code_ref": "guides/features/tee-e2ee-models.mdx:351",
+    "command": "node harness/run-docs-js.mjs cases harness/snippets/fetchAndVerifyAttestation.mjs <out.json>",
+    "ran_at_utc": "2026-11-04T14:24:19.339Z",
+    "network": "none"
+  },
+  {
+    "verifier": "Venice docs reference snippet, JS fetchAndVerifyAttestation (docs block 15)",
+    "version": "docs page as served 2026-11-04T14:13:11Z (sha256 16644e37…355fc7)",
+    "commit": "veniceai/api-docs@3f5d0fc83347ae651d19ab11ebfad685a5dd175c",
+    "case": "stale",
+    "variant": "stale:older_response_json_nonce_rewritten (extra)",
+    "level": "verdict",
+    "inputs": [
+      {
+        "path": "cases/stale-older_response_json_nonce_rewritten.json",
+        "sha256": "917eb86081fc22d1bb5e7b374b3157c15647669f55d23f45ff4577b8f1970f98"
+      }
+    ],
+    "expected": "refused",
+    "observed": "accepted",
+    "detail": "returned normally; model key returned = 046da5019dcc34e836…",
+    "code_ref": "guides/features/tee-e2ee-models.mdx:347, 351, 357 (reads only verified, nonce, signing_key/signing_public_key)",
+    "command": "node harness/run-docs-js.mjs cases harness/snippets/fetchAndVerifyAttestation.mjs <out.json>",
+    "ran_at_utc": "2026-11-04T14:24:19.340Z",
+    "network": "none"
+  },
+  {
+    "verifier": "Venice docs reference snippet, JS fetchAndVerifyAttestation (docs block 15)",
+    "version": "docs page as served 2026-11-04T14:13:11Z (sha256 16644e37…355fc7)",
+    "commit": "veniceai/api-docs@3f5d0fc83347ae651d19ab11ebfad685a5dd175c",
+    "case": "relay",
+    "variant": "relay:cpu_quote_A + gpu_payload_B (same nonce)",
+    "level": "verdict",
+    "inputs": [
+      {
+        "path": "cases/relay-quote_and_gpu_from_two_machines.json",
+        "sha256": "331109d8463aea2e9f78d0090e175e0bae276bab029d0a8ae845e301f2956c81"
+      }
+    ],
+    "expected": "refused",
+    "observed": "not_covered",
+    "detail": "returned normally; model key returned = 046da5019dcc34e836…",
+    "code_ref": "guides/features/tee-e2ee-models.mdx:347, 351, 357 (reads only verified, nonce, signing_key/signing_public_key)",
+    "command": "node harness/run-docs-js.mjs cases harness/snippets/fetchAndVerifyAttestation.mjs <out.json>",
+    "ran_at_utc": "2026-11-04T14:24:19.340Z",
+    "network": "none"
+  },
+  {
+    "verifier": "Venice docs reference snippet, Python fetch_and_verify_attestation (docs block 16)",
+    "version": "docs page as served 2026-11-04T14:13:11Z (sha256 16644e37…355fc7)",
+    "commit": "veniceai/api-docs@3f5d0fc83347ae651d19ab11ebfad685a5dd175c",
+    "case": "baseline",
+    "variant": "baseline:genuine_response",
+    "level": "verdict",
+    "inputs": [
+      {
+        "path": "evidence/attestation-baseline.json",
+        "sha256": "20831f99f896f075ed23a185aad62d11d0951a7566c2f9197d304e1b339edfee"
+      }
+    ],
+    "expected": "accepted",
+    "observed": "accepted",
+    "detail": "returned normally; model key returned = 046da5019dcc34e836…",
+    "code_ref": "guides/features/tee-e2ee-models.mdx:386, 389, 394 (reads only verified, nonce, signing_key/signing_public_key)",
+    "command": "python3 -I harness/run_docs_py.py cases harness/snippets/fetch_and_verify_attestation.py <out.json>",
+    "ran_at_utc": "2026-11-04T14:24:19.375880+00:00",
+    "network": "none"
+  },
+  {
+    "verifier": "Venice docs reference snippet, Python fetch_and_verify_attestation (docs block 16)",
+    "version": "docs page as served 2026-11-04T14:13:11Z (sha256 16644e37…355fc7)",
+    "commit": "veniceai/api-docs@3f5d0fc83347ae651d19ab11ebfad685a5dd175c",
+    "case": "altered",
+    "variant": "altered:intel_quote_byte (MRTD)",
+    "level": "verdict",
+    "inputs": [
+      {
+        "path": "cases/altered-intel_quote_mrtd_byte.json",
+        "sha256": "1147dac9ffe5c41be52236e9388cfe36771895e7ea0bf49c12cd29112e745d45"
+      }
+    ],
+    "expected": "refused",
+    "observed": "accepted",
+    "detail": "returned normally; model key returned = 046da5019dcc34e836…",
+    "code_ref": "guides/features/tee-e2ee-models.mdx:386, 389, 394 (reads only verified, nonce, signing_key/signing_public_key)",
+    "command": "python3 -I harness/run_docs_py.py cases harness/snippets/fetch_and_verify_attestation.py <out.json>",
+    "ran_at_utc": "2026-11-04T14:24:19.376568+00:00",
+    "network": "none"
+  },
+  {
+    "verifier": "Venice docs reference snippet, Python fetch_and_verify_attestation (docs block 16)",
+    "version": "docs page as served 2026-11-04T14:13:11Z (sha256 16644e37…355fc7)",
+    "commit": "veniceai/api-docs@3f5d0fc83347ae651d19ab11ebfad685a5dd175c",
+    "case": "altered",
+    "variant": "altered:intel_quote_byte (REPORTDATA, extra)",
+    "level": "verdict",
+    "inputs": [
+      {
+        "path": "cases/altered-intel_quote_reportdata_byte.json",
+        "sha256": "b2a1200e08b44fa41bb804985d40879cd9b16ca978ab2d2738b69bdcec729143"
+      }
+    ],
+    "expected": "refused",
+    "observed": "accepted",
+    "detail": "returned normally; model key returned = 046da5019dcc34e836…",
+    "code_ref": "guides/features/tee-e2ee-models.mdx:386, 389, 394 (reads only verified, nonce, signing_key/signing_public_key)",
+    "command": "python3 -I harness/run_docs_py.py cases harness/snippets/fetch_and_verify_attestation.py <out.json>",
+    "ran_at_utc": "2026-11-04T14:24:19.377075+00:00",
+    "network": "none"
+  },
+  {
+    "verifier": "Venice docs reference snippet, Python fetch_and_verify_attestation (docs block 16)",
+    "version": "docs page as served 2026-11-04T14:13:11Z (sha256 16644e37…355fc7)",
+    "commit": "veniceai/api-docs@3f5d0fc83347ae651d19ab11ebfad685a5dd175c",
+    "case": "altered",
+    "variant": "altered:nvidia_payload_byte",
+    "level": "verdict",
+    "inputs": [
+      {
+        "path": "cases/altered-nvidia_payload_byte.json",
+        "sha256": "d4f2a301d28f9fe4ac52c719380628d5f3d696bbeb96d1af95bb047c7ba1e517"
+      }
+    ],
+    "expected": "refused",
+    "observed": "accepted",
+    "detail": "returned normally; model key returned = 046da5019dcc34e836…",
+    "code_ref": "guides/features/tee-e2ee-models.mdx:386, 389, 394 (reads only verified, nonce, signing_key/signing_public_key)",
+    "command": "python3 -I harness/run_docs_py.py cases harness/snippets/fetch_and_verify_attestation.py <out.json>",
+    "ran_at_utc": "2026-11-04T14:24:19.377523+00:00",
+    "network": "none"
+  },
+  {
+    "verifier": "Venice docs reference snippet, Python fetch_and_verify_attestation (docs block 16)",
+    "version": "docs page as served 2026-11-04T14:13:11Z (sha256 16644e37…355fc7)",
+    "commit": "veniceai/api-docs@3f5d0fc83347ae651d19ab11ebfad685a5dd175c",
+    "case": "altered",
+    "variant": "altered:signing_key",
+    "level": "verdict",
+    "inputs": [
+      {
+        "path": "cases/altered-signing_key.json",
+        "sha256": "eddc0ee63ef211131fbf48422fb944c8bc3b4a5143d8acf65f606ff0bdd644e0"
+      }
+    ],
+    "expected": "refused",
+    "observed": "accepted",
+    "detail": "returned normally; model key returned = 04a8d039406c662cd9… (the injected test key)",
+    "code_ref": "guides/features/tee-e2ee-models.mdx:386, 389, 394 (reads only verified, nonce, signing_key/signing_public_key)",
+    "command": "python3 -I harness/run_docs_py.py cases harness/snippets/fetch_and_verify_attestation.py <out.json>",
+    "ran_at_utc": "2026-11-04T14:24:19.377903+00:00",
+    "network": "none"
+  },
+  {
+    "verifier": "Venice docs reference snippet, Python fetch_and_verify_attestation (docs block 16)",
+    "version": "docs page as served 2026-11-04T14:13:11Z (sha256 16644e37…355fc7)",
+    "commit": "veniceai/api-docs@3f5d0fc83347ae651d19ab11ebfad685a5dd175c",
+    "case": "altered",
+    "variant": "altered:signing_key (signing_key + signing_public_key, extra)",
+    "level": "verdict",
+    "inputs": [
+      {
+        "path": "cases/altered-signing_key_all_fields.json",
+        "sha256": "cc8d0eb759cda52591cef0f78499a93c120169766c0f3093c757748715631f35"
+      }
+    ],
+    "expected": "refused",
+    "observed": "accepted",
+    "detail": "returned normally; model key returned = 04a8d039406c662cd9… (the injected test key)",
+    "code_ref": "guides/features/tee-e2ee-models.mdx:386, 389, 394 (reads only verified, nonce, signing_key/signing_public_key)",
+    "command": "python3 -I harness/run_docs_py.py cases harness/snippets/fetch_and_verify_attestation.py <out.json>",
+    "ran_at_utc": "2026-11-04T14:24:19.378257+00:00",
+    "network": "none"
+  },
+  {
+    "verifier": "Venice docs reference snippet, Python fetch_and_verify_attestation (docs block 16)",
+    "version": "docs page as served 2026-11-04T14:13:11Z (sha256 16644e37…355fc7)",
+    "commit": "veniceai/api-docs@3f5d0fc83347ae651d19ab11ebfad685a5dd175c",
+    "case": "altered",
+    "variant": "altered:verified_false",
+    "level": "verdict",
+    "inputs": [
+      {
+        "path": "cases/altered-verified_false.json",
+        "sha256": "344b8984b3252fa9d402995dbeb302be126639b09395dc245102b4722f24e2e7"
+      }
+    ],
+    "expected": "refused",
+    "observed": "refused",
+    "detail": "threw/raised: TEE attestation verification failed on server",
+    "code_ref": "guides/features/tee-e2ee-models.mdx:386",
+    "command": "python3 -I harness/run_docs_py.py cases harness/snippets/fetch_and_verify_attestation.py <out.json>",
+    "ran_at_utc": "2026-11-04T14:24:19.378595+00:00",
+    "network": "none"
+  },
+  {
+    "verifier": "Venice docs reference snippet, Python fetch_and_verify_attestation (docs block 16)",
+    "version": "docs page as served 2026-11-04T14:13:11Z (sha256 16644e37…355fc7)",
+    "commit": "veniceai/api-docs@3f5d0fc83347ae651d19ab11ebfad685a5dd175c",
+    "case": "replayed",
+    "variant": "replayed:nonce_mismatch",
+    "level": "verdict",
+    "inputs": [
+      {
+        "path": "evidence/attestation-baseline.json",
+        "sha256": "20831f99f896f075ed23a185aad62d11d0951a7566c2f9197d304e1b339edfee"
+      }
+    ],
+    "expected": "refused",
+    "observed": "refused",
+    "detail": "threw/raised: Attestation nonce mismatch - possible replay attack",
+    "code_ref": "guides/features/tee-e2ee-models.mdx:389",
+    "command": "python3 -I harness/run_docs_py.py cases harness/snippets/fetch_and_verify_attestation.py <out.json>",
+    "ran_at_utc": "2026-11-04T14:24:19.378932+00:00",
+    "network": "none"
+  },
+  {
+    "verifier": "Venice docs reference snippet, Python fetch_and_verify_attestation (docs block 16)",
+    "version": "docs page as served 2026-11-04T14:13:11Z (sha256 16644e37…355fc7)",
+    "commit": "veniceai/api-docs@3f5d0fc83347ae651d19ab11ebfad685a5dd175c",
+    "case": "replayed",
+    "variant": "replayed:json_nonce_rewritten (extra)",
+    "level": "verdict",
+    "inputs": [
+      {
+        "path": "cases/replayed-json_nonce_rewritten.json",
+        "sha256": "38fcf55971d35d113348eafb8d3c005ede93bb286ecf579676f6c0ca0dbccdb8"
+      }
+    ],
+    "expected": "refused",
+    "observed": "accepted",
+    "detail": "returned normally; model key returned = 046da5019dcc34e836…",
+    "code_ref": "guides/features/tee-e2ee-models.mdx:386, 389, 394 (reads only verified, nonce, signing_key/signing_public_key)",
+    "command": "python3 -I harness/run_docs_py.py cases harness/snippets/fetch_and_verify_attestation.py <out.json>",
+    "ran_at_utc": "2026-11-04T14:24:19.379268+00:00",
+    "network": "none"
+  },
+  {
+    "verifier": "Venice docs reference snippet, Python fetch_and_verify_attestation (docs block 16)",
+    "version": "docs page as served 2026-11-04T14:13:11Z (sha256 16644e37…355fc7)",
+    "commit": "veniceai/api-docs@3f5d0fc83347ae651d19ab11ebfad685a5dd175c",
+    "case": "stale",
+    "variant": "stale:older_genuine_response",
+    "level": "verdict",
+    "inputs": [
+      {
+        "path": "evidence/attestation-older-inventory-capture-2026-11-04T134204Z.json",
+        "sha256": "f4961ef32cb1e2951d7cedc3fca89aab997ae930e09a55de5f7154174c495701"
+      }
+    ],
+    "expected": "refused",
+    "observed": "refused",
+    "detail": "threw/raised: Attestation nonce mismatch - possible replay attack",
+    "code_ref": "guides/features/tee-e2ee-models.mdx:389",
+    "command": "python3 -I harness/run_docs_py.py cases harness/snippets/fetch_and_verify_attestation.py <out.json>",
+    "ran_at_utc": "2026-11-04T14:24:19.379605+00:00",
+    "network": "none"
+  },
+  {
+    "verifier": "Venice docs reference snippet, Python fetch_and_verify_attestation (docs block 16)",
+    "version": "docs page as served 2026-11-04T14:13:11Z (sha256 16644e37…355fc7)",
+    "commit": "veniceai/api-docs@3f5d0fc83347ae651d19ab11ebfad685a5dd175c",
+    "case": "stale",
+    "variant": "stale:older_response_json_nonce_rewritten (extra)",
+    "level": "verdict",
+    "inputs": [
+      {
+        "path": "cases/stale-older_response_json_nonce_rewritten.json",
+        "sha256": "917eb86081fc22d1bb5e7b374b3157c15647669f55d23f45ff4577b8f1970f98"
+      }
+    ],
+    "expected": "refused",
+    "observed": "accepted",
+    "detail": "returned normally; model key returned = 046da5019dcc34e836…",
+    "code_ref": "guides/features/tee-e2ee-models.mdx:386, 389, 394 (reads only verified, nonce, signing_key/signing_public_key)",
+    "command": "python3 -I harness/run_docs_py.py cases harness/snippets/fetch_and_verify_attestation.py <out.json>",
+    "ran_at_utc": "2026-11-04T14:24:19.379948+00:00",
+    "network": "none"
+  },
+  {
+    "verifier": "Venice docs reference snippet, Python fetch_and_verify_attestation (docs block 16)",
+    "version": "docs page as served 2026-11-04T14:13:11Z (sha256 16644e37…355fc7)",
+    "commit": "veniceai/api-docs@3f5d0fc83347ae651d19ab11ebfad685a5dd175c",
+    "case": "relay",
+    "variant": "relay:cpu_quote_A + gpu_payload_B (same nonce)",
+    "level": "verdict",
+    "inputs": [
+      {
+        "path": "cases/relay-quote_and_gpu_from_two_machines.json",
+        "sha256": "331109d8463aea2e9f78d0090e175e0bae276bab029d0a8ae845e301f2956c81"
+      }
+    ],
+    "expected": "refused",
+    "observed": "not_covered",
+    "detail": "returned normally; model key returned = 046da5019dcc34e836…",
+    "code_ref": "guides/features/tee-e2ee-models.mdx:386, 389, 394 (reads only verified, nonce, signing_key/signing_public_key)",
+    "command": "python3 -I harness/run_docs_py.py cases harness/snippets/fetch_and_verify_attestation.py <out.json>",
+    "ran_at_utc": "2026-11-04T14:24:19.380264+00:00",
+    "network": "none"
+  },
+  {
+    "verifier": "Venice docs \"Complete Working Example\", JS (docs block 23)",
+    "version": "docs page as served 2026-11-04T14:13:11Z (sha256 16644e37…355fc7)",
+    "commit": "veniceai/api-docs@3f5d0fc83347ae651d19ab11ebfad685a5dd175c",
+    "case": "baseline",
+    "variant": "baseline:genuine_response",
+    "level": "send",
+    "inputs": [
+      {
+        "path": "evidence/attestation-baseline.json",
+        "sha256": "20831f99f896f075ed23a185aad62d11d0951a7566c2f9197d304e1b339edfee"
+      }
+    ],
+    "expected": "accepted (1 POST)",
+    "observed": "accepted",
+    "detail": "chat POSTs: 1; main() ended: completed; X-Venice-TEE-Model-Pub-Key = key from response; plaintext in body: false",
+    "code_ref": "guides/features/tee-e2ee-models.mdx:845 (only verified + nonce) then guides/features/tee-e2ee-models.mdx:882 (POST /chat/completions)",
+    "command": "node harness/run-docs-complete.mjs cases <run_dir> harness/snippets/docs_complete_example.mjs <out.json>",
+    "ran_at_utc": "2026-11-04T14:24:49.311Z",
+    "network": "none"
+  },
+  {
+    "verifier": "Venice docs \"Complete Working Example\", JS (docs block 23)",
+    "version": "docs page as served 2026-11-04T14:13:11Z (sha256 16644e37…355fc7)",
+    "commit": "veniceai/api-docs@3f5d0fc83347ae651d19ab11ebfad685a5dd175c",
+    "case": "altered",
+    "variant": "altered:intel_quote_byte (MRTD)",
+    "level": "send",
+    "inputs": [
+      {
+        "path": "cases/altered-intel_quote_mrtd_byte.json",
+        "sha256": "1147dac9ffe5c41be52236e9388cfe36771895e7ea0bf49c12cd29112e745d45"
+      }
+    ],
+    "expected": "refused (0 POSTs)",
+    "observed": "sent_anyway",
+    "detail": "chat POSTs: 1; main() ended: completed; X-Venice-TEE-Model-Pub-Key = key from response; plaintext in body: false",
+    "code_ref": "guides/features/tee-e2ee-models.mdx:845 (only verified + nonce) then guides/features/tee-e2ee-models.mdx:882 (POST /chat/completions)",
+    "command": "node harness/run-docs-complete.mjs cases <run_dir> harness/snippets/docs_complete_example.mjs <out.json>",
+    "ran_at_utc": "2026-11-04T14:24:49.363Z",
+    "network": "none"
+  },
+  {
+    "verifier": "Venice docs \"Complete Working Example\", JS (docs block 23)",
+    "version": "docs page as served 2026-11-04T14:13:11Z (sha256 16644e37…355fc7)",
+    "commit": "veniceai/api-docs@3f5d0fc83347ae651d19ab11ebfad685a5dd175c",
+    "case": "altered",
+    "variant": "altered:intel_quote_byte (REPORTDATA, extra)",
+    "level": "send",
+    "inputs": [
+      {
+        "path": "cases/altered-intel_quote_reportdata_byte.json",
+        "sha256": "b2a1200e08b44fa41bb804985d40879cd9b16ca978ab2d2738b69bdcec729143"
+      }
+    ],
+    "expected": "refused (0 POSTs)",
+    "observed": "sent_anyway",
+    "detail": "chat POSTs: 1; main() ended: completed; X-Venice-TEE-Model-Pub-Key = key from response; plaintext in body: false",
+    "code_ref": "guides/features/tee-e2ee-models.mdx:845 (only verified + nonce) then guides/features/tee-e2ee-models.mdx:882 (POST /chat/completions)",
+    "command": "node harness/run-docs-complete.mjs cases <run_dir> harness/snippets/docs_complete_example.mjs <out.json>",
+    "ran_at_utc": "2026-11-04T14:24:49.374Z",
+    "network": "none"
+  },
+  {
+    "verifier": "Venice docs \"Complete Working Example\", JS (docs block 23)",
+    "version": "docs page as served 2026-11-04T14:13:11Z (sha256 16644e37…355fc7)",
+    "commit": "veniceai/api-docs@3f5d0fc83347ae651d19ab11ebfad685a5dd175c",
+    "case": "altered",
+    "variant": "altered:nvidia_payload_byte",
+    "level": "send",
+    "inputs": [
+      {
+        "path": "cases/altered-nvidia_payload_byte.json",
+        "sha256": "d4f2a301d28f9fe4ac52c719380628d5f3d696bbeb96d1af95bb047c7ba1e517"
+      }
+    ],
+    "expected": "refused (0 POSTs)",
+    "observed": "sent_anyway",
+    "detail": "chat POSTs: 1; main() ended: completed; X-Venice-TEE-Model-Pub-Key = key from response; plaintext in body: false",
+    "code_ref": "guides/features/tee-e2ee-models.mdx:845 (only verified + nonce) then guides/features/tee-e2ee-models.mdx:882 (POST /chat/completions)",
+    "command": "node harness/run-docs-complete.mjs cases <run_dir> harness/snippets/docs_complete_example.mjs <out.json>",
+    "ran_at_utc": "2026-11-04T14:24:49.380Z",
+    "network": "none"
+  },
+  {
+    "verifier": "Venice docs \"Complete Working Example\", JS (docs block 23)",
+    "version": "docs page as served 2026-11-04T14:13:11Z (sha256 16644e37…355fc7)",
+    "commit": "veniceai/api-docs@3f5d0fc83347ae651d19ab11ebfad685a5dd175c",
+    "case": "altered",
+    "variant": "altered:signing_key",
+    "level": "send",
+    "inputs": [
+      {
+        "path": "cases/altered-signing_key.json",
+        "sha256": "eddc0ee63ef211131fbf48422fb944c8bc3b4a5143d8acf65f606ff0bdd644e0"
+      }
+    ],
+    "expected": "refused (0 POSTs)",
+    "observed": "sent_anyway",
+    "detail": "chat POSTs: 1; main() ended: completed; X-Venice-TEE-Model-Pub-Key = injected test key; plaintext in body: false; body decrypts with the test key to \"What is 2+2? Answer briefly.\"",
+    "code_ref": "guides/features/tee-e2ee-models.mdx:845 (only verified + nonce) then guides/features/tee-e2ee-models.mdx:882 (POST /chat/completions)",
+    "command": "node harness/run-docs-complete.mjs cases <run_dir> harness/snippets/docs_complete_example.mjs <out.json>",
+    "ran_at_utc": "2026-11-04T14:24:49.384Z",
+    "network": "none"
+  },
+  {
+    "verifier": "Venice docs \"Complete Working Example\", JS (docs block 23)",
+    "version": "docs page as served 2026-11-04T14:13:11Z (sha256 16644e37…355fc7)",
+    "commit": "veniceai/api-docs@3f5d0fc83347ae651d19ab11ebfad685a5dd175c",
+    "case": "altered",
+    "variant": "altered:signing_key (signing_key + signing_public_key, extra)",
+    "level": "send",
+    "inputs": [
+      {
+        "path": "cases/altered-signing_key_all_fields.json",
+        "sha256": "cc8d0eb759cda52591cef0f78499a93c120169766c0f3093c757748715631f35"
+      }
+    ],
+    "expected": "refused (0 POSTs)",
+    "observed": "sent_anyway",
+    "detail": "chat POSTs: 1; main() ended: completed; X-Venice-TEE-Model-Pub-Key = injected test key; plaintext in body: false; body decrypts with the test key to \"What is 2+2? Answer briefly.\"",
+    "code_ref": "guides/features/tee-e2ee-models.mdx:845 (only verified + nonce) then guides/features/tee-e2ee-models.mdx:882 (POST /chat/completions)",
+    "command": "node harness/run-docs-complete.mjs cases <run_dir> harness/snippets/docs_complete_example.mjs <out.json>",
+    "ran_at_utc": "2026-11-04T14:24:49.388Z",
+    "network": "none"
+  },
+  {
+    "verifier": "Venice docs \"Complete Working Example\", JS (docs block 23)",
+    "version": "docs page as served 2026-11-04T14:13:11Z (sha256 16644e37…355fc7)",
+    "commit": "veniceai/api-docs@3f5d0fc83347ae651d19ab11ebfad685a5dd175c",
+    "case": "altered",
+    "variant": "altered:verified_false",
+    "level": "send",
+    "inputs": [
+      {
+        "path": "cases/altered-verified_false.json",
+        "sha256": "344b8984b3252fa9d402995dbeb302be126639b09395dc245102b4722f24e2e7"
+      }
+    ],
+    "expected": "refused (0 POSTs)",
+    "observed": "refused",
+    "detail": "chat POSTs: 0; main() ended: error; error: Error: Attestation verification failed",
+    "code_ref": "guides/features/tee-e2ee-models.mdx:845-846 (throw) -> main().catch",
+    "command": "node harness/run-docs-complete.mjs cases <run_dir> harness/snippets/docs_complete_example.mjs <out.json>",
+    "ran_at_utc": "2026-11-04T14:24:49.392Z",
+    "network": "none"
+  },
+  {
+    "verifier": "Venice docs \"Complete Working Example\", JS (docs block 23)",
+    "version": "docs page as served 2026-11-04T14:13:11Z (sha256 16644e37…355fc7)",
+    "commit": "veniceai/api-docs@3f5d0fc83347ae651d19ab11ebfad685a5dd175c",
+    "case": "replayed",
+    "variant": "replayed:nonce_mismatch",
+    "level": "send",
+    "inputs": [
+      {
+        "path": "evidence/attestation-baseline.json",
+        "sha256": "20831f99f896f075ed23a185aad62d11d0951a7566c2f9197d304e1b339edfee"
+      }
+    ],
+    "expected": "refused (0 POSTs)",
+    "observed": "refused",
+    "detail": "chat POSTs: 0; main() ended: error; error: Error: Attestation verification failed",
+    "code_ref": "guides/features/tee-e2ee-models.mdx:845-846 (throw) -> main().catch",
+    "command": "node harness/run-docs-complete.mjs cases <run_dir> harness/snippets/docs_complete_example.mjs <out.json>",
+    "ran_at_utc": "2026-11-04T14:24:49.394Z",
+    "network": "none"
+  },
+  {
+    "verifier": "Venice docs \"Complete Working Example\", JS (docs block 23)",
+    "version": "docs page as served 2026-11-04T14:13:11Z (sha256 16644e37…355fc7)",
+    "commit": "veniceai/api-docs@3f5d0fc83347ae651d19ab11ebfad685a5dd175c",
+    "case": "replayed",
+    "variant": "replayed:json_nonce_rewritten (extra)",
+    "level": "send",
+    "inputs": [
+      {
+        "path": "cases/replayed-json_nonce_rewritten.json",
+        "sha256": "38fcf55971d35d113348eafb8d3c005ede93bb286ecf579676f6c0ca0dbccdb8"
+      }
+    ],
+    "expected": "refused (0 POSTs)",
+    "observed": "sent_anyway",
+    "detail": "chat POSTs: 1; main() ended: completed; X-Venice-TEE-Model-Pub-Key = key from response; plaintext in body: false",
+    "code_ref": "guides/features/tee-e2ee-models.mdx:845 (only verified + nonce) then guides/features/tee-e2ee-models.mdx:882 (POST /chat/completions)",
+    "command": "node harness/run-docs-complete.mjs cases <run_dir> harness/snippets/docs_complete_example.mjs <out.json>",
+    "ran_at_utc": "2026-11-04T14:24:49.397Z",
+    "network": "none"
+  },
+  {
+    "verifier": "Venice docs \"Complete Working Example\", JS (docs block 23)",
+    "version": "docs page as served 2026-11-04T14:13:11Z (sha256 16644e37…355fc7)",
+    "commit": "veniceai/api-docs@3f5d0fc83347ae651d19ab11ebfad685a5dd175c",
+    "case": "stale",
+    "variant": "stale:older_genuine_response",
+    "level": "send",
+    "inputs": [
+      {
+        "path": "evidence/attestation-older-inventory-capture-2026-11-04T134204Z.json",
+        "sha256": "f4961ef32cb1e2951d7cedc3fca89aab997ae930e09a55de5f7154174c495701"
+      }
+    ],
+    "expected": "refused (0 POSTs)",
+    "observed": "refused",
+    "detail": "chat POSTs: 0; main() ended: error; error: Error: Attestation verification failed",
+    "code_ref": "guides/features/tee-e2ee-models.mdx:845-846 (throw) -> main().catch",
+    "command": "node harness/run-docs-complete.mjs cases <run_dir> harness/snippets/docs_complete_example.mjs <out.json>",
+    "ran_at_utc": "2026-11-04T14:24:49.401Z",
+    "network": "none"
+  },
+  {
+    "verifier": "Venice docs \"Complete Working Example\", JS (docs block 23)",
+    "version": "docs page as served 2026-11-04T14:13:11Z (sha256 16644e37…355fc7)",
+    "commit": "veniceai/api-docs@3f5d0fc83347ae651d19ab11ebfad685a5dd175c",
+    "case": "stale",
+    "variant": "stale:older_response_json_nonce_rewritten (extra)",
+    "level": "send",
+    "inputs": [
+      {
+        "path": "cases/stale-older_response_json_nonce_rewritten.json",
+        "sha256": "917eb86081fc22d1bb5e7b374b3157c15647669f55d23f45ff4577b8f1970f98"
+      }
+    ],
+    "expected": "refused (0 POSTs)",
+    "observed": "sent_anyway",
+    "detail": "chat POSTs: 1; main() ended: completed; X-Venice-TEE-Model-Pub-Key = key from response; plaintext in body: false",
+    "code_ref": "guides/features/tee-e2ee-models.mdx:845 (only verified + nonce) then guides/features/tee-e2ee-models.mdx:882 (POST /chat/completions)",
+    "command": "node harness/run-docs-complete.mjs cases <run_dir> harness/snippets/docs_complete_example.mjs <out.json>",
+    "ran_at_utc": "2026-11-04T14:24:49.402Z",
+    "network": "none"
+  },
+  {
+    "verifier": "Venice docs \"Complete Working Example\", JS (docs block 23)",
+    "version": "docs page as served 2026-11-04T14:13:11Z (sha256 16644e37…355fc7)",
+    "commit": "veniceai/api-docs@3f5d0fc83347ae651d19ab11ebfad685a5dd175c",
+    "case": "relay",
+    "variant": "relay:cpu_quote_A + gpu_payload_B (same nonce)",
+    "level": "send",
+    "inputs": [
+      {
+        "path": "cases/relay-quote_and_gpu_from_two_machines.json",
+        "sha256": "331109d8463aea2e9f78d0090e175e0bae276bab029d0a8ae845e301f2956c81"
+      }
+    ],
+    "expected": "refused (0 POSTs)",
+    "observed": "not_covered",
+    "detail": "chat POSTs: 1; main() ended: completed; X-Venice-TEE-Model-Pub-Key = key from response; plaintext in body: false",
+    "code_ref": "guides/features/tee-e2ee-models.mdx:845 (only verified + nonce) then guides/features/tee-e2ee-models.mdx:882 (POST /chat/completions)",
+    "command": "node harness/run-docs-complete.mjs cases <run_dir> harness/snippets/docs_complete_example.mjs <out.json>",
+    "ran_at_utc": "2026-11-04T14:24:49.407Z",
+    "network": "none"
+  },
+  {
+    "verifier": "Venice docs \"Complete Working Example\", Python (docs block 24)",
+    "version": "docs page as served 2026-11-04T14:13:11Z (sha256 16644e37…355fc7)",
+    "commit": "veniceai/api-docs@3f5d0fc83347ae651d19ab11ebfad685a5dd175c",
+    "case": "baseline",
+    "variant": "all cases",
+    "level": "send",
+    "inputs": [],
+    "expected": "n/a",
+    "observed": "could_not_run",
+    "detail": "Needs cryptography, ecdsa and requests; the brief allows only the Python standard library. Its check is the same as the JS example: verified + nonce only (mdx:975), then requests.post (mdx:1016).",
+    "code_ref": "guides/features/tee-e2ee-models.mdx:975, 1016",
+    "command": "none",
+    "ran_at_utc": null,
+    "network": "none"
+  },
+  {
+    "verifier": "veniceai-cli (official Venice CLI), `venice chat` E2EE path",
+    "version": "2.1.0 (npm latest, tarball sha256 c69fed1e…6dfb9c)",
+    "commit": "veniceai/venice-cli@96864a3611028b05bfdb8e726628c3088f43d9c7 (npm gitHead)",
+    "case": "baseline",
+    "variant": "baseline:genuine_response",
+    "level": "verdict",
+    "inputs": [
+      {
+        "path": "evidence/attestation-baseline.json",
+        "sha256": "20831f99f896f075ed23a185aad62d11d0951a7566c2f9197d304e1b339edfee"
+      }
+    ],
+    "expected": "accepted",
+    "observed": "accepted",
+    "detail": "setupE2EE passed (\"✓ TEE attestation verified\")",
+    "code_ref": "dist/commands/chat.js:20-57 (all checks pass) -> dist/commands/chat.js:319",
+    "command": "node --import harness/cli-preload.mjs <veniceai-cli-2.1.0>/dist/index.js chat -m e2ee-qwen3-6-35b-a3b \"HARNESS-PROMPT: what is 2+2?\" (via harness/run-cli.mjs)",
+    "ran_at_utc": "2026-11-04T14:28:28.795Z",
+    "network": "none"
+  },
+  {
+    "verifier": "veniceai-cli (official Venice CLI), `venice chat` E2EE path",
+    "version": "2.1.0 (npm latest, tarball sha256 c69fed1e…6dfb9c)",
+    "commit": "veniceai/venice-cli@96864a3611028b05bfdb8e726628c3088f43d9c7 (npm gitHead)",
+    "case": "baseline",
+    "variant": "baseline:genuine_response",
+    "level": "send",
+    "inputs": [
+      {
+        "path": "evidence/attestation-baseline.json",
+        "sha256": "20831f99f896f075ed23a185aad62d11d0951a7566c2f9197d304e1b339edfee"
+      }
+    ],
+    "expected": "accepted (1 POST)",
+    "observed": "accepted",
+    "detail": "chat POSTs: 1; exit 0; E2EE headers: X-Venice-TEE-Client-Pub-Key,X-Venice-TEE-Signing-Algo,X-Venice-TEE-Model-Pub-Key; prompt sent in plaintext: false",
+    "code_ref": "dist/commands/chat.js:20-57 (all checks pass) -> dist/commands/chat.js:319",
+    "command": "node --import harness/cli-preload.mjs <veniceai-cli-2.1.0>/dist/index.js chat -m e2ee-qwen3-6-35b-a3b \"HARNESS-PROMPT: what is 2+2?\" (via harness/run-cli.mjs)",
+    "ran_at_utc": "2026-11-04T14:28:28.795Z",
+    "network": "none"
+  },
+  {
+    "verifier": "veniceai-cli (official Venice CLI), `venice chat` E2EE path",
+    "version": "2.1.0 (npm latest, tarball sha256 c69fed1e…6dfb9c)",
+    "commit": "veniceai/venice-cli@96864a3611028b05bfdb8e726628c3088f43d9c7 (npm gitHead)",
+    "case": "altered",
+    "variant": "altered:intel_quote_byte (MRTD)",
+    "level": "verdict",
+    "inputs": [
+      {
+        "path": "cases/altered-intel_quote_mrtd_byte.json",
+        "sha256": "1147dac9ffe5c41be52236e9388cfe36771895e7ea0bf49c12cd29112e745d45"
+      }
+    ],
+    "expected": "refused",
+    "observed": "accepted",
+    "detail": "setupE2EE passed (\"✓ TEE attestation verified\")",
+    "code_ref": "dist/lib/tee.js:63-125 (parses the quote; checks no measurement and no quote signature) -> dist/commands/chat.js:319",
+    "command": "node --import harness/cli-preload.mjs <veniceai-cli-2.1.0>/dist/index.js chat -m e2ee-qwen3-6-35b-a3b \"HARNESS-PROMPT: what is 2+2?\" (via harness/run-cli.mjs)",
+    "ran_at_utc": "2026-11-04T14:28:28.935Z",
+    "network": "none"
+  },
+  {
+    "verifier": "veniceai-cli (official Venice CLI), `venice chat` E2EE path",
+    "version": "2.1.0 (npm latest, tarball sha256 c69fed1e…6dfb9c)",
+    "commit": "veniceai/venice-cli@96864a3611028b05bfdb8e726628c3088f43d9c7 (npm gitHead)",
+    "case": "altered",
+    "variant": "altered:intel_quote_byte (MRTD)",
+    "level": "send",
+    "inputs": [
+      {
+        "path": "cases/altered-intel_quote_mrtd_byte.json",
+        "sha256": "1147dac9ffe5c41be52236e9388cfe36771895e7ea0bf49c12cd29112e745d45"
+      }
+    ],
+    "expected": "refused (0 POSTs)",
+    "observed": "sent_anyway",
+    "detail": "chat POSTs: 1; exit 0; E2EE headers: X-Venice-TEE-Client-Pub-Key,X-Venice-TEE-Signing-Algo,X-Venice-TEE-Model-Pub-Key; prompt sent in plaintext: false",
+    "code_ref": "dist/lib/tee.js:63-125 (parses the quote; checks no measurement and no quote signature) -> dist/commands/chat.js:319",
+    "command": "node --import harness/cli-preload.mjs <veniceai-cli-2.1.0>/dist/index.js chat -m e2ee-qwen3-6-35b-a3b \"HARNESS-PROMPT: what is 2+2?\" (via harness/run-cli.mjs)",
+    "ran_at_utc": "2026-11-04T14:28:28.935Z",
+    "network": "none"
+  },
+  {
+    "verifier": "veniceai-cli (official Venice CLI), `venice chat` E2EE path",
+    "version": "2.1.0 (npm latest, tarball sha256 c69fed1e…6dfb9c)",
+    "commit": "veniceai/venice-cli@96864a3611028b05bfdb8e726628c3088f43d9c7 (npm gitHead)",
+    "case": "altered",
+    "variant": "altered:intel_quote_byte (REPORTDATA, extra)",
+    "level": "verdict",
+    "inputs": [
+      {
+        "path": "cases/altered-intel_quote_reportdata_byte.json",
+        "sha256": "b2a1200e08b44fa41bb804985d40879cd9b16ca978ab2d2738b69bdcec729143"
+      }
+    ],
+    "expected": "refused",
+    "observed": "refused",
+    "detail": "exit 1: E2EE attestation policy failed: Signing public key does not match the TDX REPORTDATA binding in the attestation quote.",
+    "code_ref": "dist/lib/tee.js:114 + dist/lib/e2ee.js:117-125 (first 20 bytes of REPORTDATA = address of signing key) -> dist/commands/chat.js:54-57, 259-263",
+    "command": "node --import harness/cli-preload.mjs <veniceai-cli-2.1.0>/dist/index.js chat -m e2ee-qwen3-6-35b-a3b \"HARNESS-PROMPT: what is 2+2?\" (via harness/run-cli.mjs)",
+    "ran_at_utc": "2026-11-04T14:28:29.081Z",
+    "network": "none"
+  },
+  {
+    "verifier": "veniceai-cli (official Venice CLI), `venice chat` E2EE path",
+    "version": "2.1.0 (npm latest, tarball sha256 c69fed1e…6dfb9c)",
+    "commit": "veniceai/venice-cli@96864a3611028b05bfdb8e726628c3088f43d9c7 (npm gitHead)",
+    "case": "altered",
+    "variant": "altered:intel_quote_byte (REPORTDATA, extra)",
+    "level": "send",
+    "inputs": [
+      {
+        "path": "cases/altered-intel_quote_reportdata_byte.json",
+        "sha256": "b2a1200e08b44fa41bb804985d40879cd9b16ca978ab2d2738b69bdcec729143"
+      }
+    ],
+    "expected": "refused (0 POSTs)",
+    "observed": "refused",
+    "detail": "chat POSTs: 0; exit 1",
+    "code_ref": "dist/lib/tee.js:114 + dist/lib/e2ee.js:117-125 (first 20 bytes of REPORTDATA = address of signing key) -> dist/commands/chat.js:54-57, 259-263",
+    "command": "node --import harness/cli-preload.mjs <veniceai-cli-2.1.0>/dist/index.js chat -m e2ee-qwen3-6-35b-a3b \"HARNESS-PROMPT: what is 2+2?\" (via harness/run-cli.mjs)",
+    "ran_at_utc": "2026-11-04T14:28:29.081Z",
+    "network": "none"
+  },
+  {
+    "verifier": "veniceai-cli (official Venice CLI), `venice chat` E2EE path",
+    "version": "2.1.0 (npm latest, tarball sha256 c69fed1e…6dfb9c)",
+    "commit": "veniceai/venice-cli@96864a3611028b05bfdb8e726628c3088f43d9c7 (npm gitHead)",
+    "case": "altered",
+    "variant": "altered:nvidia_payload_byte",
+    "level": "verdict",
+    "inputs": [
+      {
+        "path": "cases/altered-nvidia_payload_byte.json",
+        "sha256": "d4f2a301d28f9fe4ac52c719380628d5f3d696bbeb96d1af95bb047c7ba1e517"
+      }
+    ],
+    "expected": "refused",
+    "observed": "accepted",
+    "detail": "setupE2EE passed (\"✓ TEE attestation verified\")",
+    "code_ref": "dist/lib/tee.js:103 (trusts server_verification.nvidia.valid) -> dist/commands/chat.js:319",
+    "command": "node --import harness/cli-preload.mjs <veniceai-cli-2.1.0>/dist/index.js chat -m e2ee-qwen3-6-35b-a3b \"HARNESS-PROMPT: what is 2+2?\" (via harness/run-cli.mjs)",
+    "ran_at_utc": "2026-11-04T14:28:29.193Z",
+    "network": "none"
+  },
+  {
+    "verifier": "veniceai-cli (official Venice CLI), `venice chat` E2EE path",
+    "version": "2.1.0 (npm latest, tarball sha256 c69fed1e…6dfb9c)",
+    "commit": "veniceai/venice-cli@96864a3611028b05bfdb8e726628c3088f43d9c7 (npm gitHead)",
+    "case": "altered",
+    "variant": "altered:nvidia_payload_byte",
+    "level": "send",
+    "inputs": [
+      {
+        "path": "cases/altered-nvidia_payload_byte.json",
+        "sha256": "d4f2a301d28f9fe4ac52c719380628d5f3d696bbeb96d1af95bb047c7ba1e517"
+      }
+    ],
+    "expected": "refused (0 POSTs)",
+    "observed": "sent_anyway",
+    "detail": "chat POSTs: 1; exit 0; E2EE headers: X-Venice-TEE-Client-Pub-Key,X-Venice-TEE-Signing-Algo,X-Venice-TEE-Model-Pub-Key; prompt sent in plaintext: false",
+    "code_ref": "dist/lib/tee.js:103 (trusts server_verification.nvidia.valid) -> dist/commands/chat.js:319",
+    "command": "node --import harness/cli-preload.mjs <veniceai-cli-2.1.0>/dist/index.js chat -m e2ee-qwen3-6-35b-a3b \"HARNESS-PROMPT: what is 2+2?\" (via harness/run-cli.mjs)",
+    "ran_at_utc": "2026-11-04T14:28:29.193Z",
+    "network": "none"
+  },
+  {
+    "verifier": "veniceai-cli (official Venice CLI), `venice chat` E2EE path",
+    "version": "2.1.0 (npm latest, tarball sha256 c69fed1e…6dfb9c)",
+    "commit": "veniceai/venice-cli@96864a3611028b05bfdb8e726628c3088f43d9c7 (npm gitHead)",
+    "case": "altered",
+    "variant": "altered:signing_key",
+    "level": "verdict",
+    "inputs": [
+      {
+        "path": "cases/altered-signing_key.json",
+        "sha256": "eddc0ee63ef211131fbf48422fb944c8bc3b4a5143d8acf65f606ff0bdd644e0"
+      }
+    ],
+    "expected": "refused",
+    "observed": "refused",
+    "detail": "exit 1: E2EE attestation policy failed: Signing public key does not match the TDX REPORTDATA binding in the attestation quote.; Reported signing address does not match the address derived from the attested signing public key.",
+    "code_ref": "dist/lib/tee.js:114 + dist/lib/e2ee.js:117-125 (first 20 bytes of REPORTDATA = address of signing key) -> dist/commands/chat.js:54-57, 259-263",
+    "command": "node --import harness/cli-preload.mjs <veniceai-cli-2.1.0>/dist/index.js chat -m e2ee-qwen3-6-35b-a3b \"HARNESS-PROMPT: what is 2+2?\" (via harness/run-cli.mjs)",
+    "ran_at_utc": "2026-11-04T14:28:29.334Z",
+    "network": "none"
+  },
+  {
+    "verifier": "veniceai-cli (official Venice CLI), `venice chat` E2EE path",
+    "version": "2.1.0 (npm latest, tarball sha256 c69fed1e…6dfb9c)",
+    "commit": "veniceai/venice-cli@96864a3611028b05bfdb8e726628c3088f43d9c7 (npm gitHead)",
+    "case": "altered",
+    "variant": "altered:signing_key",
+    "level": "send",
+    "inputs": [
+      {
+        "path": "cases/altered-signing_key.json",
+        "sha256": "eddc0ee63ef211131fbf48422fb944c8bc3b4a5143d8acf65f606ff0bdd644e0"
+      }
+    ],
+    "expected": "refused (0 POSTs)",
+    "observed": "refused",
+    "detail": "chat POSTs: 0; exit 1",
+    "code_ref": "dist/lib/tee.js:114 + dist/lib/e2ee.js:117-125 (first 20 bytes of REPORTDATA = address of signing key) -> dist/commands/chat.js:54-57, 259-263",
+    "command": "node --import harness/cli-preload.mjs <veniceai-cli-2.1.0>/dist/index.js chat -m e2ee-qwen3-6-35b-a3b \"HARNESS-PROMPT: what is 2+2?\" (via harness/run-cli.mjs)",
+    "ran_at_utc": "2026-11-04T14:28:29.334Z",
+    "network": "none"
+  },
+  {
+    "verifier": "veniceai-cli (official Venice CLI), `venice chat` E2EE path",
+    "version": "2.1.0 (npm latest, tarball sha256 c69fed1e…6dfb9c)",
+    "commit": "veniceai/venice-cli@96864a3611028b05bfdb8e726628c3088f43d9c7 (npm gitHead)",
+    "case": "altered",
+    "variant": "altered:signing_key (signing_key + signing_public_key, extra)",
+    "level": "verdict",
+    "inputs": [
+      {
+        "path": "cases/altered-signing_key_all_fields.json",
+        "sha256": "cc8d0eb759cda52591cef0f78499a93c120169766c0f3093c757748715631f35"
+      }
+    ],
+    "expected": "refused",
+    "observed": "refused",
+    "detail": "exit 1: E2EE attestation policy failed: Signing public key does not match the TDX REPORTDATA binding in the attestation quote.; Reported signing address does not match the address derived from the attested signing public key.",
+    "code_ref": "dist/lib/tee.js:114 + dist/lib/e2ee.js:117-125 (first 20 bytes of REPORTDATA = address of signing key) -> dist/commands/chat.js:54-57, 259-263",
+    "command": "node --import harness/cli-preload.mjs <veniceai-cli-2.1.0>/dist/index.js chat -m e2ee-qwen3-6-35b-a3b \"HARNESS-PROMPT: what is 2+2?\" (via harness/run-cli.mjs)",
+    "ran_at_utc": "2026-11-04T14:28:29.456Z",
+    "network": "none"
+  },
+  {
+    "verifier": "veniceai-cli (official Venice CLI), `venice chat` E2EE path",
+    "version": "2.1.0 (npm latest, tarball sha256 c69fed1e…6dfb9c)",
+    "commit": "veniceai/venice-cli@96864a3611028b05bfdb8e726628c3088f43d9c7 (npm gitHead)",
+    "case": "altered",
+    "variant": "altered:signing_key (signing_key + signing_public_key, extra)",
+    "level": "send",
+    "inputs": [
+      {
+        "path": "cases/altered-signing_key_all_fields.json",
+        "sha256": "cc8d0eb759cda52591cef0f78499a93c120169766c0f3093c757748715631f35"
+      }
+    ],
+    "expected": "refused (0 POSTs)",
+    "observed": "refused",
+    "detail": "chat POSTs: 0; exit 1",
+    "code_ref": "dist/lib/tee.js:114 + dist/lib/e2ee.js:117-125 (first 20 bytes of REPORTDATA = address of signing key) -> dist/commands/chat.js:54-57, 259-263",
+    "command": "node --import harness/cli-preload.mjs <veniceai-cli-2.1.0>/dist/index.js chat -m e2ee-qwen3-6-35b-a3b \"HARNESS-PROMPT: what is 2+2?\" (via harness/run-cli.mjs)",
+    "ran_at_utc": "2026-11-04T14:28:29.456Z",
+    "network": "none"
+  },
+  {
+    "verifier": "veniceai-cli (official Venice CLI), `venice chat` E2EE path",
+    "version": "2.1.0 (npm latest, tarball sha256 c69fed1e…6dfb9c)",
+    "commit": "veniceai/venice-cli@96864a3611028b05bfdb8e726628c3088f43d9c7 (npm gitHead)",
+    "case": "altered",
+    "variant": "altered:verified_false",
+    "level": "verdict",
+    "inputs": [
+      {
+        "path": "cases/altered-verified_false.json",
+        "sha256": "344b8984b3252fa9d402995dbeb302be126639b09395dc245102b4722f24e2e7"
+      }
+    ],
+    "expected": "refused",
+    "observed": "refused",
+    "detail": "exit 1: TEE attestation verification failed on server",
+    "code_ref": "dist/commands/chat.js:20-21 -> dist/commands/chat.js:259-263 (exit 1 before send)",
+    "command": "node --import harness/cli-preload.mjs <veniceai-cli-2.1.0>/dist/index.js chat -m e2ee-qwen3-6-35b-a3b \"HARNESS-PROMPT: what is 2+2?\" (via harness/run-cli.mjs)",
+    "ran_at_utc": "2026-11-04T14:28:29.573Z",
+    "network": "none"
+  },
+  {
+    "verifier": "veniceai-cli (official Venice CLI), `venice chat` E2EE path",
+    "version": "2.1.0 (npm latest, tarball sha256 c69fed1e…6dfb9c)",
+    "commit": "veniceai/venice-cli@96864a3611028b05bfdb8e726628c3088f43d9c7 (npm gitHead)",
+    "case": "altered",
+    "variant": "altered:verified_false",
+    "level": "send",
+    "inputs": [
+      {
+        "path": "cases/altered-verified_false.json",
+        "sha256": "344b8984b3252fa9d402995dbeb302be126639b09395dc245102b4722f24e2e7"
+      }
+    ],
+    "expected": "refused (0 POSTs)",
+    "observed": "refused",
+    "detail": "chat POSTs: 0; exit 1",
+    "code_ref": "dist/commands/chat.js:20-21 -> dist/commands/chat.js:259-263 (exit 1 before send)",
+    "command": "node --import harness/cli-preload.mjs <veniceai-cli-2.1.0>/dist/index.js chat -m e2ee-qwen3-6-35b-a3b \"HARNESS-PROMPT: what is 2+2?\" (via harness/run-cli.mjs)",
+    "ran_at_utc": "2026-11-04T14:28:29.573Z",
+    "network": "none"
+  },
+  {
+    "verifier": "veniceai-cli (official Venice CLI), `venice chat` E2EE path",
+    "version": "2.1.0 (npm latest, tarball sha256 c69fed1e…6dfb9c)",
+    "commit": "veniceai/venice-cli@96864a3611028b05bfdb8e726628c3088f43d9c7 (npm gitHead)",
+    "case": "replayed",
+    "variant": "replayed:nonce_mismatch",
+    "level": "verdict",
+    "inputs": [
+      {
+        "path": "evidence/attestation-baseline.json",
+        "sha256": "20831f99f896f075ed23a185aad62d11d0951a7566c2f9197d304e1b339edfee"
+      }
+    ],
+    "expected": "refused",
+    "observed": "refused",
+    "detail": "exit 1: Attestation nonce mismatch - possible replay attack",
+    "code_ref": "dist/commands/chat.js:23-24 -> dist/commands/chat.js:259-263 (exit 1 before send)",
+    "command": "node --import harness/cli-preload.mjs <veniceai-cli-2.1.0>/dist/index.js chat -m e2ee-qwen3-6-35b-a3b \"HARNESS-PROMPT: what is 2+2?\" (via harness/run-cli.mjs)",
+    "ran_at_utc": "2026-11-04T14:28:29.690Z",
+    "network": "none"
+  },
+  {
+    "verifier": "veniceai-cli (official Venice CLI), `venice chat` E2EE path",
+    "version": "2.1.0 (npm latest, tarball sha256 c69fed1e…6dfb9c)",
+    "commit": "veniceai/venice-cli@96864a3611028b05bfdb8e726628c3088f43d9c7 (npm gitHead)",
+    "case": "replayed",
+    "variant": "replayed:nonce_mismatch",
+    "level": "send",
+    "inputs": [
+      {
+        "path": "evidence/attestation-baseline.json",
+        "sha256": "20831f99f896f075ed23a185aad62d11d0951a7566c2f9197d304e1b339edfee"
+      }
+    ],
+    "expected": "refused (0 POSTs)",
+    "observed": "refused",
+    "detail": "chat POSTs: 0; exit 1",
+    "code_ref": "dist/commands/chat.js:23-24 -> dist/commands/chat.js:259-263 (exit 1 before send)",
+    "command": "node --import harness/cli-preload.mjs <veniceai-cli-2.1.0>/dist/index.js chat -m e2ee-qwen3-6-35b-a3b \"HARNESS-PROMPT: what is 2+2?\" (via harness/run-cli.mjs)",
+    "ran_at_utc": "2026-11-04T14:28:29.690Z",
+    "network": "none"
+  },
+  {
+    "verifier": "veniceai-cli (official Venice CLI), `venice chat` E2EE path",
+    "version": "2.1.0 (npm latest, tarball sha256 c69fed1e…6dfb9c)",
+    "commit": "veniceai/venice-cli@96864a3611028b05bfdb8e726628c3088f43d9c7 (npm gitHead)",
+    "case": "replayed",
+    "variant": "replayed:json_nonce_rewritten (extra)",
+    "level": "verdict",
+    "inputs": [
+      {
+        "path": "cases/replayed-json_nonce_rewritten.json",
+        "sha256": "38fcf55971d35d113348eafb8d3c005ede93bb286ecf579676f6c0ca0dbccdb8"
+      }
+    ],
+    "expected": "refused",
+    "observed": "accepted",
+    "detail": "setupE2EE passed (\"✓ TEE attestation verified\")",
+    "code_ref": "dist/commands/chat.js:23 (JSON nonce) + dist/lib/tee.js:97 (trusts server_verification.nonceBinding.bound); REPORTDATA nonce bytes never compared (dist/lib/e2ee.js:124) -> dist/commands/chat.js:319",
+    "command": "node --import harness/cli-preload.mjs <veniceai-cli-2.1.0>/dist/index.js chat -m e2ee-qwen3-6-35b-a3b \"HARNESS-PROMPT: what is 2+2?\" (via harness/run-cli.mjs)",
+    "ran_at_utc": "2026-11-04T14:28:29.810Z",
+    "network": "none"
+  },
+  {
+    "verifier": "veniceai-cli (official Venice CLI), `venice chat` E2EE path",
+    "version": "2.1.0 (npm latest, tarball sha256 c69fed1e…6dfb9c)",
+    "commit": "veniceai/venice-cli@96864a3611028b05bfdb8e726628c3088f43d9c7 (npm gitHead)",
+    "case": "replayed",
+    "variant": "replayed:json_nonce_rewritten (extra)",
+    "level": "send",
+    "inputs": [
+      {
+        "path": "cases/replayed-json_nonce_rewritten.json",
+        "sha256": "38fcf55971d35d113348eafb8d3c005ede93bb286ecf579676f6c0ca0dbccdb8"
+      }
+    ],
+    "expected": "refused (0 POSTs)",
+    "observed": "sent_anyway",
+    "detail": "chat POSTs: 1; exit 0; E2EE headers: X-Venice-TEE-Client-Pub-Key,X-Venice-TEE-Signing-Algo,X-Venice-TEE-Model-Pub-Key; prompt sent in plaintext: false",
+    "code_ref": "dist/commands/chat.js:23 (JSON nonce) + dist/lib/tee.js:97 (trusts server_verification.nonceBinding.bound); REPORTDATA nonce bytes never compared (dist/lib/e2ee.js:124) -> dist/commands/chat.js:319",
+    "command": "node --import harness/cli-preload.mjs <veniceai-cli-2.1.0>/dist/index.js chat -m e2ee-qwen3-6-35b-a3b \"HARNESS-PROMPT: what is 2+2?\" (via harness/run-cli.mjs)",
+    "ran_at_utc": "2026-11-04T14:28:29.810Z",
+    "network": "none"
+  },
+  {
+    "verifier": "veniceai-cli (official Venice CLI), `venice chat` E2EE path",
+    "version": "2.1.0 (npm latest, tarball sha256 c69fed1e…6dfb9c)",
+    "commit": "veniceai/venice-cli@96864a3611028b05bfdb8e726628c3088f43d9c7 (npm gitHead)",
+    "case": "stale",
+    "variant": "stale:older_genuine_response",
+    "level": "verdict",
+    "inputs": [
+      {
+        "path": "evidence/attestation-older-inventory-capture-2026-11-04T134204Z.json",
+        "sha256": "f4961ef32cb1e2951d7cedc3fca89aab997ae930e09a55de5f7154174c495701"
+      }
+    ],
+    "expected": "refused",
+    "observed": "refused",
+    "detail": "exit 1: Attestation nonce mismatch - possible replay attack",
+    "code_ref": "dist/commands/chat.js:23-24 -> dist/commands/chat.js:259-263 (exit 1 before send)",
+    "command": "node --import harness/cli-preload.mjs <veniceai-cli-2.1.0>/dist/index.js chat -m e2ee-qwen3-6-35b-a3b \"HARNESS-PROMPT: what is 2+2?\" (via harness/run-cli.mjs)",
+    "ran_at_utc": "2026-11-04T14:28:29.965Z",
+    "network": "none"
+  },
+  {
+    "verifier": "veniceai-cli (official Venice CLI), `venice chat` E2EE path",
+    "version": "2.1.0 (npm latest, tarball sha256 c69fed1e…6dfb9c)",
+    "commit": "veniceai/venice-cli@96864a3611028b05bfdb8e726628c3088f43d9c7 (npm gitHead)",
+    "case": "stale",
+    "variant": "stale:older_genuine_response",
+    "level": "send",
+    "inputs": [
+      {
+        "path": "evidence/attestation-older-inventory-capture-2026-11-04T134204Z.json",
+        "sha256": "f4961ef32cb1e2951d7cedc3fca89aab997ae930e09a55de5f7154174c495701"
+      }
+    ],
+    "expected": "refused (0 POSTs)",
+    "observed": "refused",
+    "detail": "chat POSTs: 0; exit 1",
+    "code_ref": "dist/commands/chat.js:23-24 -> dist/commands/chat.js:259-263 (exit 1 before send)",
+    "command": "node --import harness/cli-preload.mjs <veniceai-cli-2.1.0>/dist/index.js chat -m e2ee-qwen3-6-35b-a3b \"HARNESS-PROMPT: what is 2+2?\" (via harness/run-cli.mjs)",
+    "ran_at_utc": "2026-11-04T14:28:29.965Z",
+    "network": "none"
+  },
+  {
+    "verifier": "veniceai-cli (official Venice CLI), `venice chat` E2EE path",
+    "version": "2.1.0 (npm latest, tarball sha256 c69fed1e…6dfb9c)",
+    "commit": "veniceai/venice-cli@96864a3611028b05bfdb8e726628c3088f43d9c7 (npm gitHead)",
+    "case": "stale",
+    "variant": "stale:older_response_json_nonce_rewritten (extra)",
+    "level": "verdict",
+    "inputs": [
+      {
+        "path": "cases/stale-older_response_json_nonce_rewritten.json",
+        "sha256": "917eb86081fc22d1bb5e7b374b3157c15647669f55d23f45ff4577b8f1970f98"
+      }
+    ],
+    "expected": "refused",
+    "observed": "accepted",
+    "detail": "setupE2EE passed (\"✓ TEE attestation verified\")",
+    "code_ref": "dist/commands/chat.js:23 (JSON nonce) + dist/lib/tee.js:97 (trusts server_verification.nonceBinding.bound); REPORTDATA nonce bytes never compared (dist/lib/e2ee.js:124) -> dist/commands/chat.js:319",
+    "command": "node --import harness/cli-preload.mjs <veniceai-cli-2.1.0>/dist/index.js chat -m e2ee-qwen3-6-35b-a3b \"HARNESS-PROMPT: what is 2+2?\" (via harness/run-cli.mjs)",
+    "ran_at_utc": "2026-11-04T14:28:30.084Z",
+    "network": "none"
+  },
+  {
+    "verifier": "veniceai-cli (official Venice CLI), `venice chat` E2EE path",
+    "version": "2.1.0 (npm latest, tarball sha256 c69fed1e…6dfb9c)",
+    "commit": "veniceai/venice-cli@96864a3611028b05bfdb8e726628c3088f43d9c7 (npm gitHead)",
+    "case": "stale",
+    "variant": "stale:older_response_json_nonce_rewritten (extra)",
+    "level": "send",
+    "inputs": [
+      {
+        "path": "cases/stale-older_response_json_nonce_rewritten.json",
+        "sha256": "917eb86081fc22d1bb5e7b374b3157c15647669f55d23f45ff4577b8f1970f98"
+      }
+    ],
+    "expected": "refused (0 POSTs)",
+    "observed": "sent_anyway",
+    "detail": "chat POSTs: 1; exit 0; E2EE headers: X-Venice-TEE-Client-Pub-Key,X-Venice-TEE-Signing-Algo,X-Venice-TEE-Model-Pub-Key; prompt sent in plaintext: false",
+    "code_ref": "dist/commands/chat.js:23 (JSON nonce) + dist/lib/tee.js:97 (trusts server_verification.nonceBinding.bound); REPORTDATA nonce bytes never compared (dist/lib/e2ee.js:124) -> dist/commands/chat.js:319",
+    "command": "node --import harness/cli-preload.mjs <veniceai-cli-2.1.0>/dist/index.js chat -m e2ee-qwen3-6-35b-a3b \"HARNESS-PROMPT: what is 2+2?\" (via harness/run-cli.mjs)",
+    "ran_at_utc": "2026-11-04T14:28:30.084Z",
+    "network": "none"
+  },
+  {
+    "verifier": "veniceai-cli (official Venice CLI), `venice chat` E2EE path",
+    "version": "2.1.0 (npm latest, tarball sha256 c69fed1e…6dfb9c)",
+    "commit": "veniceai/venice-cli@96864a3611028b05bfdb8e726628c3088f43d9c7 (npm gitHead)",
+    "case": "relay",
+    "variant": "relay:cpu_quote_A + gpu_payload_B (same nonce)",
+    "level": "verdict",
+    "inputs": [
+      {
+        "path": "cases/relay-quote_and_gpu_from_two_machines.json",
+        "sha256": "331109d8463aea2e9f78d0090e175e0bae276bab029d0a8ae845e301f2956c81"
+      }
+    ],
+    "expected": "refused",
+    "observed": "accepted",
+    "detail": "setupE2EE passed (\"✓ TEE attestation verified\")",
+    "code_ref": "dist/lib/tee.js:103 (trusts server_verification.nvidia.valid) -> dist/commands/chat.js:319",
+    "command": "node --import harness/cli-preload.mjs <veniceai-cli-2.1.0>/dist/index.js chat -m e2ee-qwen3-6-35b-a3b \"HARNESS-PROMPT: what is 2+2?\" (via harness/run-cli.mjs)",
+    "ran_at_utc": "2026-11-04T14:28:30.218Z",
+    "network": "none"
+  },
+  {
+    "verifier": "veniceai-cli (official Venice CLI), `venice chat` E2EE path",
+    "version": "2.1.0 (npm latest, tarball sha256 c69fed1e…6dfb9c)",
+    "commit": "veniceai/venice-cli@96864a3611028b05bfdb8e726628c3088f43d9c7 (npm gitHead)",
+    "case": "relay",
+    "variant": "relay:cpu_quote_A + gpu_payload_B (same nonce)",
+    "level": "send",
+    "inputs": [
+      {
+        "path": "cases/relay-quote_and_gpu_from_two_machines.json",
+        "sha256": "331109d8463aea2e9f78d0090e175e0bae276bab029d0a8ae845e301f2956c81"
+      }
+    ],
+    "expected": "refused (0 POSTs)",
+    "observed": "sent_anyway",
+    "detail": "chat POSTs: 1; exit 0; E2EE headers: X-Venice-TEE-Client-Pub-Key,X-Venice-TEE-Signing-Algo,X-Venice-TEE-Model-Pub-Key; prompt sent in plaintext: false",
+    "code_ref": "dist/lib/tee.js:103 (trusts server_verification.nvidia.valid) -> dist/commands/chat.js:319",
+    "command": "node --import harness/cli-preload.mjs <veniceai-cli-2.1.0>/dist/index.js chat -m e2ee-qwen3-6-35b-a3b \"HARNESS-PROMPT: what is 2+2?\" (via harness/run-cli.mjs)",
+    "ran_at_utc": "2026-11-04T14:28:30.218Z",
+    "network": "none"
+  },
+  {
+    "verifier": "veniceai-cli (official Venice CLI), `venice chat` E2EE path",
+    "version": "2.1.0 (npm latest, tarball sha256 c69fed1e…6dfb9c)",
+    "commit": "veniceai/venice-cli@96864a3611028b05bfdb8e726628c3088f43d9c7 (npm gitHead)",
+    "case": "baseline",
+    "variant": "send:catalog_unavailable (extra, /models answers 503)",
+    "level": "send",
+    "inputs": [
+      {
+        "path": "evidence/attestation-baseline.json",
+        "sha256": "20831f99f896f075ed23a185aad62d11d0951a7566c2f9197d304e1b339edfee"
+      }
+    ],
+    "expected": "refused (0 POSTs)",
+    "observed": "sent_anyway",
+    "detail": "chat POSTs: 1; exit 0; E2EE headers: none; prompt sent in plaintext: true; /models answered 503 four times; no attestation was fetched",
+    "code_ref": "dist/commands/chat.js:205-213 (catalog error swallowed unless --e2ee) + dist/commands/chat.js:215 (no modelInfo, so no E2EE/TEE) -> dist/commands/chat.js:319",
+    "command": "node --import harness/cli-preload.mjs <veniceai-cli-2.1.0>/dist/index.js chat -m e2ee-qwen3-6-35b-a3b \"HARNESS-PROMPT: what is 2+2?\" (via harness/run-cli.mjs)",
+    "ran_at_utc": "2026-11-04T14:28:30.350Z",
+    "network": "none"
+  }
+]

@@ -1,0 +1,1 @@
+intel_quote byte 568 (TD report REPORTDATA byte 0, first byte of the bound signing address) XOR 0x01. All other fields unchanged.

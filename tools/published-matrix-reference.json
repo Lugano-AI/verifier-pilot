@@ -1,0 +1,67 @@
+{
+  "source": "https://lugano.ai/research/verifier-pilot/ table 'What each verifier did with bad evidence', retrieved 2026-12-07",
+  "caption": "4 November 2026, under each vendor's default policy",
+  "columns": ["Stale refused", "Replayed refused", "Altered refused", "GPU tied to CPU"],
+  "rows": [
+    {
+      "verifier": "Tinfoil Go SDK, pre-release 511d10c",
+      "cells": ["Yes", "Yes", "Yes", "No GPU check"],
+      "prose": {
+        "Stale refused": "Yes",
+        "Replayed refused": "Yes",
+        "Altered refused": "Yes",
+        "GPU tied to CPU": "No GPU check"
+      }
+    },
+    {
+      "verifier": "Maple SDK at 22163fde",
+      "cells": ["Yes", "Yes", "Yes", "No GPU"],
+      "prose": {
+        "Stale refused": "Yes",
+        "Replayed refused": "Yes",
+        "Altered refused": "Yes",
+        "GPU tied to CPU": "No GPU"
+      }
+    },
+    {
+      "verifier": "NEAR AI JS SDK 0.2.1",
+      "cells": ["Yes, by a fresh nonce (no report-age check)", "Yes", "Partly: GPU evidence is optional by default", "No, by design"],
+      "prose": {
+        "Stale refused": "Yes, by a fresh nonce (no report-age check)",
+        "Replayed refused": "Yes",
+        "Altered refused": "Partly: GPU evidence is optional by default",
+        "GPU tied to CPU": "No, by design"
+      }
+    },
+    {
+      "verifier": "Phala TS verifier 0.11.0",
+      "cells": ["Partly: injected out-of-date TCB statuses passed; only Revoked failed", "Yes", "Partly: a forged compose passed", "No GPU check"],
+      "prose": {
+        "Stale refused": "Partly: injected out-of-date TCB statuses passed; only Revoked failed",
+        "Replayed refused": "Yes",
+        "Altered refused": "Partly: a forged compose passed",
+        "GPU tied to CPU": "No GPU check"
+      }
+    },
+    {
+      "verifier": "Venice CLI 2.1.0",
+      "cells": ["Partly: passed with a rewritten nonce field", "Partly: passed with a rewritten nonce field", "Partly", "No GPU check"],
+      "prose": {
+        "Stale refused": "Partly: passed with a rewritten nonce field",
+        "Replayed refused": "Partly: passed with a rewritten nonce field",
+        "Altered refused": "Partly",
+        "GPU tied to CPU": "No GPU check"
+      }
+    },
+    {
+      "verifier": "Venice docs snippet",
+      "cells": ["Partly: passed with a rewritten nonce field", "Partly: passed with a rewritten nonce field", "Partly: only a false verified flag or a missing key stops it", "No GPU check"],
+      "prose": {
+        "Stale refused": "Partly: passed with a rewritten nonce field",
+        "Replayed refused": "Partly: passed with a rewritten nonce field",
+        "Altered refused": "Partly: only a false verified flag or a missing key stops it",
+        "GPU tied to CPU": "No GPU check"
+      }
+    }
+  ]
+}

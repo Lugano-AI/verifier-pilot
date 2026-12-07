@@ -1,0 +1,1 @@
+Older genuine response; JSON nonce and request_nonce rewritten to 34a3cf2a58298a0904fbd4143724893d85445846dff42755bab19ecdd2cfae73. Its quote REPORTDATA and nvidia nonce still carry 903a1fa8319faff37c0cad8b4f25876027e70b1da7700e4880c6a8484d5339d9.

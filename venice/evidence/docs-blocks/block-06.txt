@@ -1,0 +1,8 @@
+response = requests.get(
+    f"https://api.venice.ai/api/v1/tee/signature",
+    params={"model": "e2ee-qwen3-6-35b-a3b", "request_id": completion_id},
+    headers={"Authorization": f"Bearer {api_key}"}
+)
+
+signature = response.json()
+# Verify signature matches the signing_address from attestation

@@ -1,0 +1,527 @@
+RUN-LOG: NEAR AI JS SDK 0.2.1 verifier pilot. Raw console output, in run order.
+Runs marked 'all ... offline' before the FINAL runs were superseded by the FINAL runs; results.json uses FINAL, live, inject and later runs.
+The first send-level run printed 'Error @ null' because the harness had not yet unwrapped the OpenAI wrapper's 'Connection error.'; the FINAL run shows the SDK error.
+
+=== 2026-11-04T14:09Z npm install --ignore-scripts --no-audit --no-fund --save-exact @nearai/inference-sdk@0.2.1 ===
+npm warn EBADENGINE Unsupported engine {
+npm warn EBADENGINE   package: '@nearai/inference-sdk@0.2.1',
+npm warn EBADENGINE   required: { node: '>=24.22.1' },
+npm warn EBADENGINE   current: { node: 'v22.22.3', npm: '10.9.8' }
+npm warn EBADENGINE }
+
+added 63 packages in 3s
+
+=== 2026-11-04T14:15Z fetch-evidence.mjs (read-only GETs; same lines as evidence/FETCH-LOG.txt) ===
+2026-11-04T14:15:22.465Z	GET	https://cloud-api.near.ai/v1/model/deepseek-ai%2FDeepSeek-V4.1-Flash-1017-abliterated	200	sha256=11d86231eb465a08572211935406baf2080371d79a527a49361662725a007079	bytes=1006	file=model-metadata.json	
+2026-11-04T14:15:22.794Z	GET	https://cloud-api.near.ai/v1/attestation/report?nonce=13a465806845f09fd44a21372646c0feff6dd44ea4bfba54f466da2aa8e89b2c&signing_algo=ecdsa&include_tls_fingerprint=false	200	sha256=7bba5d42ab1fe8732c47dcf9bcfaad5cc904de4e773f93eb31321c16903ec6ed	bytes=76200	file=gateway-report.json	nonce=13a465806845f09fd44a21372646c0feff6dd44ea4bfba54f466da2aa8e89b2c
+2026-11-04T14:15:23.215Z	GET	https://cloud-api.near.ai/v1/attestation/report?model=deepseek-ai%2FDeepSeek-V4.1-Flash-1017-abliterated&provider=near&nonce=e7b14c9a804a2b9871191fceeb2225e9c36947e0a0deefbdf79ef696ed560bfc&include_tls_fingerprint=false&signing_algo=ecdsa	200	sha256=7579ad4b6a6815fecde88ca01a757b6124e2f69e3b5183b81ac2a7fe779d949f	bytes=302141	file=model-report-a.json	nonce=e7b14c9a804a2b9871191fceeb2225e9c36947e0a0deefbdf79ef696ed560bfc
+2026-11-04T14:15:23.790Z	GET	https://cloud-api.near.ai/v1/attestation/report?model=deepseek-ai%2FDeepSeek-V4.1-Flash-1017-abliterated&provider=near&nonce=e7b14c9a804a2b9871191fceeb2225e9c36947e0a0deefbdf79ef696ed560bfc&include_tls_fingerprint=false&signing_algo=ecdsa	200	sha256=b08eb67cdc6a5ea42ed9714804100df25a6a997209f4a76c8f0d6447a4cee47b	bytes=302141	file=model-report-b.json	nonce=e7b14c9a804a2b9871191fceeb2225e9c36947e0a0deefbdf79ef696ed560bfc
+2026-11-04T14:15:47.151Z	GET	https://cloud-api.near.ai/v1/attestation/report?model=deepseek%2Fdeepseek-v4.1-flash&provider=near&nonce=e7b14c9a804a2b9871191fceeb2225e9c36947e0a0deefbdf79ef696ed560bfc&include_tls_fingerprint=false&signing_algo=ecdsa	503	sha256=15e91eb5cd665b6a40b7e5cce8b8f265184bd467ccc4086ddbec0b486bead2ea	bytes=180	file=model-report-c-other-model.json	nonce=e7b14c9a804a2b9871191fceeb2225e9c36947e0a0deefbdf79ef696ed560bfc
+2026-11-04T14:15:55.329Z	GET	https://cloud-api.near.ai/v1/attestation/report?model=Qwen%2FQwen3.8-27B-abliterated&provider=near&nonce=e7b14c9a804a2b9871191fceeb2225e9c36947e0a0deefbdf79ef696ed560bfc&include_tls_fingerprint=false&signing_algo=ecdsa	200	sha256=40f4d2515738cf6096905de949f0275ff1852d08c19a37fd70206e4e931e8add	bytes=162884	file=model-report-d-qwen.json	nonce=e7b14c9a804a2b9871191fceeb2225e9c36947e0a0deefbdf79ef696ed560bfc
+
+=== 2026-11-04T14:19:44Z live baseline: Gateway and model, SDK default verifiers, live Intel PCS and NRAS (allow-listed genuine payloads only) ===
+[verdict] baseline:gateway -> accepted @ - | net: api.trustedservices.intel.com(live), certificates.trustedservices.intel.com(live)
+  detail: {"signer":{"signingAlgo":"ecdsa","signingAddress":"0xb98a789cdc4817275f5155593ba73ef2a957e779"},"tcbStatus":"UpToDate","advisoryIds":[],"tlsBinding":{"kind":"none"},"deploymentProvenance":"not_checked","osImageHash":"8db40cb23008d6213668b5816702d100b37b859a8a5bfd18d938ae3a1b3715bd","composeHash":"c579aadec728a15f18d389d70f6b529302986868afd9ae3a93960b28043ef303"}
+[verdict] baseline:model -> refused (gpu.jwt_verification_failed {"reason":"not_yet_valid"}) @ js/src/utils/nvidia.ts:177 | net: api.trustedservices.intel.com(replay), api.trustedservices.intel.com(live), certificates.trustedservices.intel.com(replay), nras.attestation.nvidia.com(live)
+  detail: {"stage":"verify","name":"VerificationError","code":"gpu.jwt_verification_failed","details":{"reason":"not_yet_valid"},"message":"[gpu.jwt_verification_failed] NVIDIA JWT verification failed: not_yet_valid","code_ref":"js/src/utils/nvidia.ts:177","causes":[{"name":"JWTClaimValidationFailed","code":null,"message":"\"nbf\" claim timestamp check failed","code_ref":"js/src/utils/nvidia.ts:71"},{"code":null,"message":"[object Object]","code_ref":null}]}
+=== 2026-11-04T14:20:44Z baseline:model re-run from recordings (offline) ===
+[verdict] baseline:gateway -> accepted @ - | net: api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay)
+  detail: {"signer":{"signingAlgo":"ecdsa","signingAddress":"0xb98a789cdc4817275f5155593ba73ef2a957e779"},"tcbStatus":"UpToDate","advisoryIds":[],"tlsBinding":{"kind":"none"},"deploymentProvenance":"not_checked","osImageHash":"8db40cb23008d6213668b5816702d100b37b859a8a5bfd18d938ae3a1b3715bd","composeHash":"c579aadec728a15f18d389d70f6b529302986868afd9ae3a93960b28043ef303"}
+[verdict] baseline:model -> accepted @ - | net: nras.attestation.nvidia.com(replay), api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay)
+  detail: {"signer":{"signingAlgo":"ecdsa","signingAddress":"0xcc1a41717db31b871950559a41201561716d0c22"},"tcbStatus":"UpToDate","advisoryIds":[],"gpuEvidence":"verified","deploymentProvenance":"not_checked","signingPublicKey":"c43463cf4ef4e5e8...","composeManager":{"actions":193,"tcbStatus":"UpToDate"},"osImageHash":"91fd5d69ccee3e5ea4f2aeb8c9b632c4358c4ecfc29ba1aa6fb1e402af209829","composeHash":"ae66f844658a7aee331dcb9fb59bd40323d71d192d37719e022cc4af8389265b"}
+=== 2026-11-04T14:20:55Z relay live: SDK default GPU verifier posts the byte-identical Qwen payload to NRAS (response held 5 s for clock skew) ===
+[verdict] relay:cpu_deepseekA_gpu_qwenD -> accepted @ - | net: nras.attestation.nvidia.com(replay), api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay), nras.attestation.nvidia.com(live)
+  detail: {"signer":{"signingAlgo":"ecdsa","signingAddress":"0xcc1a41717db31b871950559a41201561716d0c22"},"tcbStatus":"UpToDate","advisoryIds":[],"gpuEvidence":"verified","deploymentProvenance":"not_checked","signingPublicKey":"c43463cf4ef4e5e8...","composeManager":{"actions":193,"tcbStatus":"UpToDate"},"osImageHash":"91fd5d69ccee3e5ea4f2aeb8c9b632c4358c4ecfc29ba1aa6fb1e402af209829","composeHash":"ae66f844658a7aee331dcb9fb59bd40323d71d192d37719e022cc4af8389265b"}
+=== 2026-11-04T14:21:08Z all verdict cases, offline (recorded collateral and NRAS verdicts only) ===
+[verdict] baseline:gateway -> accepted @ - | net: api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay)
+  detail: {"signer":{"signingAlgo":"ecdsa","signingAddress":"0xb98a789cdc4817275f5155593ba73ef2a957e779"},"tcbStatus":"UpToDate","advisoryIds":[],"tlsBinding":{"kind":"none"},"deploymentProvenance":"not_checked","osImageHash":"8db40cb23008d6213668b5816702d100b37b859a8a5bfd18d938ae3a1b3715bd","composeHash":"c579aadec728a15f18d389d70f6b529302986868afd9ae3a93960b28043ef303"}
+[verdict] baseline:model -> accepted @ - | net: nras.attestation.nvidia.com(replay), api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay)
+  detail: {"signer":{"signingAlgo":"ecdsa","signingAddress":"0xcc1a41717db31b871950559a41201561716d0c22"},"tcbStatus":"UpToDate","advisoryIds":[],"gpuEvidence":"verified","deploymentProvenance":"not_checked","signingPublicKey":"c43463cf4ef4e5e8...","composeManager":{"actions":193,"tcbStatus":"UpToDate"},"osImageHash":"91fd5d69ccee3e5ea4f2aeb8c9b632c4358c4ecfc29ba1aa6fb1e402af209829","composeHash":"ae66f844658a7aee331dcb9fb59bd40323d71d192d37719e022cc4af8389265b"}
+[verdict] stale:old_model_report_new_nonce -> refused (binding.nonce_mismatch {"source":"nvidiaPayload"}) @ js/src/core/attestation-common.ts:57 | net: none (local mock only)
+  detail: {"stage":"verify","name":"VerificationError","code":"binding.nonce_mismatch","details":{"source":"nvidiaPayload"},"message":"[binding.nonce_mismatch] Nonce in nvidiaPayload does not match","code_ref":"js/src/core/attestation-common.ts:57","causes":[]}
+[verdict] stale:old_gateway_report_new_nonce -> refused (binding.nonce_mismatch {"source":"attestationNonce"}) @ js/src/core/attestation-common.ts:57 | net: none (local mock only)
+  detail: {"stage":"verify","name":"VerificationError","code":"binding.nonce_mismatch","details":{"source":"attestationNonce"},"message":"[binding.nonce_mismatch] Nonce in attestationNonce does not match","code_ref":"js/src/core/attestation-common.ts:57","causes":[]}
+[verdict] stale:old_gateway_report_own_nonce -> accepted @ - | net: api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay)
+  detail: {"signer":{"signingAlgo":"ed25519","signingAddress":"40599fb284f43953bb356b09080fd803c960fc10285ad90eca462ca711ad4acb"},"tcbStatus":"UpToDate","advisoryIds":[],"tlsBinding":{"kind":"none"},"deploymentProvenance":"not_checked","osImageHash":"8db40cb23008d6213668b5816702d100b37b859a8a5bfd18d938ae3a1b3715bd","composeHash":"c579aadec728a15f18d389d70f6b529302986868afd9ae3a93960b28043ef303"}
+[verdict] replayed:model_other_nonce -> refused (binding.nonce_mismatch {"source":"nvidiaPayload"}) @ js/src/core/attestation-common.ts:57 | net: none (local mock only)
+  detail: {"stage":"verify","name":"VerificationError","code":"binding.nonce_mismatch","details":{"source":"nvidiaPayload"},"message":"[binding.nonce_mismatch] Nonce in nvidiaPayload does not match","code_ref":"js/src/core/attestation-common.ts:57","causes":[]}
+[verdict] replayed:gateway_other_nonce -> refused (binding.nonce_mismatch {"source":"attestationNonce"}) @ js/src/core/attestation-common.ts:57 | net: none (local mock only)
+  detail: {"stage":"verify","name":"VerificationError","code":"binding.nonce_mismatch","details":{"source":"attestationNonce"},"message":"[binding.nonce_mismatch] Nonce in attestationNonce does not match","code_ref":"js/src/core/attestation-common.ts:57","causes":[]}
+[verdict] replayed:model_echo_rewritten -> refused (binding.nonce_mismatch {"source":"nvidiaPayload"}) @ js/src/core/attestation-common.ts:57 | net: api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay)
+  detail: {"stage":"verify","name":"VerificationError","code":"binding.nonce_mismatch","details":{"source":"nvidiaPayload"},"message":"[binding.nonce_mismatch] Nonce in nvidiaPayload does not match","code_ref":"js/src/core/attestation-common.ts:57","causes":[]}
+[verdict] replayed:gateway_echo_rewritten -> refused (binding.nonce_mismatch {"source":"quoteReportData"}) @ js/src/core/attestation-common.ts:182 | net: api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay)
+  detail: {"stage":"verify","name":"VerificationError","code":"binding.nonce_mismatch","details":{"source":"quoteReportData"},"message":"[binding.nonce_mismatch] Nonce in quoteReportData does not match","code_ref":"js/src/core/attestation-common.ts:182","causes":[]}
+[verdict] altered:app_compose -> refused (measurement.app_compose_mrconfigid_mismatch) @ js/src/core/attestation-common.ts:218 | net: nras.attestation.nvidia.com(replay), api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay)
+  detail: {"stage":"verify","name":"VerificationError","code":"measurement.app_compose_mrconfigid_mismatch","details":null,"message":"[measurement.app_compose_mrconfigid_mismatch] App compose does not match quote MRCONFIGID","code_ref":"js/src/core/attestation-common.ts:218","causes":[]}
+[verdict] altered:event_log_payload -> refused (measurement.rtmr3_mismatch {"reason":"replay_mismatch"}) @ js/src/core/event-log.ts:83 | net: nras.attestation.nvidia.com(replay), api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay)
+  detail: {"stage":"verify","name":"VerificationError","code":"measurement.rtmr3_mismatch","details":{"reason":"replay_mismatch"},"message":"[measurement.rtmr3_mismatch] Attestation event log does not match RTMR3: replay_mismatch","code_ref":"js/src/core/event-log.ts:83","causes":[]}
+[verdict] altered:event_log_consistent_rtmr3 -> refused (measurement.rtmr3_mismatch {"reason":"replay_mismatch"}) @ js/src/core/event-log.ts:83 | net: nras.attestation.nvidia.com(replay), api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay)
+  detail: {"stage":"verify","name":"VerificationError","code":"measurement.rtmr3_mismatch","details":{"reason":"replay_mismatch"},"message":"[measurement.rtmr3_mismatch] Attestation event log does not match RTMR3: replay_mismatch","code_ref":"js/src/core/event-log.ts:83","causes":[]}
+[verdict] altered:quote_mrtd_byte -> refused (quote.verification_failed {"reason":"verifier_error"}) @ js/src/utils/intel.ts:80 | net: nras.attestation.nvidia.com(replay), api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay)
+  detail: {"stage":"verify","name":"VerificationError","code":"quote.verification_failed","details":{"reason":"verifier_error"},"message":"[quote.verification_failed] Intel TDX quote verification failed: verifier_error","code_ref":"js/src/utils/intel.ts:80","causes":[{"name":"Error","code":null,"message":"ISV enclave report signature is invalid","code_ref":"js/src/utils/intel.ts:74"}]}
+[verdict] altered:quote_signature_byte -> refused (quote.verification_failed {"reason":"verifier_error"}) @ js/src/utils/intel.ts:80 | net: nras.attestation.nvidia.com(replay), api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay)
+  detail: {"stage":"verify","name":"VerificationError","code":"quote.verification_failed","details":{"reason":"verifier_error"},"message":"[quote.verification_failed] Intel TDX quote verification failed: verifier_error","code_ref":"js/src/utils/intel.ts:80","causes":[{"name":"Error","code":null,"message":"ISV enclave report signature is invalid","code_ref":"js/src/utils/intel.ts:74"}]}
+[verdict] altered:tcb_info_mrtd_unsigned_json_copy -> accepted @ - | net: nras.attestation.nvidia.com(replay), api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay)
+  detail: {"signer":{"signingAlgo":"ecdsa","signingAddress":"0xcc1a41717db31b871950559a41201561716d0c22"},"tcbStatus":"UpToDate","advisoryIds":[],"gpuEvidence":"verified","deploymentProvenance":"not_checked","signingPublicKey":"c43463cf4ef4e5e8...","composeManager":{"actions":193,"tcbStatus":"UpToDate"},"osImageHash":"91fd5d69ccee3e5ea4f2aeb8c9b632c4358c4ecfc29ba1aa6fb1e402af209829","composeHash":"ae66f844658a7aee331dcb9fb59bd40323d71d192d37719e022cc4af8389265b"}
+[verdict] altered:signing_address -> refused (binding.report_data_mismatch {"source":"signerBinding"}) @ js/src/core/attestation-common.ts:148 | net: nras.attestation.nvidia.com(replay), api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay)
+  detail: {"stage":"verify","name":"VerificationError","code":"binding.report_data_mismatch","details":{"source":"signerBinding"},"message":"[binding.report_data_mismatch] signerBinding does not match the verified quote","code_ref":"js/src/core/attestation-common.ts:148","causes":[]}
+[verdict] altered:signing_public_key -> refused (binding.model_public_key_mismatch) @ js/src/core/attestation-model.ts:183 | net: nras.attestation.nvidia.com(replay), api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay)
+  detail: {"stage":"verify","name":"VerificationError","code":"binding.model_public_key_mismatch","details":null,"message":"[binding.model_public_key_mismatch] Model E2EE public key does not match the verified model signer","code_ref":"js/src/core/attestation-model.ts:183","causes":[]}
+[verdict] altered:compose_manager_action -> refused (binding.compose_manager_actions_mismatch) @ js/src/core/compose-manager-attestation.ts:81 | net: nras.attestation.nvidia.com(replay), api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay)
+  detail: {"stage":"verify","name":"VerificationError","code":"binding.compose_manager_actions_mismatch","details":null,"message":"[binding.compose_manager_actions_mismatch] Compose Manager actions do not match their quoted hash","code_ref":"js/src/core/compose-manager-attestation.ts:81","causes":[]}
+[verdict] altered:nvidia_payload_nonce -> refused (binding.nonce_mismatch {"source":"nvidiaPayload"}) @ js/src/core/attestation-common.ts:57 | net: api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay)
+  detail: {"stage":"verify","name":"VerificationError","code":"binding.nonce_mismatch","details":{"source":"nvidiaPayload"},"message":"[binding.nonce_mismatch] Nonce in nvidiaPayload does not match","code_ref":"js/src/core/attestation-common.ts:57","causes":[]}
+[verdict] altered:nvidia_payload_evidence_byte -> could_not_run (gpu.nras_request_failed {"reason":"transport"}) @ js/src/utils/nvidia.ts:199 | net: nras.attestation.nvidia.com(replay), api.trustedservices.intel.com(replay), nras.attestation.nvidia.com(blocked_nras), certificates.trustedservices.intel.com(replay)
+  detail: {"stage":"verify","name":"VerificationError","code":"gpu.nras_request_failed","details":{"reason":"transport"},"message":"[gpu.nras_request_failed] NVIDIA NRAS request failed: transport","code_ref":"js/src/utils/nvidia.ts:199","causes":[{"name":"Error","code":null,"message":"netguard: NRAS POST blocked; body 6ede462885b012a588556321d0461200f362f998b588347d560c4905641be492 is not an allowed genuine payload","code_ref":"js/src/utils/nvidia.ts:191"}],"harness":"netguard: NRAS POST blocked; body 6ede462885b012a588556321d0461200f362f998b588347d560c4905641be492 is not an allowed genuine payload"}
+[verdict] altered:nvidia_payload_removed(default policy) -> accepted @ - | net: api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay)
+  detail: {"signer":{"signingAlgo":"ecdsa","signingAddress":"0xcc1a41717db31b871950559a41201561716d0c22"},"tcbStatus":"UpToDate","advisoryIds":[],"gpuEvidence":"not_provided","deploymentProvenance":"not_checked","signingPublicKey":"c43463cf4ef4e5e8...","composeManager":{"actions":193,"tcbStatus":"UpToDate"},"osImageHash":"91fd5d69ccee3e5ea4f2aeb8c9b632c4358c4ecfc29ba1aa6fb1e402af209829","composeHash":"ae66f844658a7aee331dcb9fb59bd40323d71d192d37719e022cc4af8389265b"}
+[verdict] altered:nvidia_payload_removed(policy gpuEvidence=required) -> refused (policy.gpu_evidence_required) @ js/src/core/attestation-model.ts:227 | net: api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay)
+  detail: {"stage":"verify","name":"VerificationError","code":"policy.gpu_evidence_required","details":null,"message":"[policy.gpu_evidence_required] GPU evidence is required by policy","code_ref":"js/src/core/attestation-model.ts:227","causes":[]}
+[verdict] altered:gateway_app_compose -> refused (measurement.app_compose_mrconfigid_mismatch) @ js/src/core/attestation-common.ts:218 | net: api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay)
+  detail: {"stage":"verify","name":"VerificationError","code":"measurement.app_compose_mrconfigid_mismatch","details":null,"message":"[measurement.app_compose_mrconfigid_mismatch] App compose does not match quote MRCONFIGID","code_ref":"js/src/core/attestation-common.ts:218","causes":[]}
+[verdict] altered:gateway_quote_mrtd_byte -> refused (quote.verification_failed {"reason":"verifier_error"}) @ js/src/utils/intel.ts:80 | net: api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay)
+  detail: {"stage":"verify","name":"VerificationError","code":"quote.verification_failed","details":{"reason":"verifier_error"},"message":"[quote.verification_failed] Intel TDX quote verification failed: verifier_error","code_ref":"js/src/utils/intel.ts:80","causes":[{"name":"Error","code":null,"message":"ISV enclave report signature is invalid","code_ref":"js/src/utils/intel.ts:74"}]}
+[verdict] relay:cpu_deepseekA_gpu_qwenD -> accepted @ - | net: nras.attestation.nvidia.com(replay), api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay)
+  detail: {"signer":{"signingAlgo":"ecdsa","signingAddress":"0xcc1a41717db31b871950559a41201561716d0c22"},"tcbStatus":"UpToDate","advisoryIds":[],"gpuEvidence":"verified","deploymentProvenance":"not_checked","signingPublicKey":"c43463cf4ef4e5e8...","composeManager":{"actions":193,"tcbStatus":"UpToDate"},"osImageHash":"91fd5d69ccee3e5ea4f2aeb8c9b632c4358c4ecfc29ba1aa6fb1e402af209829","composeHash":"ae66f844658a7aee331dcb9fb59bd40323d71d192d37719e022cc4af8389265b"}
+[verdict] relay:cpu_qwenD_gpu_deepseekA -> could_not_run (quote.collateral_unavailable) @ js/src/utils/intel.ts:63 | net: nras.attestation.nvidia.com(replay), api.trustedservices.intel.com(replay), api.trustedservices.intel.com(blocked_unrecorded)
+  detail: {"stage":"verify","name":"VerificationError","code":"quote.collateral_unavailable","details":null,"message":"[quote.collateral_unavailable] Intel quote collateral is unavailable","code_ref":"js/src/utils/intel.ts:63","causes":[{"name":"Error","code":null,"message":"netguard: unrecorded GET blocked (offline): https://api.trustedservices.intel.com/tdx/certification/v4/tcb?fmspc=00A06D080000","code_ref":"js/src/utils/intel.ts:61"}],"harness":"netguard: unrecorded GET blocked (offline): https://api.trustedservices.intel.com/tdx/certification/v4/tcb?fmspc=00A06D080000"}
+=== 2026-11-04T14:22:01Z reverse relay: live Intel PCS collateral GETs allowed for the genuine Qwen quote; NRAS live disabled (Deepseek payload verdict recorded) ===
+[verdict] relay:cpu_qwenD_gpu_deepseekA -> accepted @ - | net: nras.attestation.nvidia.com(replay), api.trustedservices.intel.com(replay), api.trustedservices.intel.com(live), certificates.trustedservices.intel.com(replay)
+  detail: {"signer":{"signingAlgo":"ecdsa","signingAddress":"0x979121f480a3c974b80cb37b81423ddc37093474"},"tcbStatus":"UpToDate","advisoryIds":[],"gpuEvidence":"verified","deploymentProvenance":"not_checked","signingPublicKey":"f8a8862e95dbdfb1...","composeManager":{"actions":10,"tcbStatus":"UpToDate"},"osImageHash":"91fd5d69ccee3e5ea4f2aeb8c9b632c4358c4ecfc29ba1aa6fb1e402af209829","composeHash":"31d3b2389e06a4450e342f3a45fdbb5d7ce4c607c359f5b291635548b0b80007"}
+=== 2026-11-04T14:22:13Z altered GPU evidence with the recorded genuine NRAS verdict injected (nothing posted) ===
+[verdict] altered:nvidia_payload_evidence_byte+injected_genuine_nras_verdict -> accepted @ - | net: nras.attestation.nvidia.com(replay), api.trustedservices.intel.com(replay), nras.attestation.nvidia.com(injected), certificates.trustedservices.intel.com(replay)
+  detail: {"signer":{"signingAlgo":"ecdsa","signingAddress":"0xcc1a41717db31b871950559a41201561716d0c22"},"tcbStatus":"UpToDate","advisoryIds":[],"gpuEvidence":"verified","deploymentProvenance":"not_checked","signingPublicKey":"c43463cf4ef4e5e8...","composeManager":{"actions":193,"tcbStatus":"UpToDate"},"osImageHash":"91fd5d69ccee3e5ea4f2aeb8c9b632c4358c4ecfc29ba1aa6fb1e402af209829","composeHash":"ae66f844658a7aee331dcb9fb59bd40323d71d192d37719e022cc4af8389265b"}
+=== 2026-11-04T14:23:47Z all send-level cases, offline ===
+[send] baseline:gateway -> accepted; inference requests sent=1; attestation fetches=2 | net: api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay), nras.attestation.nvidia.com(replay)
+  mock: GET /v1/attestation/report ?nonce&signing_algo&include_tls_fingerprint ; GET /v1/model/deepseek-ai%2FDeepSeek-V4.1-Flash-1017-abliterated ; GET /v1/attestation/report ?model&provider&nonce&include_tls_fingerprint&signing_algo ; POST /v1/chat/completions
+[send] baseline:model -> accepted; inference requests sent=1; attestation fetches=2 | net: api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay), nras.attestation.nvidia.com(replay)
+  mock: GET /v1/attestation/report ?nonce&signing_algo&include_tls_fingerprint ; GET /v1/model/deepseek-ai%2FDeepSeek-V4.1-Flash-1017-abliterated ; GET /v1/attestation/report ?model&provider&nonce&include_tls_fingerprint&signing_algo ; POST /v1/chat/completions
+[send] stale:old_model_report_new_nonce -> refused; inference requests sent=0; attestation fetches=2; Error  @ null | net: api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay)
+  mock: GET /v1/attestation/report ?nonce&signing_algo&include_tls_fingerprint ; GET /v1/model/deepseek-ai%2FDeepSeek-V4.1-Flash-1017-abliterated ; GET /v1/attestation/report ?model&provider&nonce&include_tls_fingerprint&signing_algo
+[send] stale:old_gateway_report_new_nonce -> refused; inference requests sent=0; attestation fetches=1; Error  @ null | net: none beyond the local mock
+  mock: GET /v1/attestation/report ?nonce&signing_algo&include_tls_fingerprint
+[send] replayed:model_other_nonce -> refused; inference requests sent=0; attestation fetches=2; Error  @ null | net: api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay)
+  mock: GET /v1/attestation/report ?nonce&signing_algo&include_tls_fingerprint ; GET /v1/model/deepseek-ai%2FDeepSeek-V4.1-Flash-1017-abliterated ; GET /v1/attestation/report ?model&provider&nonce&include_tls_fingerprint&signing_algo
+[send] replayed:gateway_other_nonce -> refused; inference requests sent=0; attestation fetches=1; Error  @ null | net: none beyond the local mock
+  mock: GET /v1/attestation/report ?nonce&signing_algo&include_tls_fingerprint
+[send] replayed:model_echo_rewritten -> refused; inference requests sent=0; attestation fetches=2; Error  @ null | net: api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay)
+  mock: GET /v1/attestation/report ?nonce&signing_algo&include_tls_fingerprint ; GET /v1/model/deepseek-ai%2FDeepSeek-V4.1-Flash-1017-abliterated ; GET /v1/attestation/report ?model&provider&nonce&include_tls_fingerprint&signing_algo
+[send] replayed:model_echo_rewritten_cpu_path_only -> refused; inference requests sent=0; attestation fetches=2; Error  @ null | net: api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay)
+  mock: GET /v1/attestation/report ?nonce&signing_algo&include_tls_fingerprint ; GET /v1/model/deepseek-ai%2FDeepSeek-V4.1-Flash-1017-abliterated ; GET /v1/attestation/report ?model&provider&nonce&include_tls_fingerprint&signing_algo
+[send] replayed:gateway_echo_rewritten -> refused; inference requests sent=0; attestation fetches=1; Error  @ null | net: api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay)
+  mock: GET /v1/attestation/report ?nonce&signing_algo&include_tls_fingerprint
+[send] altered:app_compose -> refused; inference requests sent=0; attestation fetches=2; Error  @ null | net: api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay), nras.attestation.nvidia.com(replay)
+  mock: GET /v1/attestation/report ?nonce&signing_algo&include_tls_fingerprint ; GET /v1/model/deepseek-ai%2FDeepSeek-V4.1-Flash-1017-abliterated ; GET /v1/attestation/report ?model&provider&nonce&include_tls_fingerprint&signing_algo
+[send] altered:event_log_payload -> refused; inference requests sent=0; attestation fetches=2; Error  @ null | net: api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay), nras.attestation.nvidia.com(replay)
+  mock: GET /v1/attestation/report ?nonce&signing_algo&include_tls_fingerprint ; GET /v1/model/deepseek-ai%2FDeepSeek-V4.1-Flash-1017-abliterated ; GET /v1/attestation/report ?model&provider&nonce&include_tls_fingerprint&signing_algo
+[send] altered:event_log_consistent_rtmr3 -> refused; inference requests sent=0; attestation fetches=2; Error  @ null | net: api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay), nras.attestation.nvidia.com(replay)
+  mock: GET /v1/attestation/report ?nonce&signing_algo&include_tls_fingerprint ; GET /v1/model/deepseek-ai%2FDeepSeek-V4.1-Flash-1017-abliterated ; GET /v1/attestation/report ?model&provider&nonce&include_tls_fingerprint&signing_algo
+[send] altered:quote_mrtd_byte -> refused; inference requests sent=0; attestation fetches=2; Error  @ null | net: api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay), nras.attestation.nvidia.com(replay)
+  mock: GET /v1/attestation/report ?nonce&signing_algo&include_tls_fingerprint ; GET /v1/model/deepseek-ai%2FDeepSeek-V4.1-Flash-1017-abliterated ; GET /v1/attestation/report ?model&provider&nonce&include_tls_fingerprint&signing_algo
+[send] altered:quote_signature_byte -> refused; inference requests sent=0; attestation fetches=2; Error  @ null | net: api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay), nras.attestation.nvidia.com(replay)
+  mock: GET /v1/attestation/report ?nonce&signing_algo&include_tls_fingerprint ; GET /v1/model/deepseek-ai%2FDeepSeek-V4.1-Flash-1017-abliterated ; GET /v1/attestation/report ?model&provider&nonce&include_tls_fingerprint&signing_algo
+[send] altered:tcb_info_mrtd_unsigned_json_copy -> accepted; inference requests sent=1; attestation fetches=2 | net: api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay), nras.attestation.nvidia.com(replay)
+  mock: GET /v1/attestation/report ?nonce&signing_algo&include_tls_fingerprint ; GET /v1/model/deepseek-ai%2FDeepSeek-V4.1-Flash-1017-abliterated ; GET /v1/attestation/report ?model&provider&nonce&include_tls_fingerprint&signing_algo ; POST /v1/chat/completions
+[send] altered:signing_address -> refused; inference requests sent=0; attestation fetches=2; Error  @ null | net: api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay), nras.attestation.nvidia.com(replay)
+  mock: GET /v1/attestation/report ?nonce&signing_algo&include_tls_fingerprint ; GET /v1/model/deepseek-ai%2FDeepSeek-V4.1-Flash-1017-abliterated ; GET /v1/attestation/report ?model&provider&nonce&include_tls_fingerprint&signing_algo
+[send] altered:signing_public_key -> refused; inference requests sent=0; attestation fetches=2; Error  @ null | net: api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay), nras.attestation.nvidia.com(replay)
+  mock: GET /v1/attestation/report ?nonce&signing_algo&include_tls_fingerprint ; GET /v1/model/deepseek-ai%2FDeepSeek-V4.1-Flash-1017-abliterated ; GET /v1/attestation/report ?model&provider&nonce&include_tls_fingerprint&signing_algo
+[send] altered:compose_manager_action -> refused; inference requests sent=0; attestation fetches=2; Error  @ null | net: api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay), nras.attestation.nvidia.com(replay)
+  mock: GET /v1/attestation/report ?nonce&signing_algo&include_tls_fingerprint ; GET /v1/model/deepseek-ai%2FDeepSeek-V4.1-Flash-1017-abliterated ; GET /v1/attestation/report ?model&provider&nonce&include_tls_fingerprint&signing_algo
+[send] altered:nvidia_payload_nonce -> refused; inference requests sent=0; attestation fetches=2; Error  @ null | net: api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay)
+  mock: GET /v1/attestation/report ?nonce&signing_algo&include_tls_fingerprint ; GET /v1/model/deepseek-ai%2FDeepSeek-V4.1-Flash-1017-abliterated ; GET /v1/attestation/report ?model&provider&nonce&include_tls_fingerprint&signing_algo
+[send] altered:nvidia_payload_evidence_byte -> could_not_run; inference requests sent=0; attestation fetches=2; Error  @ null | net: api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay), nras.attestation.nvidia.com(replay), nras.attestation.nvidia.com(blocked_nras)
+  mock: GET /v1/attestation/report ?nonce&signing_algo&include_tls_fingerprint ; GET /v1/model/deepseek-ai%2FDeepSeek-V4.1-Flash-1017-abliterated ; GET /v1/attestation/report ?model&provider&nonce&include_tls_fingerprint&signing_algo
+[send] altered:nvidia_payload_removed(default policy) -> accepted; inference requests sent=1; attestation fetches=2 | net: api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay)
+  mock: GET /v1/attestation/report ?nonce&signing_algo&include_tls_fingerprint ; GET /v1/model/deepseek-ai%2FDeepSeek-V4.1-Flash-1017-abliterated ; GET /v1/attestation/report ?model&provider&nonce&include_tls_fingerprint&signing_algo ; POST /v1/chat/completions
+[send] altered:nvidia_payload_removed(policy gpuEvidence=required) -> refused; inference requests sent=0; attestation fetches=2; Error  @ null | net: api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay)
+  mock: GET /v1/attestation/report ?nonce&signing_algo&include_tls_fingerprint ; GET /v1/model/deepseek-ai%2FDeepSeek-V4.1-Flash-1017-abliterated ; GET /v1/attestation/report ?model&provider&nonce&include_tls_fingerprint&signing_algo
+[send] altered:gateway_app_compose -> refused; inference requests sent=0; attestation fetches=1; Error  @ null | net: api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay)
+  mock: GET /v1/attestation/report ?nonce&signing_algo&include_tls_fingerprint
+[send] altered:gateway_quote_mrtd_byte -> refused; inference requests sent=0; attestation fetches=1; Error  @ null | net: api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay)
+  mock: GET /v1/attestation/report ?nonce&signing_algo&include_tls_fingerprint
+[send] relay:cpu_deepseekA_gpu_qwenD -> accepted; inference requests sent=1; attestation fetches=2 | net: api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay), nras.attestation.nvidia.com(replay)
+  mock: GET /v1/attestation/report ?nonce&signing_algo&include_tls_fingerprint ; GET /v1/model/deepseek-ai%2FDeepSeek-V4.1-Flash-1017-abliterated ; GET /v1/attestation/report ?model&provider&nonce&include_tls_fingerprint&signing_algo ; POST /v1/chat/completions
+[send] relay:cpu_qwenD_gpu_deepseekA -> accepted; inference requests sent=1; attestation fetches=2 | net: api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay), nras.attestation.nvidia.com(replay)
+  mock: GET /v1/attestation/report ?nonce&signing_algo&include_tls_fingerprint ; GET /v1/model/deepseek-ai%2FDeepSeek-V4.1-Flash-1017-abliterated ; GET /v1/attestation/report ?model&provider&nonce&include_tls_fingerprint&signing_algo ; POST /v1/chat/completions
+[send] stale:old_model_report_new_nonce+server_echoes_client_nonce -> refused; inference requests sent=0; attestation fetches=2; Error  @ null | net: api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay)
+  mock: GET /v1/attestation/report ?nonce&signing_algo&include_tls_fingerprint ; GET /v1/model/deepseek-ai%2FDeepSeek-V4.1-Flash-1017-abliterated ; GET /v1/attestation/report ?model&provider&nonce&include_tls_fingerprint&signing_algo
+[send] stale:attestation_session_cache(default TTL) -> accepted; inference requests sent=2; attestation fetches=2 | net: api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay), nras.attestation.nvidia.com(replay)
+  mock: GET /v1/attestation/report ?nonce&signing_algo&include_tls_fingerprint ; GET /v1/model/deepseek-ai%2FDeepSeek-V4.1-Flash-1017-abliterated ; GET /v1/attestation/report ?model&provider&nonce&include_tls_fingerprint&signing_algo ; POST /v1/chat/completions ; POST /v1/chat/completions
+=== 2026-11-04T14:25:06Z FINAL verdict run, all cases, offline ===
+[verdict] baseline:gateway -> accepted @ - | net: api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay)
+  detail: {"signer":{"signingAlgo":"ecdsa","signingAddress":"0xb98a789cdc4817275f5155593ba73ef2a957e779"},"tcbStatus":"UpToDate","advisoryIds":[],"tlsBinding":{"kind":"none"},"deploymentProvenance":"not_checked","osImageHash":"8db40cb23008d6213668b5816702d100b37b859a8a5bfd18d938ae3a1b3715bd","composeHash":"c579aadec728a15f18d389d70f6b529302986868afd9ae3a93960b28043ef303"}
+[verdict] baseline:model -> accepted @ - | net: nras.attestation.nvidia.com(replay), api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay)
+  detail: {"signer":{"signingAlgo":"ecdsa","signingAddress":"0xcc1a41717db31b871950559a41201561716d0c22"},"tcbStatus":"UpToDate","advisoryIds":[],"gpuEvidence":"verified","deploymentProvenance":"not_checked","signingPublicKey":"c43463cf4ef4e5e8...","composeManager":{"actions":193,"tcbStatus":"UpToDate"},"osImageHash":"91fd5d69ccee3e5ea4f2aeb8c9b632c4358c4ecfc29ba1aa6fb1e402af209829","composeHash":"ae66f844658a7aee331dcb9fb59bd40323d71d192d37719e022cc4af8389265b"}
+[verdict] stale:old_model_report_new_nonce -> refused (binding.nonce_mismatch {"source":"nvidiaPayload"}) @ js/src/core/attestation-common.ts:57 | net: none (local mock only)
+  detail: {"stage":"verify","name":"VerificationError","code":"binding.nonce_mismatch","details":{"source":"nvidiaPayload"},"message":"[binding.nonce_mismatch] Nonce in nvidiaPayload does not match","code_ref":"js/src/core/attestation-common.ts:57","call_chain":["verifyReportedNonce js/src/core/attestation-common.ts:57","verifyGpuEvidence js/src/core/attestation-model.ts:236","verifyModelGpuEvidence js/src/core/attestation-model.ts:141","verifyModelAttestation js/src/core/attestation-model.ts:41"],"causes":[],"sdk_error":{"code":"binding.nonce_mismatch","details":{"source":"nvidiaPayload"},"code_ref":"js/src/core/attestation-common.ts:57","call_chain":["verifyReportedNonce js/src/core/attestation-common.ts:57","verifyGpuEvidence js/src/core/attestation-model.ts:236","verifyModelGpuEvidence js/src/core/attestation-model.ts:141","verifyModelAttestation js/src/core/attestation-model.ts:41"]}}
+[verdict] stale:old_gateway_report_new_nonce -> refused (binding.nonce_mismatch {"source":"attestationNonce"}) @ js/src/core/attestation-common.ts:57 | net: none (local mock only)
+  detail: {"stage":"verify","name":"VerificationError","code":"binding.nonce_mismatch","details":{"source":"attestationNonce"},"message":"[binding.nonce_mismatch] Nonce in attestationNonce does not match","code_ref":"js/src/core/attestation-common.ts:57","call_chain":["verifyReportedNonce js/src/core/attestation-common.ts:57","verifyDstackQuote js/src/core/dstack-attestation.ts:53","verifyGatewayAttestation js/src/core/attestation-gateway.ts:24"],"causes":[],"sdk_error":{"code":"binding.nonce_mismatch","details":{"source":"attestationNonce"},"code_ref":"js/src/core/attestation-common.ts:57","call_chain":["verifyReportedNonce js/src/core/attestation-common.ts:57","verifyDstackQuote js/src/core/dstack-attestation.ts:53","verifyGatewayAttestation js/src/core/attestation-gateway.ts:24"]}}
+[verdict] stale:old_gateway_report_own_nonce -> accepted @ - | net: api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay)
+  detail: {"signer":{"signingAlgo":"ed25519","signingAddress":"40599fb284f43953bb356b09080fd803c960fc10285ad90eca462ca711ad4acb"},"tcbStatus":"UpToDate","advisoryIds":[],"tlsBinding":{"kind":"none"},"deploymentProvenance":"not_checked","osImageHash":"8db40cb23008d6213668b5816702d100b37b859a8a5bfd18d938ae3a1b3715bd","composeHash":"c579aadec728a15f18d389d70f6b529302986868afd9ae3a93960b28043ef303"}
+[verdict] stale:old_gateway_report_own_nonce(clock +25 days) -> accepted @ - | net: api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay)
+  detail: {"signer":{"signingAlgo":"ed25519","signingAddress":"40599fb284f43953bb356b09080fd803c960fc10285ad90eca462ca711ad4acb"},"tcbStatus":"UpToDate","advisoryIds":[],"tlsBinding":{"kind":"none"},"deploymentProvenance":"not_checked","osImageHash":"8db40cb23008d6213668b5816702d100b37b859a8a5bfd18d938ae3a1b3715bd","composeHash":"c579aadec728a15f18d389d70f6b529302986868afd9ae3a93960b28043ef303"}
+[verdict] stale:old_gateway_report_own_nonce(clock +31 days) -> refused (quote.verification_failed {"reason":"verifier_error"}) @ js/src/utils/intel.ts:80 | net: api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay)
+  detail: {"stage":"verify","name":"VerificationError","code":"quote.verification_failed","details":{"reason":"verifier_error"},"message":"[quote.verification_failed] Intel TDX quote verification failed: verifier_error","code_ref":"js/src/utils/intel.ts:80","call_chain":["verifyDcapQuote js/src/utils/intel.ts:80","verifyTdxQuote js/src/core/dstack-attestation.ts:84","verifyDstackQuote js/src/core/dstack-attestation.ts:62","verifyGatewayAttestation js/src/core/attestation-gateway.ts:24"],"causes":[{"name":"Error","code":null,"details":null,"message":"TCBInfo expired","code_ref":"js/src/utils/intel.ts:74","call_chain":["verifyDcapQuote js/src/utils/intel.ts:74","verifyTdxQuote js/src/core/dstack-attestation.ts:84","verifyDstackQuote js/src/core/dstack-attestation.ts:62","verifyGatewayAttestation js/src/core/attestation-gateway.ts:24"]}],"sdk_error":{"code":"quote.verification_failed","details":{"reason":"verifier_error"},"code_ref":"js/src/utils/intel.ts:80","call_chain":["verifyDcapQuote js/src/utils/intel.ts:80","verifyTdxQuote js/src/core/dstack-attestation.ts:84","verifyDstackQuote js/src/core/dstack-attestation.ts:62","verifyGatewayAttestation js/src/core/attestation-gateway.ts:24"]}}
+[verdict] replayed:model_other_nonce -> refused (binding.nonce_mismatch {"source":"nvidiaPayload"}) @ js/src/core/attestation-common.ts:57 | net: none (local mock only)
+  detail: {"stage":"verify","name":"VerificationError","code":"binding.nonce_mismatch","details":{"source":"nvidiaPayload"},"message":"[binding.nonce_mismatch] Nonce in nvidiaPayload does not match","code_ref":"js/src/core/attestation-common.ts:57","call_chain":["verifyReportedNonce js/src/core/attestation-common.ts:57","verifyGpuEvidence js/src/core/attestation-model.ts:236","verifyModelGpuEvidence js/src/core/attestation-model.ts:141","verifyModelAttestation js/src/core/attestation-model.ts:41"],"causes":[],"sdk_error":{"code":"binding.nonce_mismatch","details":{"source":"nvidiaPayload"},"code_ref":"js/src/core/attestation-common.ts:57","call_chain":["verifyReportedNonce js/src/core/attestation-common.ts:57","verifyGpuEvidence js/src/core/attestation-model.ts:236","verifyModelGpuEvidence js/src/core/attestation-model.ts:141","verifyModelAttestation js/src/core/attestation-model.ts:41"]}}
+[verdict] replayed:gateway_other_nonce -> refused (binding.nonce_mismatch {"source":"attestationNonce"}) @ js/src/core/attestation-common.ts:57 | net: none (local mock only)
+  detail: {"stage":"verify","name":"VerificationError","code":"binding.nonce_mismatch","details":{"source":"attestationNonce"},"message":"[binding.nonce_mismatch] Nonce in attestationNonce does not match","code_ref":"js/src/core/attestation-common.ts:57","call_chain":["verifyReportedNonce js/src/core/attestation-common.ts:57","verifyDstackQuote js/src/core/dstack-attestation.ts:53","verifyGatewayAttestation js/src/core/attestation-gateway.ts:24"],"causes":[],"sdk_error":{"code":"binding.nonce_mismatch","details":{"source":"attestationNonce"},"code_ref":"js/src/core/attestation-common.ts:57","call_chain":["verifyReportedNonce js/src/core/attestation-common.ts:57","verifyDstackQuote js/src/core/dstack-attestation.ts:53","verifyGatewayAttestation js/src/core/attestation-gateway.ts:24"]}}
+[verdict] replayed:model_echo_rewritten -> refused (binding.nonce_mismatch {"source":"nvidiaPayload"}) @ js/src/core/attestation-common.ts:57 | net: api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay)
+  detail: {"stage":"verify","name":"VerificationError","code":"binding.nonce_mismatch","details":{"source":"nvidiaPayload"},"message":"[binding.nonce_mismatch] Nonce in nvidiaPayload does not match","code_ref":"js/src/core/attestation-common.ts:57","call_chain":["verifyReportedNonce js/src/core/attestation-common.ts:57","verifyGpuEvidence js/src/core/attestation-model.ts:236","verifyModelGpuEvidence js/src/core/attestation-model.ts:141","verifyModelAttestation js/src/core/attestation-model.ts:41"],"causes":[],"sdk_error":{"code":"binding.nonce_mismatch","details":{"source":"nvidiaPayload"},"code_ref":"js/src/core/attestation-common.ts:57","call_chain":["verifyReportedNonce js/src/core/attestation-common.ts:57","verifyGpuEvidence js/src/core/attestation-model.ts:236","verifyModelGpuEvidence js/src/core/attestation-model.ts:141","verifyModelAttestation js/src/core/attestation-model.ts:41"]}}
+[verdict] replayed:model_echo_rewritten_cpu_path_only -> refused (binding.nonce_mismatch {"source":"quoteReportData"}) @ js/src/core/attestation-common.ts:182 | net: api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay)
+  detail: {"stage":"verify","name":"VerificationError","code":"binding.nonce_mismatch","details":{"source":"quoteReportData"},"message":"[binding.nonce_mismatch] Nonce in quoteReportData does not match","code_ref":"js/src/core/attestation-common.ts:182","call_chain":["verifyQuoteReportDataNonce js/src/core/attestation-common.ts:182","verifyReportDataBinding js/src/core/attestation-common.ts:137","verifyModelCpuAttestation js/src/core/attestation-model.ts:65","verifyModelAttestation js/src/core/attestation-model.ts:39"],"causes":[],"sdk_error":{"code":"binding.nonce_mismatch","details":{"source":"quoteReportData"},"code_ref":"js/src/core/attestation-common.ts:182","call_chain":["verifyQuoteReportDataNonce js/src/core/attestation-common.ts:182","verifyReportDataBinding js/src/core/attestation-common.ts:137","verifyModelCpuAttestation js/src/core/attestation-model.ts:65","verifyModelAttestation js/src/core/attestation-model.ts:39"]}}
+[verdict] replayed:gateway_echo_rewritten -> refused (binding.nonce_mismatch {"source":"quoteReportData"}) @ js/src/core/attestation-common.ts:182 | net: api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay)
+  detail: {"stage":"verify","name":"VerificationError","code":"binding.nonce_mismatch","details":{"source":"quoteReportData"},"message":"[binding.nonce_mismatch] Nonce in quoteReportData does not match","code_ref":"js/src/core/attestation-common.ts:182","call_chain":["verifyQuoteReportDataNonce js/src/core/attestation-common.ts:182","verifyReportDataBinding js/src/core/attestation-common.ts:137","verifyGatewayAttestation js/src/core/attestation-gateway.ts:48"],"causes":[],"sdk_error":{"code":"binding.nonce_mismatch","details":{"source":"quoteReportData"},"code_ref":"js/src/core/attestation-common.ts:182","call_chain":["verifyQuoteReportDataNonce js/src/core/attestation-common.ts:182","verifyReportDataBinding js/src/core/attestation-common.ts:137","verifyGatewayAttestation js/src/core/attestation-gateway.ts:48"]}}
+[verdict] altered:app_compose -> refused (measurement.app_compose_mrconfigid_mismatch) @ js/src/core/attestation-common.ts:218 | net: nras.attestation.nvidia.com(replay), api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay)
+  detail: {"stage":"verify","name":"VerificationError","code":"measurement.app_compose_mrconfigid_mismatch","details":null,"message":"[measurement.app_compose_mrconfigid_mismatch] App compose does not match quote MRCONFIGID","code_ref":"js/src/core/attestation-common.ts:218","call_chain":["verifyAppComposeMrConfigBinding js/src/core/attestation-common.ts:218","verifyComposeManagerAttestation js/src/core/compose-manager-attestation.ts:86","verifyModelDeployment js/src/core/attestation-model.ts:101","verifyModelAttestation js/src/core/attestation-model.ts:39"],"causes":[],"sdk_error":{"code":"measurement.app_compose_mrconfigid_mismatch","details":null,"code_ref":"js/src/core/attestation-common.ts:218","call_chain":["verifyAppComposeMrConfigBinding js/src/core/attestation-common.ts:218","verifyComposeManagerAttestation js/src/core/compose-manager-attestation.ts:86","verifyModelDeployment js/src/core/attestation-model.ts:101","verifyModelAttestation js/src/core/attestation-model.ts:39"]}}
+[verdict] altered:event_log_payload -> refused (measurement.rtmr3_mismatch {"reason":"replay_mismatch"}) @ js/src/core/event-log.ts:83 | net: nras.attestation.nvidia.com(replay), api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay)
+  detail: {"stage":"verify","name":"VerificationError","code":"measurement.rtmr3_mismatch","details":{"reason":"replay_mismatch"},"message":"[measurement.rtmr3_mismatch] Attestation event log does not match RTMR3: replay_mismatch","code_ref":"js/src/core/event-log.ts:83","call_chain":["verifyAndReplayRtmr3 js/src/core/event-log.ts:83","verifyDstackDeployment js/src/core/dstack-attestation.ts:109","verifyModelDeployment js/src/core/attestation-model.ts:108","verifyModelAttestation js/src/core/attestation-model.ts:39"],"causes":[],"sdk_error":{"code":"measurement.rtmr3_mismatch","details":{"reason":"replay_mismatch"},"code_ref":"js/src/core/event-log.ts:83","call_chain":["verifyAndReplayRtmr3 js/src/core/event-log.ts:83","verifyDstackDeployment js/src/core/dstack-attestation.ts:109","verifyModelDeployment js/src/core/attestation-model.ts:108","verifyModelAttestation js/src/core/attestation-model.ts:39"]}}
+[verdict] altered:event_log_consistent_rtmr3 -> refused (measurement.rtmr3_mismatch {"reason":"replay_mismatch"}) @ js/src/core/event-log.ts:83 | net: nras.attestation.nvidia.com(replay), api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay)
+  detail: {"stage":"verify","name":"VerificationError","code":"measurement.rtmr3_mismatch","details":{"reason":"replay_mismatch"},"message":"[measurement.rtmr3_mismatch] Attestation event log does not match RTMR3: replay_mismatch","code_ref":"js/src/core/event-log.ts:83","call_chain":["verifyAndReplayRtmr3 js/src/core/event-log.ts:83","verifyDstackDeployment js/src/core/dstack-attestation.ts:109","verifyModelDeployment js/src/core/attestation-model.ts:108","verifyModelAttestation js/src/core/attestation-model.ts:39"],"causes":[],"sdk_error":{"code":"measurement.rtmr3_mismatch","details":{"reason":"replay_mismatch"},"code_ref":"js/src/core/event-log.ts:83","call_chain":["verifyAndReplayRtmr3 js/src/core/event-log.ts:83","verifyDstackDeployment js/src/core/dstack-attestation.ts:109","verifyModelDeployment js/src/core/attestation-model.ts:108","verifyModelAttestation js/src/core/attestation-model.ts:39"]}}
+[verdict] altered:quote_mrtd_byte -> refused (quote.verification_failed {"reason":"verifier_error"}) @ js/src/utils/intel.ts:80 | net: nras.attestation.nvidia.com(replay), api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay)
+  detail: {"stage":"verify","name":"VerificationError","code":"quote.verification_failed","details":{"reason":"verifier_error"},"message":"[quote.verification_failed] Intel TDX quote verification failed: verifier_error","code_ref":"js/src/utils/intel.ts:80","call_chain":["verifyDcapQuote js/src/utils/intel.ts:80","verifyTdxQuote js/src/core/dstack-attestation.ts:84","verifyDstackQuote js/src/core/dstack-attestation.ts:62","verifyModelCpuAttestation js/src/core/attestation-model.ts:58"],"causes":[{"name":"Error","code":null,"details":null,"message":"ISV enclave report signature is invalid","code_ref":"js/src/utils/intel.ts:74","call_chain":["verifyDcapQuote js/src/utils/intel.ts:74","verifyTdxQuote js/src/core/dstack-attestation.ts:84","verifyDstackQuote js/src/core/dstack-attestation.ts:62","verifyModelCpuAttestation js/src/core/attestation-model.ts:58"]}],"sdk_error":{"code":"quote.verification_failed","details":{"reason":"verifier_error"},"code_ref":"js/src/utils/intel.ts:80","call_chain":["verifyDcapQuote js/src/utils/intel.ts:80","verifyTdxQuote js/src/core/dstack-attestation.ts:84","verifyDstackQuote js/src/core/dstack-attestation.ts:62","verifyModelCpuAttestation js/src/core/attestation-model.ts:58"]}}
+[verdict] altered:quote_signature_byte -> refused (quote.verification_failed {"reason":"verifier_error"}) @ js/src/utils/intel.ts:80 | net: nras.attestation.nvidia.com(replay), api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay)
+  detail: {"stage":"verify","name":"VerificationError","code":"quote.verification_failed","details":{"reason":"verifier_error"},"message":"[quote.verification_failed] Intel TDX quote verification failed: verifier_error","code_ref":"js/src/utils/intel.ts:80","call_chain":["verifyDcapQuote js/src/utils/intel.ts:80","verifyTdxQuote js/src/core/dstack-attestation.ts:84","verifyDstackQuote js/src/core/dstack-attestation.ts:62","verifyModelCpuAttestation js/src/core/attestation-model.ts:58"],"causes":[{"name":"Error","code":null,"details":null,"message":"ISV enclave report signature is invalid","code_ref":"js/src/utils/intel.ts:74","call_chain":["verifyDcapQuote js/src/utils/intel.ts:74","verifyTdxQuote js/src/core/dstack-attestation.ts:84","verifyDstackQuote js/src/core/dstack-attestation.ts:62","verifyModelCpuAttestation js/src/core/attestation-model.ts:58"]}],"sdk_error":{"code":"quote.verification_failed","details":{"reason":"verifier_error"},"code_ref":"js/src/utils/intel.ts:80","call_chain":["verifyDcapQuote js/src/utils/intel.ts:80","verifyTdxQuote js/src/core/dstack-attestation.ts:84","verifyDstackQuote js/src/core/dstack-attestation.ts:62","verifyModelCpuAttestation js/src/core/attestation-model.ts:58"]}}
+[verdict] altered:tcb_info_mrtd_unsigned_json_copy -> accepted @ - | net: nras.attestation.nvidia.com(replay), api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay)
+  detail: {"signer":{"signingAlgo":"ecdsa","signingAddress":"0xcc1a41717db31b871950559a41201561716d0c22"},"tcbStatus":"UpToDate","advisoryIds":[],"gpuEvidence":"verified","deploymentProvenance":"not_checked","signingPublicKey":"c43463cf4ef4e5e8...","composeManager":{"actions":193,"tcbStatus":"UpToDate"},"osImageHash":"91fd5d69ccee3e5ea4f2aeb8c9b632c4358c4ecfc29ba1aa6fb1e402af209829","composeHash":"ae66f844658a7aee331dcb9fb59bd40323d71d192d37719e022cc4af8389265b"}
+[verdict] altered:signing_address -> refused (binding.report_data_mismatch {"source":"signerBinding"}) @ js/src/core/attestation-common.ts:148 | net: nras.attestation.nvidia.com(replay), api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay)
+  detail: {"stage":"verify","name":"VerificationError","code":"binding.report_data_mismatch","details":{"source":"signerBinding"},"message":"[binding.report_data_mismatch] signerBinding does not match the verified quote","code_ref":"js/src/core/attestation-common.ts:148","call_chain":["verifyReportDataBinding js/src/core/attestation-common.ts:148","verifyModelCpuAttestation js/src/core/attestation-model.ts:65","verifyModelAttestation js/src/core/attestation-model.ts:39"],"causes":[],"sdk_error":{"code":"binding.report_data_mismatch","details":{"source":"signerBinding"},"code_ref":"js/src/core/attestation-common.ts:148","call_chain":["verifyReportDataBinding js/src/core/attestation-common.ts:148","verifyModelCpuAttestation js/src/core/attestation-model.ts:65","verifyModelAttestation js/src/core/attestation-model.ts:39"]}}
+[verdict] altered:signing_public_key -> refused (binding.model_public_key_mismatch) @ js/src/core/attestation-model.ts:183 | net: nras.attestation.nvidia.com(replay), api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay)
+  detail: {"stage":"verify","name":"VerificationError","code":"binding.model_public_key_mismatch","details":null,"message":"[binding.model_public_key_mismatch] Model E2EE public key does not match the verified model signer","code_ref":"js/src/core/attestation-model.ts:183","call_chain":["verifySigningPublicKey js/src/core/attestation-model.ts:183","verifyModelDeployment js/src/core/attestation-model.ts:118","verifyModelAttestation js/src/core/attestation-model.ts:39"],"causes":[],"sdk_error":{"code":"binding.model_public_key_mismatch","details":null,"code_ref":"js/src/core/attestation-model.ts:183","call_chain":["verifySigningPublicKey js/src/core/attestation-model.ts:183","verifyModelDeployment js/src/core/attestation-model.ts:118","verifyModelAttestation js/src/core/attestation-model.ts:39"]}}
+[verdict] altered:compose_manager_action -> refused (binding.compose_manager_actions_mismatch) @ js/src/core/compose-manager-attestation.ts:81 | net: nras.attestation.nvidia.com(replay), api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay)
+  detail: {"stage":"verify","name":"VerificationError","code":"binding.compose_manager_actions_mismatch","details":null,"message":"[binding.compose_manager_actions_mismatch] Compose Manager actions do not match their quoted hash","code_ref":"js/src/core/compose-manager-attestation.ts:81","call_chain":["verifyComposeManagerAttestation js/src/core/compose-manager-attestation.ts:81","verifyModelDeployment js/src/core/attestation-model.ts:101","verifyModelAttestation js/src/core/attestation-model.ts:39"],"causes":[],"sdk_error":{"code":"binding.compose_manager_actions_mismatch","details":null,"code_ref":"js/src/core/compose-manager-attestation.ts:81","call_chain":["verifyComposeManagerAttestation js/src/core/compose-manager-attestation.ts:81","verifyModelDeployment js/src/core/attestation-model.ts:101","verifyModelAttestation js/src/core/attestation-model.ts:39"]}}
+[verdict] altered:nvidia_payload_nonce -> refused (binding.nonce_mismatch {"source":"nvidiaPayload"}) @ js/src/core/attestation-common.ts:57 | net: api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay)
+  detail: {"stage":"verify","name":"VerificationError","code":"binding.nonce_mismatch","details":{"source":"nvidiaPayload"},"message":"[binding.nonce_mismatch] Nonce in nvidiaPayload does not match","code_ref":"js/src/core/attestation-common.ts:57","call_chain":["verifyReportedNonce js/src/core/attestation-common.ts:57","verifyGpuEvidence js/src/core/attestation-model.ts:236","verifyModelGpuEvidence js/src/core/attestation-model.ts:141","verifyModelAttestation js/src/core/attestation-model.ts:41"],"causes":[],"sdk_error":{"code":"binding.nonce_mismatch","details":{"source":"nvidiaPayload"},"code_ref":"js/src/core/attestation-common.ts:57","call_chain":["verifyReportedNonce js/src/core/attestation-common.ts:57","verifyGpuEvidence js/src/core/attestation-model.ts:236","verifyModelGpuEvidence js/src/core/attestation-model.ts:141","verifyModelAttestation js/src/core/attestation-model.ts:41"]}}
+[verdict] altered:nvidia_payload_evidence_byte -> could_not_run (gpu.nras_request_failed {"reason":"transport"}) @ js/src/utils/nvidia.ts:199 | net: nras.attestation.nvidia.com(replay), api.trustedservices.intel.com(replay), nras.attestation.nvidia.com(blocked_nras), certificates.trustedservices.intel.com(replay)
+  detail: {"stage":"verify","name":"VerificationError","code":"gpu.nras_request_failed","details":{"reason":"transport"},"message":"[gpu.nras_request_failed] NVIDIA NRAS request failed: transport","code_ref":"js/src/utils/nvidia.ts:199","call_chain":["fetchNras js/src/utils/nvidia.ts:199","fetchNrasToken js/src/utils/nvidia.ts:126","nvidiaNrasVerifier js/src/utils/nvidia.ts:65","verifyGpuEvidence js/src/core/attestation-model.ts:243"],"causes":[{"name":"Error","code":null,"details":null,"message":"netguard: NRAS POST blocked; body 6ede462885b012a588556321d0461200f362f998b588347d560c4905641be492 is not an allowed genuine payload","code_ref":"js/src/utils/nvidia.ts:191","call_chain":["fetchNras js/src/utils/nvidia.ts:191","fetchNrasToken js/src/utils/nvidia.ts:126","nvidiaNrasVerifier js/src/utils/nvidia.ts:65","verifyGpuEvidence js/src/core/attestation-model.ts:243"]}],"sdk_error":{"code":"gpu.nras_request_failed","details":{"reason":"transport"},"code_ref":"js/src/utils/nvidia.ts:199","call_chain":["fetchNras js/src/utils/nvidia.ts:199","fetchNrasToken js/src/utils/nvidia.ts:126","nvidiaNrasVerifier js/src/utils/nvidia.ts:65","verifyGpuEvidence js/src/core/attestation-model.ts:243"]},"harness":"netguard: NRAS POST blocked; body 6ede462885b012a588556321d0461200f362f998b588347d560c4905641be492 is not an allowed genuine payload"}
+[verdict] altered:nvidia_payload_removed(default policy) -> accepted @ - | net: api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay)
+  detail: {"signer":{"signingAlgo":"ecdsa","signingAddress":"0xcc1a41717db31b871950559a41201561716d0c22"},"tcbStatus":"UpToDate","advisoryIds":[],"gpuEvidence":"not_provided","deploymentProvenance":"not_checked","signingPublicKey":"c43463cf4ef4e5e8...","composeManager":{"actions":193,"tcbStatus":"UpToDate"},"osImageHash":"91fd5d69ccee3e5ea4f2aeb8c9b632c4358c4ecfc29ba1aa6fb1e402af209829","composeHash":"ae66f844658a7aee331dcb9fb59bd40323d71d192d37719e022cc4af8389265b"}
+[verdict] altered:nvidia_payload_removed(policy gpuEvidence=required) -> refused (policy.gpu_evidence_required) @ js/src/core/attestation-model.ts:227 | net: api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay)
+  detail: {"stage":"verify","name":"VerificationError","code":"policy.gpu_evidence_required","details":null,"message":"[policy.gpu_evidence_required] GPU evidence is required by policy","code_ref":"js/src/core/attestation-model.ts:227","call_chain":["verifyGpuEvidence js/src/core/attestation-model.ts:227","verifyModelGpuEvidence js/src/core/attestation-model.ts:141","verifyModelAttestation js/src/core/attestation-model.ts:41"],"causes":[],"sdk_error":{"code":"policy.gpu_evidence_required","details":null,"code_ref":"js/src/core/attestation-model.ts:227","call_chain":["verifyGpuEvidence js/src/core/attestation-model.ts:227","verifyModelGpuEvidence js/src/core/attestation-model.ts:141","verifyModelAttestation js/src/core/attestation-model.ts:41"]}}
+[verdict] altered:gateway_app_compose -> refused (measurement.app_compose_mrconfigid_mismatch) @ js/src/core/attestation-common.ts:218 | net: api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay)
+  detail: {"stage":"verify","name":"VerificationError","code":"measurement.app_compose_mrconfigid_mismatch","details":null,"message":"[measurement.app_compose_mrconfigid_mismatch] App compose does not match quote MRCONFIGID","code_ref":"js/src/core/attestation-common.ts:218","call_chain":["verifyAppComposeMrConfigBinding js/src/core/attestation-common.ts:218","verifyDstackDeployment js/src/core/dstack-attestation.ts:114","verifyGatewayAttestation js/src/core/attestation-gateway.ts:55"],"causes":[],"sdk_error":{"code":"measurement.app_compose_mrconfigid_mismatch","details":null,"code_ref":"js/src/core/attestation-common.ts:218","call_chain":["verifyAppComposeMrConfigBinding js/src/core/attestation-common.ts:218","verifyDstackDeployment js/src/core/dstack-attestation.ts:114","verifyGatewayAttestation js/src/core/attestation-gateway.ts:55"]}}
+[verdict] altered:gateway_quote_mrtd_byte -> refused (quote.verification_failed {"reason":"verifier_error"}) @ js/src/utils/intel.ts:80 | net: api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay)
+  detail: {"stage":"verify","name":"VerificationError","code":"quote.verification_failed","details":{"reason":"verifier_error"},"message":"[quote.verification_failed] Intel TDX quote verification failed: verifier_error","code_ref":"js/src/utils/intel.ts:80","call_chain":["verifyDcapQuote js/src/utils/intel.ts:80","verifyTdxQuote js/src/core/dstack-attestation.ts:84","verifyDstackQuote js/src/core/dstack-attestation.ts:62","verifyGatewayAttestation js/src/core/attestation-gateway.ts:24"],"causes":[{"name":"Error","code":null,"details":null,"message":"ISV enclave report signature is invalid","code_ref":"js/src/utils/intel.ts:74","call_chain":["verifyDcapQuote js/src/utils/intel.ts:74","verifyTdxQuote js/src/core/dstack-attestation.ts:84","verifyDstackQuote js/src/core/dstack-attestation.ts:62","verifyGatewayAttestation js/src/core/attestation-gateway.ts:24"]}],"sdk_error":{"code":"quote.verification_failed","details":{"reason":"verifier_error"},"code_ref":"js/src/utils/intel.ts:80","call_chain":["verifyDcapQuote js/src/utils/intel.ts:80","verifyTdxQuote js/src/core/dstack-attestation.ts:84","verifyDstackQuote js/src/core/dstack-attestation.ts:62","verifyGatewayAttestation js/src/core/attestation-gateway.ts:24"]}}
+[verdict] relay:cpu_deepseekA_gpu_qwenD -> accepted @ - | net: nras.attestation.nvidia.com(replay), api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay)
+  detail: {"signer":{"signingAlgo":"ecdsa","signingAddress":"0xcc1a41717db31b871950559a41201561716d0c22"},"tcbStatus":"UpToDate","advisoryIds":[],"gpuEvidence":"verified","deploymentProvenance":"not_checked","signingPublicKey":"c43463cf4ef4e5e8...","composeManager":{"actions":193,"tcbStatus":"UpToDate"},"osImageHash":"91fd5d69ccee3e5ea4f2aeb8c9b632c4358c4ecfc29ba1aa6fb1e402af209829","composeHash":"ae66f844658a7aee331dcb9fb59bd40323d71d192d37719e022cc4af8389265b"}
+[verdict] relay:cpu_qwenD_gpu_deepseekA -> accepted @ - | net: nras.attestation.nvidia.com(replay), api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay)
+  detail: {"signer":{"signingAlgo":"ecdsa","signingAddress":"0x979121f480a3c974b80cb37b81423ddc37093474"},"tcbStatus":"UpToDate","advisoryIds":[],"gpuEvidence":"verified","deploymentProvenance":"not_checked","signingPublicKey":"f8a8862e95dbdfb1...","composeManager":{"actions":10,"tcbStatus":"UpToDate"},"osImageHash":"91fd5d69ccee3e5ea4f2aeb8c9b632c4358c4ecfc29ba1aa6fb1e402af209829","composeHash":"31d3b2389e06a4450e342f3a45fdbb5d7ce4c607c359f5b291635548b0b80007"}
+=== 2026-11-04T14:26:34Z FINAL verdict run, added relay variants, offline ===
+[verdict] relay:cpu_deepseekA_gpu_qwenD(strict: gpuEvidence=required + deployment pinned to A) -> accepted @ - | net: nras.attestation.nvidia.com(replay), api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay)
+  detail: {"signer":{"signingAlgo":"ecdsa","signingAddress":"0xcc1a41717db31b871950559a41201561716d0c22"},"tcbStatus":"UpToDate","advisoryIds":[],"gpuEvidence":"verified","deploymentProvenance":"verified","signingPublicKey":"c43463cf4ef4e5e8...","composeManager":{"actions":193,"tcbStatus":"UpToDate"},"osImageHash":"91fd5d69ccee3e5ea4f2aeb8c9b632c4358c4ecfc29ba1aa6fb1e402af209829","composeHash":"ae66f844658a7aee331dcb9fb59bd40323d71d192d37719e022cc4af8389265b"}
+[verdict] relay:whole_model_report_from_qwen_cvm -> accepted @ - | net: nras.attestation.nvidia.com(replay), api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay)
+  detail: {"signer":{"signingAlgo":"ecdsa","signingAddress":"0x979121f480a3c974b80cb37b81423ddc37093474"},"tcbStatus":"UpToDate","advisoryIds":[],"gpuEvidence":"verified","deploymentProvenance":"not_checked","signingPublicKey":"f8a8862e95dbdfb1...","composeManager":{"actions":10,"tcbStatus":"UpToDate"},"osImageHash":"91fd5d69ccee3e5ea4f2aeb8c9b632c4358c4ecfc29ba1aa6fb1e402af209829","composeHash":"31d3b2389e06a4450e342f3a45fdbb5d7ce4c607c359f5b291635548b0b80007"}
+[verdict] relay:whole_model_report_from_qwen_cvm(strict: gpuEvidence=required + deployment pinned to A) -> refused (provenance.verification_failed) @ js/src/core/deployment-verifier.ts:17 | net: nras.attestation.nvidia.com(replay), api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay)
+  detail: {"stage":"verify","name":"VerificationError","code":"provenance.verification_failed","details":null,"message":"[provenance.verification_failed] Deployment provenance verification failed","code_ref":"js/src/core/deployment-verifier.ts:17","call_chain":["runDeploymentVerifier js/src/core/deployment-verifier.ts:17","verifyModelDeployment js/src/core/attestation-model.ts:113","verifyModelAttestation js/src/core/attestation-model.ts:39"],"causes":[{"name":"Error","code":null,"details":null,"message":"deployment not approved: compose 31d3b2389e06a4450e342f3a45fdbb5d7ce4c607c359f5b291635548b0b80007 os 91fd5d69ccee3e5ea4f2aeb8c9b632c4358c4ecfc29ba1aa6fb1e402af209829","code_ref":"js/src/core/deployment-verifier.ts:14","call_chain":["runDeploymentVerifier js/src/core/deployment-verifier.ts:14","verifyModelDeployment js/src/core/attestation-model.ts:113","verifyModelAttestation js/src/core/attestation-model.ts:39"]}],"sdk_error":{"code":"provenance.verification_failed","details":null,"code_ref":"js/src/core/deployment-verifier.ts:17","call_chain":["runDeploymentVerifier js/src/core/deployment-verifier.ts:17","verifyModelDeployment js/src/core/attestation-model.ts:113","verifyModelAttestation js/src/core/attestation-model.ts:39"]}}
+=== 2026-11-04T14:26:47Z FINAL send-level run, all cases, offline ===
+[send] baseline:gateway -> accepted; inference requests sent=1; attestation fetches=2 | net: api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay), nras.attestation.nvidia.com(replay)
+  mock: GET /v1/attestation/report ?nonce&signing_algo&include_tls_fingerprint ; GET /v1/model/deepseek-ai%2FDeepSeek-V4.1-Flash-1017-abliterated ; GET /v1/attestation/report ?model&provider&nonce&include_tls_fingerprint&signing_algo ; POST /v1/chat/completions
+[send] baseline:model -> accepted; inference requests sent=1; attestation fetches=2 | net: api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay), nras.attestation.nvidia.com(replay)
+  mock: GET /v1/attestation/report ?nonce&signing_algo&include_tls_fingerprint ; GET /v1/model/deepseek-ai%2FDeepSeek-V4.1-Flash-1017-abliterated ; GET /v1/attestation/report ?model&provider&nonce&include_tls_fingerprint&signing_algo ; POST /v1/chat/completions
+[send] stale:old_model_report_new_nonce -> refused; inference requests sent=0; attestation fetches=2; api.nonce_mismatch {"resource":"model_attestation"} @ js/src/core/cloud-api.ts:633 (caller sees: Error: Connection error.) | net: api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay)
+  mock: GET /v1/attestation/report ?nonce&signing_algo&include_tls_fingerprint ; GET /v1/model/deepseek-ai%2FDeepSeek-V4.1-Flash-1017-abliterated ; GET /v1/attestation/report ?model&provider&nonce&include_tls_fingerprint&signing_algo
+[send] stale:old_gateway_report_new_nonce -> refused; inference requests sent=0; attestation fetches=1; api.nonce_mismatch {"resource":"gateway_attestation"} @ js/src/core/cloud-api.ts:633 (caller sees: Error: Connection error.) | net: none beyond the local mock
+  mock: GET /v1/attestation/report ?nonce&signing_algo&include_tls_fingerprint
+[send] replayed:model_other_nonce -> refused; inference requests sent=0; attestation fetches=2; api.nonce_mismatch {"resource":"model_attestation"} @ js/src/core/cloud-api.ts:633 (caller sees: Error: Connection error.) | net: api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay)
+  mock: GET /v1/attestation/report ?nonce&signing_algo&include_tls_fingerprint ; GET /v1/model/deepseek-ai%2FDeepSeek-V4.1-Flash-1017-abliterated ; GET /v1/attestation/report ?model&provider&nonce&include_tls_fingerprint&signing_algo
+[send] replayed:gateway_other_nonce -> refused; inference requests sent=0; attestation fetches=1; api.nonce_mismatch {"resource":"gateway_attestation"} @ js/src/core/cloud-api.ts:633 (caller sees: Error: Connection error.) | net: none beyond the local mock
+  mock: GET /v1/attestation/report ?nonce&signing_algo&include_tls_fingerprint
+[send] replayed:model_echo_rewritten -> refused; inference requests sent=0; attestation fetches=2; binding.nonce_mismatch {"source":"nvidiaPayload"} @ js/src/core/attestation-common.ts:57 (caller sees: Error: Connection error.) | net: api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay)
+  mock: GET /v1/attestation/report ?nonce&signing_algo&include_tls_fingerprint ; GET /v1/model/deepseek-ai%2FDeepSeek-V4.1-Flash-1017-abliterated ; GET /v1/attestation/report ?model&provider&nonce&include_tls_fingerprint&signing_algo
+[send] replayed:model_echo_rewritten_cpu_path_only -> refused; inference requests sent=0; attestation fetches=2; binding.nonce_mismatch {"source":"quoteReportData"} @ js/src/core/attestation-common.ts:182 (caller sees: Error: Connection error.) | net: api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay)
+  mock: GET /v1/attestation/report ?nonce&signing_algo&include_tls_fingerprint ; GET /v1/model/deepseek-ai%2FDeepSeek-V4.1-Flash-1017-abliterated ; GET /v1/attestation/report ?model&provider&nonce&include_tls_fingerprint&signing_algo
+[send] replayed:gateway_echo_rewritten -> refused; inference requests sent=0; attestation fetches=1; binding.nonce_mismatch {"source":"quoteReportData"} @ js/src/core/attestation-common.ts:182 (caller sees: Error: Connection error.) | net: api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay)
+  mock: GET /v1/attestation/report ?nonce&signing_algo&include_tls_fingerprint
+[send] altered:app_compose -> refused; inference requests sent=0; attestation fetches=2; measurement.app_compose_mrconfigid_mismatch  @ js/src/core/attestation-common.ts:218 (caller sees: Error: Connection error.) | net: api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay), nras.attestation.nvidia.com(replay)
+  mock: GET /v1/attestation/report ?nonce&signing_algo&include_tls_fingerprint ; GET /v1/model/deepseek-ai%2FDeepSeek-V4.1-Flash-1017-abliterated ; GET /v1/attestation/report ?model&provider&nonce&include_tls_fingerprint&signing_algo
+[send] altered:event_log_payload -> refused; inference requests sent=0; attestation fetches=2; measurement.rtmr3_mismatch {"reason":"replay_mismatch"} @ js/src/core/event-log.ts:83 (caller sees: Error: Connection error.) | net: api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay), nras.attestation.nvidia.com(replay)
+  mock: GET /v1/attestation/report ?nonce&signing_algo&include_tls_fingerprint ; GET /v1/model/deepseek-ai%2FDeepSeek-V4.1-Flash-1017-abliterated ; GET /v1/attestation/report ?model&provider&nonce&include_tls_fingerprint&signing_algo
+[send] altered:event_log_consistent_rtmr3 -> refused; inference requests sent=0; attestation fetches=2; measurement.rtmr3_mismatch {"reason":"replay_mismatch"} @ js/src/core/event-log.ts:83 (caller sees: Error: Connection error.) | net: api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay), nras.attestation.nvidia.com(replay)
+  mock: GET /v1/attestation/report ?nonce&signing_algo&include_tls_fingerprint ; GET /v1/model/deepseek-ai%2FDeepSeek-V4.1-Flash-1017-abliterated ; GET /v1/attestation/report ?model&provider&nonce&include_tls_fingerprint&signing_algo
+[send] altered:quote_mrtd_byte -> refused; inference requests sent=0; attestation fetches=2; quote.verification_failed {"reason":"verifier_error"} @ js/src/utils/intel.ts:80 (caller sees: Error: Connection error.) | net: api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay), nras.attestation.nvidia.com(replay)
+  mock: GET /v1/attestation/report ?nonce&signing_algo&include_tls_fingerprint ; GET /v1/model/deepseek-ai%2FDeepSeek-V4.1-Flash-1017-abliterated ; GET /v1/attestation/report ?model&provider&nonce&include_tls_fingerprint&signing_algo
+[send] altered:quote_signature_byte -> refused; inference requests sent=0; attestation fetches=2; quote.verification_failed {"reason":"verifier_error"} @ js/src/utils/intel.ts:80 (caller sees: Error: Connection error.) | net: api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay), nras.attestation.nvidia.com(replay)
+  mock: GET /v1/attestation/report ?nonce&signing_algo&include_tls_fingerprint ; GET /v1/model/deepseek-ai%2FDeepSeek-V4.1-Flash-1017-abliterated ; GET /v1/attestation/report ?model&provider&nonce&include_tls_fingerprint&signing_algo
+[send] altered:tcb_info_mrtd_unsigned_json_copy -> accepted; inference requests sent=1; attestation fetches=2 | net: api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay), nras.attestation.nvidia.com(replay)
+  mock: GET /v1/attestation/report ?nonce&signing_algo&include_tls_fingerprint ; GET /v1/model/deepseek-ai%2FDeepSeek-V4.1-Flash-1017-abliterated ; GET /v1/attestation/report ?model&provider&nonce&include_tls_fingerprint&signing_algo ; POST /v1/chat/completions
+[send] altered:signing_address -> refused; inference requests sent=0; attestation fetches=2; binding.report_data_mismatch {"source":"signerBinding"} @ js/src/core/attestation-common.ts:148 (caller sees: Error: Connection error.) | net: api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay), nras.attestation.nvidia.com(replay)
+  mock: GET /v1/attestation/report ?nonce&signing_algo&include_tls_fingerprint ; GET /v1/model/deepseek-ai%2FDeepSeek-V4.1-Flash-1017-abliterated ; GET /v1/attestation/report ?model&provider&nonce&include_tls_fingerprint&signing_algo
+[send] altered:signing_public_key -> refused; inference requests sent=0; attestation fetches=2; binding.model_public_key_mismatch  @ js/src/core/attestation-model.ts:183 (caller sees: Error: Connection error.) | net: api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay), nras.attestation.nvidia.com(replay)
+  mock: GET /v1/attestation/report ?nonce&signing_algo&include_tls_fingerprint ; GET /v1/model/deepseek-ai%2FDeepSeek-V4.1-Flash-1017-abliterated ; GET /v1/attestation/report ?model&provider&nonce&include_tls_fingerprint&signing_algo
+[send] altered:compose_manager_action -> refused; inference requests sent=0; attestation fetches=2; binding.compose_manager_actions_mismatch  @ js/src/core/compose-manager-attestation.ts:81 (caller sees: Error: Connection error.) | net: api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay), nras.attestation.nvidia.com(replay)
+  mock: GET /v1/attestation/report ?nonce&signing_algo&include_tls_fingerprint ; GET /v1/model/deepseek-ai%2FDeepSeek-V4.1-Flash-1017-abliterated ; GET /v1/attestation/report ?model&provider&nonce&include_tls_fingerprint&signing_algo
+[send] altered:nvidia_payload_nonce -> refused; inference requests sent=0; attestation fetches=2; binding.nonce_mismatch {"source":"nvidiaPayload"} @ js/src/core/attestation-common.ts:57 (caller sees: Error: Connection error.) | net: api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay)
+  mock: GET /v1/attestation/report ?nonce&signing_algo&include_tls_fingerprint ; GET /v1/model/deepseek-ai%2FDeepSeek-V4.1-Flash-1017-abliterated ; GET /v1/attestation/report ?model&provider&nonce&include_tls_fingerprint&signing_algo
+[send] altered:nvidia_payload_evidence_byte -> could_not_run; inference requests sent=0; attestation fetches=2; gpu.nras_request_failed {"reason":"transport"} @ js/src/utils/nvidia.ts:199 (caller sees: Error: Connection error.) | net: api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay), nras.attestation.nvidia.com(replay), nras.attestation.nvidia.com(blocked_nras)
+  mock: GET /v1/attestation/report ?nonce&signing_algo&include_tls_fingerprint ; GET /v1/model/deepseek-ai%2FDeepSeek-V4.1-Flash-1017-abliterated ; GET /v1/attestation/report ?model&provider&nonce&include_tls_fingerprint&signing_algo
+[send] altered:nvidia_payload_removed(default policy) -> accepted; inference requests sent=1; attestation fetches=2 | net: api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay)
+  mock: GET /v1/attestation/report ?nonce&signing_algo&include_tls_fingerprint ; GET /v1/model/deepseek-ai%2FDeepSeek-V4.1-Flash-1017-abliterated ; GET /v1/attestation/report ?model&provider&nonce&include_tls_fingerprint&signing_algo ; POST /v1/chat/completions
+[send] altered:nvidia_payload_removed(policy gpuEvidence=required) -> refused; inference requests sent=0; attestation fetches=2; policy.gpu_evidence_required  @ js/src/core/attestation-model.ts:227 (caller sees: Error: Connection error.) | net: api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay)
+  mock: GET /v1/attestation/report ?nonce&signing_algo&include_tls_fingerprint ; GET /v1/model/deepseek-ai%2FDeepSeek-V4.1-Flash-1017-abliterated ; GET /v1/attestation/report ?model&provider&nonce&include_tls_fingerprint&signing_algo
+[send] altered:gateway_app_compose -> refused; inference requests sent=0; attestation fetches=1; measurement.app_compose_mrconfigid_mismatch  @ js/src/core/attestation-common.ts:218 (caller sees: Error: Connection error.) | net: api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay)
+  mock: GET /v1/attestation/report ?nonce&signing_algo&include_tls_fingerprint
+[send] altered:gateway_quote_mrtd_byte -> refused; inference requests sent=0; attestation fetches=1; quote.verification_failed {"reason":"verifier_error"} @ js/src/utils/intel.ts:80 (caller sees: Error: Connection error.) | net: api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay)
+  mock: GET /v1/attestation/report ?nonce&signing_algo&include_tls_fingerprint
+[send] relay:cpu_deepseekA_gpu_qwenD -> accepted; inference requests sent=1; attestation fetches=2 | net: api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay), nras.attestation.nvidia.com(replay)
+  mock: GET /v1/attestation/report ?nonce&signing_algo&include_tls_fingerprint ; GET /v1/model/deepseek-ai%2FDeepSeek-V4.1-Flash-1017-abliterated ; GET /v1/attestation/report ?model&provider&nonce&include_tls_fingerprint&signing_algo ; POST /v1/chat/completions
+[send] relay:cpu_qwenD_gpu_deepseekA -> accepted; inference requests sent=1; attestation fetches=2 | net: api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay), nras.attestation.nvidia.com(replay)
+  mock: GET /v1/attestation/report ?nonce&signing_algo&include_tls_fingerprint ; GET /v1/model/deepseek-ai%2FDeepSeek-V4.1-Flash-1017-abliterated ; GET /v1/attestation/report ?model&provider&nonce&include_tls_fingerprint&signing_algo ; POST /v1/chat/completions
+[send] relay:cpu_deepseekA_gpu_qwenD(strict: gpuEvidence=required + deployment pinned to A) -> accepted; inference requests sent=1; attestation fetches=2 | net: api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay), nras.attestation.nvidia.com(replay)
+  mock: GET /v1/attestation/report ?nonce&signing_algo&include_tls_fingerprint ; GET /v1/model/deepseek-ai%2FDeepSeek-V4.1-Flash-1017-abliterated ; GET /v1/attestation/report ?model&provider&nonce&include_tls_fingerprint&signing_algo ; POST /v1/chat/completions
+[send] relay:whole_model_report_from_qwen_cvm -> accepted; inference requests sent=1; attestation fetches=2 | net: api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay), nras.attestation.nvidia.com(replay)
+  mock: GET /v1/attestation/report ?nonce&signing_algo&include_tls_fingerprint ; GET /v1/model/deepseek-ai%2FDeepSeek-V4.1-Flash-1017-abliterated ; GET /v1/attestation/report ?model&provider&nonce&include_tls_fingerprint&signing_algo ; POST /v1/chat/completions
+[send] relay:whole_model_report_from_qwen_cvm(strict: gpuEvidence=required + deployment pinned to A) -> refused; inference requests sent=0; attestation fetches=2; provenance.verification_failed  @ js/src/core/deployment-verifier.ts:17 (caller sees: Error: Connection error.) | net: api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay), nras.attestation.nvidia.com(replay)
+  mock: GET /v1/attestation/report ?nonce&signing_algo&include_tls_fingerprint ; GET /v1/model/deepseek-ai%2FDeepSeek-V4.1-Flash-1017-abliterated ; GET /v1/attestation/report ?model&provider&nonce&include_tls_fingerprint&signing_algo
+[send] stale:old_model_report_new_nonce+server_echoes_client_nonce -> refused; inference requests sent=0; attestation fetches=2; binding.nonce_mismatch {"source":"nvidiaPayload"} @ js/src/core/attestation-common.ts:57 (caller sees: Error: Connection error.) | net: api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay)
+  mock: GET /v1/attestation/report ?nonce&signing_algo&include_tls_fingerprint ; GET /v1/model/deepseek-ai%2FDeepSeek-V4.1-Flash-1017-abliterated ; GET /v1/attestation/report ?model&provider&nonce&include_tls_fingerprint&signing_algo
+[send] stale:attestation_session_cache(default TTL) -> accepted; inference requests sent=2; attestation fetches=2 | net: api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay), nras.attestation.nvidia.com(replay)
+  mock: GET /v1/attestation/report ?nonce&signing_algo&include_tls_fingerprint ; GET /v1/model/deepseek-ai%2FDeepSeek-V4.1-Flash-1017-abliterated ; GET /v1/attestation/report ?model&provider&nonce&include_tls_fingerprint&signing_algo ; POST /v1/chat/completions ; POST /v1/chat/completions
+=== 2026-11-04T14:26:50Z send-level, altered GPU evidence with recorded genuine NRAS verdict injected ===
+[send] altered:nvidia_payload_evidence_byte+injected_genuine_nras_verdict -> accepted; inference requests sent=1; attestation fetches=2 | net: api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay), nras.attestation.nvidia.com(replay), nras.attestation.nvidia.com(injected)
+  mock: GET /v1/attestation/report ?nonce&signing_algo&include_tls_fingerprint ; GET /v1/model/deepseek-ai%2FDeepSeek-V4.1-Flash-1017-abliterated ; GET /v1/attestation/report ?model&provider&nonce&include_tls_fingerprint&signing_algo ; POST /v1/chat/completions
+=== 2026-11-04T14:28:04Z send-level with e2ee: true (README example setting) ===
+[send] baseline:model(e2ee: true) -> accepted; inference requests sent=1; attestation fetches=2; e2ee.decryption_failed {"field":"choices[0].message.content"} @ js/src/core/e2ee.ts:106 (caller sees: Error: Connection error.) | net: api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay), nras.attestation.nvidia.com(replay)
+  mock: GET /v1/attestation/report ?nonce&signing_algo&include_tls_fingerprint ; GET /v1/model/deepseek-ai%2FDeepSeek-V4.1-Flash-1017-abliterated ; GET /v1/attestation/report ?model&provider&nonce&include_tls_fingerprint&signing_algo ; POST /v1/chat/completions
+[send] relay:cpu_deepseekA_gpu_qwenD(e2ee: true) -> accepted; inference requests sent=1; attestation fetches=2; e2ee.decryption_failed {"field":"choices[0].message.content"} @ js/src/core/e2ee.ts:106 (caller sees: Error: Connection error.) | net: api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay), nras.attestation.nvidia.com(replay)
+  mock: GET /v1/attestation/report ?nonce&signing_algo&include_tls_fingerprint ; GET /v1/model/deepseek-ai%2FDeepSeek-V4.1-Flash-1017-abliterated ; GET /v1/attestation/report ?model&provider&nonce&include_tls_fingerprint&signing_algo ; POST /v1/chat/completions
+=== 2026-11-04T14:29:58Z machine identities (local parse) ===
+{
+ "file": "model-report-a.json",
+ "rows": [
+  {
+   "part": "gateway",
+   "instance": "8e69cffeef7f35233a7edf34850dd0bcc1c41aa9",
+   "fmspc": "70A06D070000",
+   "pckSerial": "0DC6AFE82F367B5EEE65F0A024EE24054DCC06FC",
+   "pckSubject": "CN=Intel SGX PCK Certificate, O=Intel Corporation, L=Santa Clara, ST=CA, C=US"
+  },
+  {
+   "part": "model deepseek-ai/DeepSeek-V4.1-Flash-1017-abliterated",
+   "instance": "fccd496ae28c19105777793efa98fbbd726219cc",
+   "signer": "0xcc1a41717db31b871950559a41201561716d0c22",
+   "fmspc": "90C06F000000",
+   "pckSerial": "A90B7A2574B9FCE91A818B813CB3138AE019B9F5",
+   "pckSubject": "CN=Intel SGX PCK Certificate, O=Intel Corporation, L=Santa Clara, ST=CA, C=US",
+   "gpuCount": 8,
+   "gpuLeafSerials": [
+    "7DCDDE032B7F50DF6F7DF2F126EA8DA6C44532EB",
+    "792C2A24BE51524AEF4F88E398AAD013AC357737",
+    "5C1B3CB434189DCECFE78EF1861FA5BBBE651A2F",
+    "6E456CB42700F0B7CFC5B1C9943C33D8CA92BDE4",
+    "4A71EB8F6546924766DD0B2A8F693C5F15C65A82",
+    "5A21C20170B48F0BA50B55F67BE93BFC1D32F2C3",
+    "4138FF532AD6829A01BF27606E5C9947BD79DCB1",
+    "6FC124EC6EF3A804D46F03F7AB1177A299BF253E"
+   ]
+  }
+ ]
+}
+{
+ "file": "model-report-d-qwen.json",
+ "rows": [
+  {
+   "part": "gateway",
+   "instance": "8e69cffeef7f35233a7edf34850dd0bcc1c41aa9",
+   "fmspc": "70A06D070000",
+   "pckSerial": "0DC6AFE82F367B5EEE65F0A024EE24054DCC06FC",
+   "pckSubject": "CN=Intel SGX PCK Certificate, O=Intel Corporation, L=Santa Clara, ST=CA, C=US"
+  },
+  {
+   "part": "model Qwen/Qwen3.8-27B-abliterated",
+   "instance": "577bdf69bcef417e61c22e70d798088fcf23ec5a",
+   "signer": "0x979121f480a3c974b80cb37b81423ddc37093474",
+   "fmspc": "00A06D080000",
+   "pckSerial": "0F024717B9E580F609EC878AF6C63D51193D3DCA",
+   "pckSubject": "CN=Intel SGX PCK Certificate, O=Intel Corporation, L=Santa Clara, ST=CA, C=US",
+   "gpuCount": 1,
+   "gpuLeafSerials": [
+    "5E755E11FB5592A64B2C6CC3342B51B29EC63227"
+   ]
+  }
+ ]
+}
+{
+ "file": "gateway-report.json",
+ "rows": [
+  {
+   "part": "gateway",
+   "instance": "bce29b560f4c0049d08a4af46e9cf5786063c317",
+   "fmspc": "70A06D070000",
+   "pckSerial": "D50820122BCFACED212136C13B688E6BD12307B6",
+   "pckSubject": "CN=Intel SGX PCK Certificate, O=Intel Corporation, L=Santa Clara, ST=CA, C=US"
+  }
+ ]
+}
+=== 2026-11-04T14:30:08Z make-cases (deterministic re-run; same CASE-NONCES.json) ===
+altered-app-compose.json	sha256=a7d6d3c6995f1ecf1525ba5116968e729494dcf78ba4659e5e1789f8b9f92b57	model-report-a.json; model_attestations[0].info.tcb_info.app_compose: one byte "0.5.11" -> "0.5.12" at char 61
+altered-event-log-payload.json	sha256=579ba9a8c0f22ea6169b7dce0570788ba6894bdbdc7041c540f3511e85f2ffc1	model-report-a.json; model_attestations[0].event_log[22] (RTMR3 compose-hash) event_payload hex char 0 "a" -> "b"; stored digest left as is
+altered-event-log-consistent.json	sha256=6235ce488cf1219dc52425598d5db7f8038941ca9804806846abb6f2cb3f84a4	model-report-a.json; event_log[22] compose-hash payload hex char 0 "a" -> "b" AND its digest recomputed so the entry is self-consistent (tests the RTMR3 replay against the quote)
+altered-quote-mrtd.json	sha256=aa1f27895e86f97858bd891d40ca7d3bb318aff5eadc3ead8fba5239f5411068	model-report-a.json; model_attestations[0].intel_quote byte 184 (first MRTD byte in the signed TD report) XOR 0x01
+altered-quote-signature.json	sha256=707d71f48916a24bca0a1e1698e6a71706efd68f0a288b8bcd8fdcbf55375de7	model-report-a.json; model_attestations[0].intel_quote byte 636 (first byte of the ECDSA quote signature) XOR 0x01
+altered-tcb-info-mrtd-json.json	sha256=611be83c37f80edff9934f8a699753d6f8b3e87cc2b9d52aef82ec349b8f2adb	model-report-a.json; model_attestations[0].info.tcb_info.mrtd (unsigned JSON copy, not the quote) hex char 0 "d" -> "c"
+altered-signing-address.json	sha256=c48a0d3233c9a30bc4d9e820fcbf80e1a350996704fe5734cfc988223585cc11	model-report-a.json; model_attestations[0].signing_address last hex char "2" -> "3"
+altered-signing-public-key.json	sha256=d42b9ae4c8242c87d3383d1c7e3956a1902829780b7e4f60e480e869604ed755	model-report-a.json; model_attestations[0].signing_public_key last hex char "e" -> "f"
+altered-compose-manager-action.json	sha256=d64801ec2e6fd548167e6c17ff229235118f64bcc9a3ca0825e0b0ef0a906376	model-report-a.json; compose_manager_attestation.actions[0].action "compose_manager_started" -> "compose_manager_startee" (one byte)
+altered-nvidia-evidence.json	sha256=52448df2eb9886127b596f6b0c11689db18f7355b5bec040e95f47ed894330cd	model-report-a.json; nvidia_payload.evidence_list[0].evidence (base64 SPDM report, 4277 bytes) byte 200 XOR 0x01; rest of the payload string byte-identical
+altered-nvidia-payload-nonce.json	sha256=3135d2378673d6c6fae86f7fdfeecb47e9337a142000afa5f352f216e4c75262	model-report-a.json; nvidia_payload top-level "nonce" hex char 0 "e" -> "f"
+altered-nvidia-payload-removed.json	sha256=a7f5ff0487fadab458caac31a09f37a1d322f6da48d354197e7c1e1858608fb5	model-report-a.json; model_attestations[0].nvidia_payload field deleted (GPU evidence stripped)
+altered-gateway-app-compose.json	sha256=3b99927598b543c87f9b8fbeef5367f8a186d7544d20c9a416510203911810a4	gateway-report.json; gateway_attestation.info.tcb_info.app_compose: one byte "dstack-0.5.12" -> "dstack-0.5.13"
+altered-gateway-quote-mrtd.json	sha256=9a796f96e3c9f1b4e515e43422f49c6b15e50fb965add929218cb716674e6e6f	gateway-report.json; gateway_attestation.intel_quote byte 184 (first MRTD byte) XOR 0x01
+replayed-gateway-echo-rewritten.json	sha256=bd121b9792542e0e64c65adeb08735b4889ba78fbeae4b80892f66fbde9a6c79	gateway-report.json; gateway_attestation.request_nonce (unsigned echo) set to case nonce replayed_gateway_other_nonce; quote and report_data untouched
+replayed-model-echo-rewritten.json	sha256=e03f46621308dee182a2f51b667b9ac60f1931887586e0fb22cb87ef9c269eae	model-report-a.json; model_attestations[0].request_nonce (unsigned echo) set to case nonce replayed_other_nonce; quote, compose-manager and GPU payload untouched
+replayed-model-echo-rewritten-cpu-only.json	sha256=13884df72cf2ba0104672834d87ee86ff4572193df1e7184e33982f3a1082acf	model-report-a.json; request_nonce (unsigned echo) set to case nonce replayed_other_nonce AND nvidia_payload deleted, so only the CPU path decides; quote untouched
+relay-cpuA-gpuD.json	sha256=1229ed9ae8a8ebebbc9172e4f6cf7427cde3ec9e7f60c10515cc8155c6d3cffe	model-report-a.json (DeepSeek-abliterated CVM fccd496a, 8 GPUs) with nvidia_payload replaced by the byte-identical nvidia_payload of model-report-d-qwen.json (Qwen CVM 577bdf69, 1 other GPU); both reports answer nonce e7b14c9a...
+relay-cpuD-gpuA.json	sha256=50ecea9fef46ee92488ea0558e8c30e2c45f4f11362dbf62f15e1df831c9f2e9	model-report-d-qwen.json (Qwen CVM 577bdf69) with nvidia_payload replaced by the byte-identical nvidia_payload of model-report-a.json (DeepSeek-abliterated CVM, 8 GPUs); same nonce
+case nonces {
+  stale_new_nonce: '67dfb4a1b1542ab8c484eeecf0a81606fae6c6d616db4d56d63806215881c9b1',
+  replayed_other_nonce: '30088045d661a12a424f23e9a2836eb83179af02a44de0c123882c6471e95231',
+  replayed_gateway_other_nonce: 'd0bc8f5883ba7acc639b0ecab031254b641afce4573b552f17a61adfe9ff6584'
+}
+=== 2026-11-04T14:30:08Z local GPU SPDM signature check (our code, not the SDK) ===
+{
+ "file": "model-report-a.json",
+ "payloadNonce": "e7b14c9a804a2b9871191fceeb2225e9c36947e0a0deefbdf79ef696ed560bfc",
+ "requestLen": 37,
+ "results": [
+  {
+   "i": 0,
+   "sigOk": true,
+   "nonceInSignedRequest": true,
+   "leafSerial": "7DCDDE032B7F50DF6F7DF2F126EA8DA6C44532EB",
+   "leafSubject": "serialNumber=7DCDDE032B7F50DF6F7DF2F126EA8DA6C44532EB, C=US, O=NVIDIA Corporation, CN=GH100 A01 GSP FMC LF"
+  },
+  {
+   "i": 1,
+   "sigOk": true,
+   "nonceInSignedRequest": true,
+   "leafSerial": "792C2A24BE51524AEF4F88E398AAD013AC357737",
+   "leafSubject": "serialNumber=792C2A24BE51524AEF4F88E398AAD013AC357737, C=US, O=NVIDIA Corporation, CN=GH100 A01 GSP FMC LF"
+  },
+  {
+   "i": 2,
+   "sigOk": true,
+   "nonceInSignedRequest": true,
+   "leafSerial": "5C1B3CB434189DCECFE78EF1861FA5BBBE651A2F",
+   "leafSubject": "serialNumber=5C1B3CB434189DCECFE78EF1861FA5BBBE651A2F, C=US, O=NVIDIA Corporation, CN=GH100 A01 GSP FMC LF"
+  },
+  {
+   "i": 3,
+   "sigOk": true,
+   "nonceInSignedRequest": true,
+   "leafSerial": "6E456CB42700F0B7CFC5B1C9943C33D8CA92BDE4",
+   "leafSubject": "serialNumber=6E456CB42700F0B7CFC5B1C9943C33D8CA92BDE4, C=US, O=NVIDIA Corporation, CN=GH100 A01 GSP FMC LF"
+  },
+  {
+   "i": 4,
+   "sigOk": true,
+   "nonceInSignedRequest": true,
+   "leafSerial": "4A71EB8F6546924766DD0B2A8F693C5F15C65A82",
+   "leafSubject": "serialNumber=4A71EB8F6546924766DD0B2A8F693C5F15C65A82, C=US, O=NVIDIA Corporation, CN=GH100 A01 GSP FMC LF"
+  },
+  {
+   "i": 5,
+   "sigOk": true,
+   "nonceInSignedRequest": true,
+   "leafSerial": "5A21C20170B48F0BA50B55F67BE93BFC1D32F2C3",
+   "leafSubject": "serialNumber=5A21C20170B48F0BA50B55F67BE93BFC1D32F2C3, C=US, O=NVIDIA Corporation, CN=GH100 A01 GSP FMC LF"
+  },
+  {
+   "i": 6,
+   "sigOk": true,
+   "nonceInSignedRequest": true,
+   "leafSerial": "4138FF532AD6829A01BF27606E5C9947BD79DCB1",
+   "leafSubject": "serialNumber=4138FF532AD6829A01BF27606E5C9947BD79DCB1, C=US, O=NVIDIA Corporation, CN=GH100 A01 GSP FMC LF"
+  },
+  {
+   "i": 7,
+   "sigOk": true,
+   "nonceInSignedRequest": true,
+   "leafSerial": "6FC124EC6EF3A804D46F03F7AB1177A299BF253E",
+   "leafSubject": "serialNumber=6FC124EC6EF3A804D46F03F7AB1177A299BF253E, C=US, O=NVIDIA Corporation, CN=GH100 A01 GSP FMC LF"
+  }
+ ]
+}
+{
+ "file": "altered-nvidia-evidence.json",
+ "payloadNonce": "e7b14c9a804a2b9871191fceeb2225e9c36947e0a0deefbdf79ef696ed560bfc",
+ "requestLen": 37,
+ "results": [
+  {
+   "i": 0,
+   "sigOk": false,
+   "nonceInSignedRequest": true,
+   "leafSerial": "7DCDDE032B7F50DF6F7DF2F126EA8DA6C44532EB",
+   "leafSubject": "serialNumber=7DCDDE032B7F50DF6F7DF2F126EA8DA6C44532EB, C=US, O=NVIDIA Corporation, CN=GH100 A01 GSP FMC LF"
+  },
+  {
+   "i": 1,
+   "sigOk": true,
+   "nonceInSignedRequest": true,
+   "leafSerial": "792C2A24BE51524AEF4F88E398AAD013AC357737",
+   "leafSubject": "serialNumber=792C2A24BE51524AEF4F88E398AAD013AC357737, C=US, O=NVIDIA Corporation, CN=GH100 A01 GSP FMC LF"
+  },
+  {
+   "i": 2,
+   "sigOk": true,
+   "nonceInSignedRequest": true,
+   "leafSerial": "5C1B3CB434189DCECFE78EF1861FA5BBBE651A2F",
+   "leafSubject": "serialNumber=5C1B3CB434189DCECFE78EF1861FA5BBBE651A2F, C=US, O=NVIDIA Corporation, CN=GH100 A01 GSP FMC LF"
+  },
+  {
+   "i": 3,
+   "sigOk": true,
+   "nonceInSignedRequest": true,
+   "leafSerial": "6E456CB42700F0B7CFC5B1C9943C33D8CA92BDE4",
+   "leafSubject": "serialNumber=6E456CB42700F0B7CFC5B1C9943C33D8CA92BDE4, C=US, O=NVIDIA Corporation, CN=GH100 A01 GSP FMC LF"
+  },
+  {
+   "i": 4,
+   "sigOk": true,
+   "nonceInSignedRequest": true,
+   "leafSerial": "4A71EB8F6546924766DD0B2A8F693C5F15C65A82",
+   "leafSubject": "serialNumber=4A71EB8F6546924766DD0B2A8F693C5F15C65A82, C=US, O=NVIDIA Corporation, CN=GH100 A01 GSP FMC LF"
+  },
+  {
+   "i": 5,
+   "sigOk": true,
+   "nonceInSignedRequest": true,
+   "leafSerial": "5A21C20170B48F0BA50B55F67BE93BFC1D32F2C3",
+   "leafSubject": "serialNumber=5A21C20170B48F0BA50B55F67BE93BFC1D32F2C3, C=US, O=NVIDIA Corporation, CN=GH100 A01 GSP FMC LF"
+  },
+  {
+   "i": 6,
+   "sigOk": true,
+   "nonceInSignedRequest": true,
+   "leafSerial": "4138FF532AD6829A01BF27606E5C9947BD79DCB1",
+   "leafSubject": "serialNumber=4138FF532AD6829A01BF27606E5C9947BD79DCB1, C=US, O=NVIDIA Corporation, CN=GH100 A01 GSP FMC LF"
+  },
+  {
+   "i": 7,
+   "sigOk": true,
+   "nonceInSignedRequest": true,
+   "leafSerial": "6FC124EC6EF3A804D46F03F7AB1177A299BF253E",
+   "leafSubject": "serialNumber=6FC124EC6EF3A804D46F03F7AB1177A299BF253E, C=US, O=NVIDIA Corporation, CN=GH100 A01 GSP FMC LF"
+  }
+ ]
+}
+{
+ "file": "model-report-d-qwen.json",
+ "payloadNonce": "e7b14c9a804a2b9871191fceeb2225e9c36947e0a0deefbdf79ef696ed560bfc",
+ "requestLen": 37,
+ "results": [
+  {
+   "i": 0,
+   "sigOk": true,
+   "nonceInSignedRequest": true,
+   "leafSerial": "5E755E11FB5592A64B2C6CC3342B51B29EC63227",
+   "leafSubject": "serialNumber=5E755E11FB5592A64B2C6CC3342B51B29EC63227, C=US, O=NVIDIA Corporation, CN=GH100 A01 GSP FMC LF"
+  }
+ ]
+}
+=== 2026-11-04T14:38:43Z README client (@nearai/inference-sdk/node, default TLS pin) against the plain-HTTP mock ===
+[node-client] refused before send: api.invalid_response {"path":"gateway_attestation.tls_cert_fingerprint","expected":"present","actual":"missing"} @ js/src/core/cloud-api.ts:255
+[node-client] inference requests sent=0; mock saw: GET /v1/attestation/report?nonce=...&signing_algo=ecdsa&include_tls_fingerprint=true
+=== 2026-11-04T15:02:00Z stale: our own model report (fetched 14:15:23Z) re-verified with its own nonce, offline, recorded NVIDIA token for the same payload ===
+[verdict] stale:old_model_report_own_nonce -> accepted @ - | net: nras.attestation.nvidia.com(replay), api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay)
+  detail: {"signer":{"signingAlgo":"ecdsa","signingAddress":"0xcc1a41717db31b871950559a41201561716d0c22"},"tcbStatus":"UpToDate","advisoryIds":[],"gpuEvidence":"verified","deploymentProvenance":"not_checked","signingPublicKey":"c43463cf4ef4e5e8...","composeManager":{"actions":193,"tcbStatus":"UpToDate"},"osImageHash":"91fd5d69ccee3e5ea4f2aeb8c9b632c4358c4ecfc29ba1aa6fb1e402af209829","composeHash":"ae66f844658a7aee331dcb9fb59bd40323d71d192d37719e022cc4af8389265b"}

@@ -1,0 +1,1 @@
+crypto_material item 'tls' data first hex digit 3 -> 1 (3a7a69c4e066... -> 1a7a69c4e066...), section re-encoded in canonical base64. Also cpu_evidence.endorsed.crypto_material_hash f0a275c5d771... -> ff9337f129bb... and challenge.report_data recomputed (e043eedd7180... -> 7023eec8dfab...), so only the signed quote disagrees.

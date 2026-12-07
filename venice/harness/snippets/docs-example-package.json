@@ -1,0 +1,1 @@
+{"name":"venice-docs-example-harness","private":true,"type":"module","dependencies":{"@noble/ciphers":"^2.4.0","@noble/hashes":"^2.4.0","elliptic":"^6.6.1"}}

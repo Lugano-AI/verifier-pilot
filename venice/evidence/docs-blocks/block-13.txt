@@ -1,0 +1,10 @@
+function validateClientPubkey(pubkeyHex) {
+  if (pubkeyHex.length !== 130 || !pubkeyHex.startsWith('04')) {
+    throw new Error(`Client pubkey must be 130 hex chars starting with '04' (got ${pubkeyHex.length})`)
+  }
+}
+
+function isValidEncrypted(s) {
+  // Minimum: ephemeral_pub (65) + nonce (12) + tag (16) = 93 bytes = 186 hex chars
+  return s.length >= 186 && /^[0-9a-fA-F]+$/.test(s)
+}

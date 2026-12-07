@@ -1,0 +1,16 @@
+import { ec as EC } from 'elliptic'
+
+function generateEphemeralKeyPair() {
+  const ec = new EC('secp256k1')
+  const keyPair = ec.genKeyPair()
+
+  return {
+    privateKey: new Uint8Array(keyPair.getPrivate().toArray('be', 32)),
+    publicKeyHex: keyPair.getPublic('hex'), // Uncompressed format (65 bytes hex)
+  }
+}
+
+// Security: Zero-fill private key when done
+function zeroFill(arr) {
+  arr.fill(0)
+}

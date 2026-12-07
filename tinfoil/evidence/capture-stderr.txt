@@ -1,0 +1,20 @@
+2026/11/04 06:10:42 http2: Transport failed to get client conn for inference.tinfoil.sh:443: http2: no cached connection was available
+2026/11/04 06:10:42 http2: Transport creating client conn 0x6758cfec6000 to 69.46.85.219:443
+2026/11/04 06:10:42 http2: Transport encoding header ":authority" = "inference.tinfoil.sh"
+2026/11/04 06:10:42 http2: Transport encoding header ":method" = "GET"
+2026/11/04 06:10:42 http2: Transport encoding header ":path" = "/.well-known/tinfoil-attestation?nonce=0a00cc48706fd77d5bc77b9a70587bcaa0c5aca6a1f8c8e1d9910c119bbe6b05"
+2026/11/04 06:10:42 http2: Transport encoding header ":scheme" = "https"
+2026/11/04 06:10:42 http2: Transport encoding header "tinfoil-sdk" = "tinfoil-go"
+2026/11/04 06:10:42 http2: Transport encoding header "tinfoil-sdk-version" = "0.17.0-rc.7.0.20261104045103-511d10c2a2d8"
+2026/11/04 06:10:42 http2: Transport encoding header "accept-encoding" = "gzip"
+2026/11/04 06:10:42 http2: Transport encoding header "user-agent" = "Go-http-client/2.0"
+2026/11/04 06:10:42 http2: Transport received SETTINGS len=36, settings: MAX_FRAME_SIZE=1048576, MAX_CONCURRENT_STREAMS=250, MAX_HEADER_LIST_SIZE=1048896, HEADER_TABLE_SIZE=4096, INITIAL_WINDOW_SIZE=1048576, NO_RFC7540_PRIORITIES=1
+2026/11/04 06:10:42 Unhandled Setting: [NO_RFC7540_PRIORITIES = 1]
+2026/11/04 06:10:42 http2: Transport received SETTINGS flags=ACK len=0
+2026/11/04 06:10:42 http2: Transport received WINDOW_UPDATE len=4 (conn) incr=983041
+2026/11/04 06:10:42 http2: Transport received HEADERS flags=END_HEADERS stream=1 len=78
+2026/11/04 06:10:42 http2: Transport received DATA stream=1 len=77380 data="{\"format\":\"https://tinfoil.sh/predicate/attestation/v3\",\"challenge\":{\"nonce\":\"0a00cc48706fd77d5bc77b9a70587bcaa0c5aca6a1f8c8e1d9910c119bbe6b05\",\"report_data\":\"e043eedd71805c361ac6ab6bbce7ae08d3a7ff3741bdd70a67b8399200cec934000000000000000000000000000000000" (77124 bytes omitted)
+2026/11/04 06:10:42 http2: Transport received DATA flags=END_STREAM stream=1 len=0 data=""
+2026/11/04 06:10:42 http2: Transport closing idle conn 0x6758cfec6000 (forSingleUse=false, maxStream=1)
+2026/11/04 06:10:42 http2: Transport readFrame error on conn 0x6758cfec6000: (*net.OpError) read tcp 10.142.83.151:62163->69.46.85.219:443: use of closed network connection
+froze real v3 document -> <redacted-scratchpad>/verifier-pilot/tinfoil/evidence/tinfoil-v3-capture-fixture.json (verified at capture time 1793801442)

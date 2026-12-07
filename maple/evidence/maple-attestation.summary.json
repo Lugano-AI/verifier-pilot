@@ -1,0 +1,69 @@
+{
+  "sha256_of_json": "ee5d1f5ec7daa02b4cfbc1ed9a0fee0c4a4e173f8251ae5031d76e1c7ec2ec35",
+  "cose_bytes": 4531,
+  "module_id": "i-0b633fb491101cdf3-enc01a1a5dc151c7192",
+  "timestamp_ms": 1793802057310,
+  "timestamp_iso": "2026-11-04T14:20:57.310Z",
+  "nonce_text": "74618ffc-b440-4503-b3a0-f360989da6e4",
+  "nonce_matches_request": true,
+  "pcr0": "db70ca1d96a458ccea64cc995fb5c5f908b187e32293267e15e8a5677ac12a864c0b90abec6493f777060c95ece729da",
+  "pcr_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "public_key_bytes": 32,
+  "user_data": null,
+  "cabundle_len": 4,
+  "signature_bytes": 96,
+  "certs": [
+    {
+      "index": 0,
+      "role": "cabundle[0]",
+      "subject": "C=US, O=Amazon, OU=AWS, CN=aws.nitro-enclaves",
+      "notBefore": "2019-10-28T13:28:05.000Z",
+      "notAfter": "2049-10-28T14:28:05.000Z"
+    },
+    {
+      "index": 1,
+      "role": "cabundle[1]",
+      "subject": "C=US, O=Amazon, OU=AWS, CN=152ea7a9ccbffb2e.us-east-2.aws.nitro-enclaves",
+      "notBefore": "2026-10-30T18:21:00.000Z",
+      "notAfter": "2026-11-19T19:21:00.000Z"
+    },
+    {
+      "index": 2,
+      "role": "cabundle[2]",
+      "subject": "CN=6e48cc653a77af10.zonal.us-east-2.aws.nitro-enclaves, OU=AWS, O=Amazon, C=US, ST=WA, L=Seattle",
+      "notBefore": "2026-11-03T22:13:18.000Z",
+      "notAfter": "2026-11-09T11:13:18.000Z"
+    },
+    {
+      "index": 3,
+      "role": "cabundle[3]",
+      "subject": "C=US, ST=Washington, L=Seattle, O=Amazon, OU=AWS, CN=i-0b633fb491101cdf3.us-east-2.aws.nitro-enclaves",
+      "notBefore": "2026-11-04T00:16:20.000Z",
+      "notAfter": "2026-11-05T00:16:20.000Z"
+    },
+    {
+      "index": 4,
+      "role": "leaf (document certificate)",
+      "subject": "C=US, ST=Washington, L=Seattle, O=Amazon, OU=AWS, CN=i-0b633fb491101cdf3-enc01a1a5dc151c7192.us-east-2.aws",
+      "notBefore": "2026-11-04T12:06:18.000Z",
+      "notAfter": "2026-11-04T15:06:21.000Z"
+    }
+  ]
+}

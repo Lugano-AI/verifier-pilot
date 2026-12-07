@@ -1,0 +1,9 @@
+def validate_client_pubkey(pubkey_hex: str) -> None:
+    """Validate client public key format."""
+    if len(pubkey_hex) != 130 or not pubkey_hex.startswith('04'):
+        raise ValueError(f"Client pubkey must be 130 hex chars starting with '04' (got {len(pubkey_hex)})")
+
+def is_valid_encrypted(s: str) -> bool:
+    """Check if string is valid hex-encrypted content."""
+    # Minimum: ephemeral_pub (65) + nonce (12) + tag (16) = 93 bytes = 186 hex chars
+    return len(s) >= 186 and all(c in '0123456789abcdefABCDEF' for c in s)

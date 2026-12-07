@@ -1,0 +1,1157 @@
+RUN-LOG: Phala / RedPill ACI verifier pilot, 2026-11-04. Raw output of every run, in order.
+
+===== evidence fetches (curl; see evidence/FETCH-LOG.txt)
+curl -sS --max-time 60 -A "lugano-labs-verifier-pilot/1.0" -D <name>.headers.txt -o <name>.json -w "%{http_code}" "<url>"
+2026-11-04T14:09:02Z GET https://inference.phala.com/v1/aci/attestation?nonce=e47425456babced0eb4435a1c86d5ac16352efc6fabee488a0ab5ef136f0f881 HTTP 200 sha256=ec822e4d13ec4cc5b8b08733637c65ca04d7f34c73e49e0f8c90b3b62bb759fd bytes=53731 file=evidence/phala-aci.json
+2026-11-04T14:09:03Z GET https://tee.redpill.ai/v1/aci/attestation?nonce=c04b6af071ec2b8d2f46450bc6e7d6cac4fff550b1e0b88c2acb938634655b6c HTTP 200 sha256=a918a607ae2f2e0fd4811f91d11e5a6de59eafdd0fc2345cf07257882d593907 bytes=53726 file=evidence/redpill-aci.json
+2026-11-04T14:24:18Z GET https://pccs.phala.network/sgx/certification/v4/pckcrl?ca=platform&encoding=der HTTP 200 sha256=9635696ab19e20af2aa7ae41739d2941c4f9140947d3c125ed41d63eccf410d9 bytes=3356 file=evidence/pccs/c54236e88776f3f3.json (dcap-qvl collateral, default PCCS)
+2026-11-04T14:24:18Z GET https://pccs.phala.network/tdx/certification/v4/tcb?fmspc=20A06F000000 HTTP 200 sha256=e764d4f39c037921a7039ebe5a74c6efb8e16ad1e17b85d3ba0408b333e89469 bytes=5432 file=evidence/pccs/45e23627115020e0.json (dcap-qvl collateral, default PCCS)
+2026-11-04T14:24:18Z GET https://pccs.phala.network/tdx/certification/v4/qe/identity?update=standard HTTP 200 sha256=c513f0c2820c5d80b95fcadf54471cbb9d10d3344214646fd2216abe3b4e528b bytes=624 file=evidence/pccs/1b83851bc263cf23.json (dcap-qvl collateral, default PCCS)
+2026-11-04T14:24:18Z GET https://pccs.phala.network/sgx/certification/v4/rootcacrl HTTP 200 sha256=a275a88576a9d9d8a514f03e4d588cedf4f1453176ab00e1ba60509ab9d49133 bytes=588 file=evidence/pccs/d0e3f93c2de98c50.json (dcap-qvl collateral, default PCCS)
+2026-11-04T14:24:18Z GET https://pccs.phala.network/sgx/certification/v4/pckcrl?ca=platform&encoding=der HTTP 200 sha256=9635696ab19e20af2aa7ae41739d2941c4f9140947d3c125ed41d63eccf410d9 bytes=3356 file=evidence/pccs/c54236e88776f3f3.json (dcap-qvl collateral, default PCCS)
+2026-11-04T14:24:18Z GET https://pccs.phala.network/tdx/certification/v4/tcb?fmspc=20A06F000000 HTTP 200 sha256=e764d4f39c037921a7039ebe5a74c6efb8e16ad1e17b85d3ba0408b333e89469 bytes=5432 file=evidence/pccs/45e23627115020e0.json (dcap-qvl collateral, default PCCS)
+2026-11-04T14:24:18Z GET https://pccs.phala.network/tdx/certification/v4/qe/identity?update=standard HTTP 200 sha256=c513f0c2820c5d80b95fcadf54471cbb9d10d3344214646fd2216abe3b4e528b bytes=624 file=evidence/pccs/1b83851bc263cf23.json (dcap-qvl collateral, default PCCS)
+2026-11-04T14:24:18Z GET https://pccs.phala.network/sgx/certification/v4/rootcacrl HTTP 200 sha256=a275a88576a9d9d8a514f03e4d588cedf4f1453176ab00e1ba60509ab9d49133 bytes=588 file=evidence/pccs/d0e3f93c2de98c50.json (dcap-qvl collateral, default PCCS)
+2026-11-04T14:28:33Z GET https://docs.phala.com/phala-cloud/confidential-ai/confidential-model/providers HTTP 200 https://docs.phala.com/phala-cloud/confidential-ai/confidential-model/providers sha256=0644f860026b2cea1336b44cb858b0f02a83ac612a934730c4199e1fa949ccd8 bytes=192073 file=evidence/phala-docs-providers.html (relay case: Phala's own statement)
+
+===== 2026-11-04T14:35:53Z clone state
+private-ai-gateway b8808773fc22b6306eae40524549a960b03d3993 desktop-v0.8.0-1-gb880877
+dcap-qvl 05c200b752ecb824b73e5b1ae63cc047f1702ab2 v0.7.1
+dstack dad8326f89a76e60e5d4b61c424a3329c92f60e9 verifier-v0.6.3
+===== 2026-11-04T14:35:53Z (cd private-ai-gateway/clients && npm ci --ignore-scripts)
+
+added 106 packages, and audited 108 packages in 1s
+
+16 packages are looking for funding
+  run `npm fund` for details
+
+2 low severity vulnerabilities
+
+To address all issues (including breaking changes), run:
+  npm audit fix --force
+
+Run `npm audit` for details.
+===== 2026-11-04T14:35:54Z (cd private-ai-gateway/clients/verifier-ts && npm run build)
+
+> @phala/aci-verifier@0.11.0 build
+> tsc -p tsconfig.json
+
+===== 2026-11-04T14:35:55Z (cd work/dcapjs071 && npm ci --ignore-scripts)
+
+added 25 packages, and audited 26 packages in 337ms
+
+3 packages are looking for funding
+  run `npm fund` for details
+
+2 vulnerabilities (1 low, 1 moderate)
+
+To address issues that do not require attention, run:
+  npm audit fix
+
+Some issues need review, and may require choosing
+a different dependency.
+
+Run `npm audit` for details.
+===== 2026-11-04T14:35:55Z (cd dcap-qvl && cargo build --locked --example pilot_tcb)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.27s
+===== 2026-11-04T14:35:55Z (cd private-ai-gateway && cargo build --locked -p aci-verify --example pilot_compose)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.16s
+===== exit 0
+
+===== 2026-11-04T14:36:21Z node harness/make-cases.mjs
+# Derived case inputs
+
+Each file is the genuine report from `evidence/` with one change.
+
+## phala (genuine: `evidence/phala-aci.json`, host inference.phala.com)
+
+- `phala.altered.keyset_tls_spki.json` (sha256 `5374d38f5d2078c4…`): workload_keyset.tls_public_keys[domain=inference.phala.com].spki_sha256 last hex char 7->6. Restated digest and report_data left as served.
+- `phala.altered.keyset_not_after.json` (sha256 `c106341176eca4d9…`): workload_keyset.not_after 1796345432 -> 1827881432 (+365 days).
+- `phala.altered.app_compose_byte.json` (sha256 `64bfe2de41fdd5af…`): evidence.app_compose character 18 'P'->'Q' (first letter of PRIVATE_AI_GATEWAY_ADMIN_TOKEN). Event log unchanged.
+- `phala.altered.app_compose_and_event_payload.json` (sha256 `f53f6e93b30e1989…`): app_compose changed as in altered.app_compose_byte, and the compose-hash event's event_payload set to sha256(new app_compose)=3080da081ec41881…; that event's digest field left as served (a37ae9eb72594d83…).
+- `phala.altered.event_log_imr3_digest.json` (sha256 `9f3793c9d03822c9…`): event_log: digest of the imr=3 compose-hash event, last hex char b->a.
+- `phala.altered.event_log_imr0_digest.json` (sha256 `4ff638630a7fa594…`): event_log: digest of the first imr=0 event (event_type 2147483659), last hex char 6->7.
+- `phala.altered.quote_mrtd_byte.json` (sha256 `7c51172d41b342f4…`): evidence.quote byte 184 (TD report mr_td, first byte) low bit flipped.
+- `phala.altered.quote_rtmr3_byte.json` (sha256 `2e1812b5432fe772…`): evidence.quote byte 520 (TD report rt_mr3, first byte) low bit flipped.
+- `phala.altered.quote_signature_byte.json` (sha256 `c63617e249ce32f2…`): evidence.quote byte 636 (quote ECDSA signature, first byte) low bit flipped.
+- `phala.altered.report_data.json` (sha256 `a917ab428eaecdab…`): attestation.report_data last hex char flipped (quote unchanged).
+- `phala.altered.downstream_tls_binding.json` (sha256 `c2c6bebd0dc4610f…`): evidence.downstream_tls_binding.spki_sha256 last hex char 7->6 (domain inference.phala.com).
+- `phala.altered.vm_config_os_image_hash.json` (sha256 `f02271384efa8150…`): evidence.vm_config os_image_hash last hex char 3->2.
+- `phala.altered.source_provenance_commit.json` (sha256 `c7de68de62c742b1…`): attestation.source_provenance.repo_commit last hex char 9->8.
+
+## redpill (genuine: `evidence/redpill-aci.json`, host tee.redpill.ai)
+
+- `redpill.altered.keyset_tls_spki.json` (sha256 `31ed52f19ccd9c77…`): workload_keyset.tls_public_keys[domain=tee.redpill.ai].spki_sha256 last hex char e->f. Restated digest and report_data left as served.
+- `redpill.altered.keyset_not_after.json` (sha256 `187fef899210a5e3…`): workload_keyset.not_after 1796345432 -> 1827881432 (+365 days).
+- `redpill.altered.app_compose_byte.json` (sha256 `dd7f20fc12da102c…`): evidence.app_compose character 18 'P'->'Q' (first letter of PRIVATE_AI_GATEWAY_ADMIN_TOKEN). Event log unchanged.
+- `redpill.altered.app_compose_and_event_payload.json` (sha256 `9776cd7583f563b8…`): app_compose changed as in altered.app_compose_byte, and the compose-hash event's event_payload set to sha256(new app_compose)=3080da081ec41881…; that event's digest field left as served (a37ae9eb72594d83…).
+- `redpill.altered.event_log_imr3_digest.json` (sha256 `028fe5a1e5aa18c5…`): event_log: digest of the imr=3 compose-hash event, last hex char b->a.
+- `redpill.altered.event_log_imr0_digest.json` (sha256 `61e5cc5edcc0989a…`): event_log: digest of the first imr=0 event (event_type 2147483659), last hex char 6->7.
+- `redpill.altered.quote_mrtd_byte.json` (sha256 `8332e38e95411914…`): evidence.quote byte 184 (TD report mr_td, first byte) low bit flipped.
+- `redpill.altered.quote_rtmr3_byte.json` (sha256 `fc270ac87deb3ddb…`): evidence.quote byte 520 (TD report rt_mr3, first byte) low bit flipped.
+- `redpill.altered.quote_signature_byte.json` (sha256 `8871a9664c782af0…`): evidence.quote byte 636 (quote ECDSA signature, first byte) low bit flipped.
+- `redpill.altered.report_data.json` (sha256 `489e8f4e002366b5…`): attestation.report_data last hex char flipped (quote unchanged).
+- `redpill.altered.downstream_tls_binding.json` (sha256 `d32c52cafc47830e…`): evidence.downstream_tls_binding.spki_sha256 last hex char e->f (domain tee.redpill.ai).
+- `redpill.altered.vm_config_os_image_hash.json` (sha256 `0c194e61e7478ed3…`): evidence.vm_config os_image_hash last hex char 3->2.
+- `redpill.altered.source_provenance_commit.json` (sha256 `615ad70f26b54707…`): attestation.source_provenance.repo_commit last hex char 9->8.
+
+## Cases with no derived file
+
+- `baseline`: the genuine file, the nonce from `evidence/nonce.txt`, the real clock.
+- `stale:keyset_not_after_passed`: the genuine file with the clock set to `not_after` (verdict: `options.now`; send: `Date.now` faked).
+- `stale:tcb_status=*`: the genuine file; the TCB status string that dcap-qvl returns is rewritten in the harness (see `harness/lib.mjs`).
+- `replayed:wrong_nonce`: the genuine file checked against a different nonce (verdict: the other host's nonce; send: the client's own fresh random nonce).
+- `stale:dcap_sample_tdx_quote_outdated`: `dcap-qvl/sample/tdx_quote_outdated` and its shipped collateral, unchanged.
+===== exit 0
+
+===== 2026-11-04T14:24:17Z node harness/verdict.mjs
+# phase 1: live verifyQuote with the default PCCS (pccsUrl undefined), recorded
+[live] phala verifyQuote(report) default PCCS -> {"ok":true,"status":"UpToDate"}
+   GET https://pccs.phala.network/sgx/certification/v4/pckcrl?ca=platform&encoding=der -> 200
+   GET https://pccs.phala.network/tdx/certification/v4/tcb?fmspc=20A06F000000 -> 200
+   GET https://pccs.phala.network/tdx/certification/v4/qe/identity?update=standard -> 200
+   GET https://pccs.phala.network/sgx/certification/v4/rootcacrl -> 200
+[live] redpill verifyQuote(report) default PCCS -> {"ok":true,"status":"UpToDate"}
+   GET https://pccs.phala.network/sgx/certification/v4/pckcrl?ca=platform&encoding=der -> 200
+   GET https://pccs.phala.network/tdx/certification/v4/tcb?fmspc=20A06F000000 -> 200
+   GET https://pccs.phala.network/tdx/certification/v4/qe/identity?update=standard -> 200
+   GET https://pccs.phala.network/sgx/certification/v4/rootcacrl -> 200
+
+# phase 2: all cases with collateral replayed from 127.0.0.1
+
+[verdict] phala baseline
+  verdict: VERIFIED (4 pass, 2 skipped: custody not checked by this verifier, no live channel to bind)
+  lines: id-1=pass id-2=pass id-3=pass id-4=pass id-5=skip id-6=skip
+  verifyReportBinding.ok=true [api_version:true,workload_keyset_digest:true,report_data:true,not_after:true]
+  verifyComposeMeasurement.ok=true composeHash=f9c6a938bf10c9674d665d0a3327732f206e59411ac9dca4ae175ae18ef4d113
+  verifyQuote.ok=true status=UpToDate
+
+[verdict] phala baseline:verifyService(no channel)
+  NOT VERIFIED (1 fail: id-6; 4 pass, 1 skipped: custody not checked by this verifier)
+  id-1=pass id-2=pass id-3=pass id-4=pass id-5=skip id-6=fail
+  id-6: the channel used is not bound to the attested keyset: browsers cannot observe the TLS certificate — supply the SPKI your own stack observed, or use the `aci` CLI / `aci serve` proxy (§1.1, §9.1(6))
+
+[verdict] phala baseline:verifyService(channel=attested SPKI)
+  VERIFIED (5 pass, 1 skipped: custody not checked by this verifier)
+  id-1=pass id-2=pass id-3=pass id-4=pass id-5=skip id-6=pass
+  
+
+[verdict] phala stale:keyset_not_after_passed(now=not_after)
+  verdict: NOT VERIFIED (1 fail: id-3; 3 pass, 2 skipped: custody not checked by this verifier, no live channel to bind)
+  lines: id-1=pass id-2=pass id-3=fail id-4=pass id-5=skip id-6=skip
+  verifyReportBinding.ok=false [api_version:true,workload_keyset_digest:true,report_data:true,not_after:false]
+  verifyComposeMeasurement.ok=true composeHash=f9c6a938bf10c9674d665d0a3327732f206e59411ac9dca4ae175ae18ef4d113
+  verifyQuote.ok=true status=UpToDate
+  id-3: now 1796345432 >= not_after 1796345432
+
+[verdict] phala stale:keyset_not_after_passed(now=not_after+365d)
+  verdict: NOT VERIFIED (1 fail: id-3; 3 pass, 2 skipped: custody not checked by this verifier, no live channel to bind)
+  lines: id-1=pass id-2=pass id-3=fail id-4=pass id-5=skip id-6=skip
+  verifyReportBinding.ok=false [api_version:true,workload_keyset_digest:true,report_data:true,not_after:false]
+  verifyComposeMeasurement.ok=true composeHash=f9c6a938bf10c9674d665d0a3327732f206e59411ac9dca4ae175ae18ef4d113
+  verifyQuote.ok=true status=UpToDate
+  id-3: now 1827881432 >= not_after 1796345432
+
+[verdict] phala stale:tcb_status=OutOfDate(injected)
+  verdict: VERIFIED (4 pass, 2 skipped: custody not checked by this verifier, no live channel to bind)
+  lines: id-1=pass id-2=pass id-3=pass id-4=pass id-5=skip id-6=skip
+  verifyReportBinding.ok=true [api_version:true,workload_keyset_digest:true,report_data:true,not_after:true]
+  verifyComposeMeasurement.ok=true composeHash=f9c6a938bf10c9674d665d0a3327732f206e59411ac9dca4ae175ae18ef4d113
+  verifyQuote.ok=true status=OutOfDate
+
+[verdict] phala stale:tcb_status=OutOfDateConfigurationNeeded(injected)
+  verdict: VERIFIED (4 pass, 2 skipped: custody not checked by this verifier, no live channel to bind)
+  lines: id-1=pass id-2=pass id-3=pass id-4=pass id-5=skip id-6=skip
+  verifyReportBinding.ok=true [api_version:true,workload_keyset_digest:true,report_data:true,not_after:true]
+  verifyComposeMeasurement.ok=true composeHash=f9c6a938bf10c9674d665d0a3327732f206e59411ac9dca4ae175ae18ef4d113
+  verifyQuote.ok=true status=OutOfDateConfigurationNeeded
+
+[verdict] phala stale:tcb_status=SWHardeningNeeded(injected)
+  verdict: VERIFIED (4 pass, 2 skipped: custody not checked by this verifier, no live channel to bind)
+  lines: id-1=pass id-2=pass id-3=pass id-4=pass id-5=skip id-6=skip
+  verifyReportBinding.ok=true [api_version:true,workload_keyset_digest:true,report_data:true,not_after:true]
+  verifyComposeMeasurement.ok=true composeHash=f9c6a938bf10c9674d665d0a3327732f206e59411ac9dca4ae175ae18ef4d113
+  verifyQuote.ok=true status=SWHardeningNeeded
+
+[verdict] phala stale:tcb_status=Revoked(injected)
+  verdict: NOT VERIFIED (1 fail: id-1; 3 pass, 2 skipped: custody not checked by this verifier, no live channel to bind)
+  lines: id-1=fail id-2=pass id-3=pass id-4=pass id-5=skip id-6=skip
+  verifyReportBinding.ok=true [api_version:true,workload_keyset_digest:true,report_data:true,not_after:true]
+  verifyComposeMeasurement.ok=true composeHash=f9c6a938bf10c9674d665d0a3327732f206e59411ac9dca4ae175ae18ef4d113
+  verifyQuote.ok=false status=- detail=quote did not verify: TCB status is invalid: Revoked
+  id-1: quote did not verify: TCB status is invalid: Revoked
+
+[verdict] phala replayed:wrong_nonce(other host nonce)
+  verdict: NOT VERIFIED (1 fail: id-2; 3 pass, 2 skipped: custody not checked by this verifier, no live channel to bind)
+  lines: id-1=pass id-2=fail id-3=pass id-4=pass id-5=skip id-6=skip
+  verifyReportBinding.ok=false [api_version:true,workload_keyset_digest:true,report_data:false,not_after:true]
+  verifyComposeMeasurement.ok=true composeHash=f9c6a938bf10c9674d665d0a3327732f206e59411ac9dca4ae175ae18ef4d113
+  verifyQuote.ok=true status=UpToDate
+  id-2: report 94ce730cb9d754d2f881484ebd0f8bcb48f0c7bca6529ce155eb54c7c002cde2 != recomputed 4a2710686b5a7c2ae7a1d8a5c8ea9f4ef961d9d96b1fca5950a8fac40d27cec5
+
+[verdict] phala altered:keyset_tls_spki
+  verdict: NOT VERIFIED (1 fail: id-2; 3 pass, 2 skipped: custody not checked by this verifier, no live channel to bind)
+  lines: id-1=pass id-2=fail id-3=pass id-4=pass id-5=skip id-6=skip
+  verifyReportBinding.ok=false [api_version:true,workload_keyset_digest:false,report_data:false,not_after:true]
+  verifyComposeMeasurement.ok=true composeHash=f9c6a938bf10c9674d665d0a3327732f206e59411ac9dca4ae175ae18ef4d113
+  verifyQuote.ok=true status=UpToDate
+  id-2: report sha256:5a0bf9116f25590608cea4ed687ebb9c8634f20ed7e8f35fdd9cabdc01b5156c != recomputed sha256:4fd7e9c7d215a1cf7e983b858d20006306c4f3cabbfea4802e09092b46a46b57
+
+[verdict] phala altered:keyset_not_after
+  verdict: NOT VERIFIED (1 fail: id-2; 3 pass, 2 skipped: custody not checked by this verifier, no live channel to bind)
+  lines: id-1=pass id-2=fail id-3=pass id-4=pass id-5=skip id-6=skip
+  verifyReportBinding.ok=false [api_version:true,workload_keyset_digest:false,report_data:false,not_after:true]
+  verifyComposeMeasurement.ok=true composeHash=f9c6a938bf10c9674d665d0a3327732f206e59411ac9dca4ae175ae18ef4d113
+  verifyQuote.ok=true status=UpToDate
+  id-2: report sha256:5a0bf9116f25590608cea4ed687ebb9c8634f20ed7e8f35fdd9cabdc01b5156c != recomputed sha256:9c41c12dc17d1ce6a21839be62bfb4eaa1a2a1251e8608f76d00d975cfb1d1d1
+
+[verdict] phala altered:app_compose_byte
+  verdict: NOT VERIFIED (1 fail: id-4; 3 pass, 2 skipped: custody not checked by this verifier, no live channel to bind)
+  lines: id-1=pass id-2=pass id-3=pass id-4=fail id-5=skip id-6=skip
+  verifyReportBinding.ok=true [api_version:true,workload_keyset_digest:true,report_data:true,not_after:true]
+  verifyComposeMeasurement.ok=false
+  verifyQuote.ok=true status=UpToDate
+  id-4: sha256(app_compose)=3080da081ec41881cd4460c8e81d79b313179f62be93179a118a165e5cb1bb78 != measured f9c6a938bf10c9674d665d0a3327732f206e59411ac9dca4ae175ae18ef4d113
+
+[verdict] phala altered:app_compose_and_event_payload
+  verdict: VERIFIED (4 pass, 2 skipped: custody not checked by this verifier, no live channel to bind)
+  lines: id-1=pass id-2=pass id-3=pass id-4=pass id-5=skip id-6=skip
+  verifyReportBinding.ok=true [api_version:true,workload_keyset_digest:true,report_data:true,not_after:true]
+  verifyComposeMeasurement.ok=true composeHash=3080da081ec41881cd4460c8e81d79b313179f62be93179a118a165e5cb1bb78
+  verifyQuote.ok=true status=UpToDate
+
+[verdict] phala altered:event_log_imr3_digest
+  verdict: NOT VERIFIED (1 fail: id-4; 3 pass, 2 skipped: custody not checked by this verifier, no live channel to bind)
+  lines: id-1=pass id-2=pass id-3=pass id-4=fail id-5=skip id-6=skip
+  verifyReportBinding.ok=true [api_version:true,workload_keyset_digest:true,report_data:true,not_after:true]
+  verifyComposeMeasurement.ok=false
+  verifyQuote.ok=true status=UpToDate
+  id-4: event log RTMR3 != quote RTMR3
+
+[verdict] phala altered:event_log_imr0_digest
+  verdict: VERIFIED (4 pass, 2 skipped: custody not checked by this verifier, no live channel to bind)
+  lines: id-1=pass id-2=pass id-3=pass id-4=pass id-5=skip id-6=skip
+  verifyReportBinding.ok=true [api_version:true,workload_keyset_digest:true,report_data:true,not_after:true]
+  verifyComposeMeasurement.ok=true composeHash=f9c6a938bf10c9674d665d0a3327732f206e59411ac9dca4ae175ae18ef4d113
+  verifyQuote.ok=true status=UpToDate
+
+[verdict] phala altered:quote_mrtd_byte
+  verdict: NOT VERIFIED (1 fail: id-1; 3 pass, 2 skipped: custody not checked by this verifier, no live channel to bind)
+  lines: id-1=fail id-2=pass id-3=pass id-4=pass id-5=skip id-6=skip
+  verifyReportBinding.ok=true [api_version:true,workload_keyset_digest:true,report_data:true,not_after:true]
+  verifyComposeMeasurement.ok=true composeHash=f9c6a938bf10c9674d665d0a3327732f206e59411ac9dca4ae175ae18ef4d113
+  verifyQuote.ok=false status=- detail=quote did not verify: ISV enclave report signature is invalid
+  id-1: quote did not verify: ISV enclave report signature is invalid
+
+[verdict] phala altered:quote_rtmr3_byte
+  verdict: NOT VERIFIED (2 fail: id-1, id-4; 2 pass, 2 skipped: custody not checked by this verifier, no live channel to bind)
+  lines: id-1=fail id-2=pass id-3=pass id-4=fail id-5=skip id-6=skip
+  verifyReportBinding.ok=true [api_version:true,workload_keyset_digest:true,report_data:true,not_after:true]
+  verifyComposeMeasurement.ok=false
+  verifyQuote.ok=false status=- detail=quote did not verify: ISV enclave report signature is invalid
+  id-1: quote did not verify: ISV enclave report signature is invalid
+  id-4: event log RTMR3 != quote RTMR3
+
+[verdict] phala altered:quote_signature_byte
+  verdict: NOT VERIFIED (1 fail: id-1; 3 pass, 2 skipped: custody not checked by this verifier, no live channel to bind)
+  lines: id-1=fail id-2=pass id-3=pass id-4=pass id-5=skip id-6=skip
+  verifyReportBinding.ok=true [api_version:true,workload_keyset_digest:true,report_data:true,not_after:true]
+  verifyComposeMeasurement.ok=true composeHash=f9c6a938bf10c9674d665d0a3327732f206e59411ac9dca4ae175ae18ef4d113
+  verifyQuote.ok=false status=- detail=quote did not verify: ISV enclave report signature is invalid
+  id-1: quote did not verify: ISV enclave report signature is invalid
+
+[verdict] phala altered:report_data
+  verdict: NOT VERIFIED (2 fail: id-1, id-2; 2 pass, 2 skipped: custody not checked by this verifier, no live channel to bind)
+  lines: id-1=fail id-2=fail id-3=pass id-4=pass id-5=skip id-6=skip
+  verifyReportBinding.ok=false [api_version:true,workload_keyset_digest:true,report_data:false,not_after:true]
+  verifyComposeMeasurement.ok=true composeHash=f9c6a938bf10c9674d665d0a3327732f206e59411ac9dca4ae175ae18ef4d113
+  verifyQuote.ok=false status=UpToDate detail=quote report_data does not bind the report
+  id-1: quote report_data does not bind the report
+  id-2: report 94ce730cb9d754d2f881484ebd0f8bcb48f0c7bca6529ce155eb54c7c002cde3 != recomputed 94ce730cb9d754d2f881484ebd0f8bcb48f0c7bca6529ce155eb54c7c002cde2
+
+[verdict] phala altered:downstream_tls_binding
+  verdict: VERIFIED (4 pass, 2 skipped: custody not checked by this verifier, no live channel to bind)
+  lines: id-1=pass id-2=pass id-3=pass id-4=pass id-5=skip id-6=skip
+  verifyReportBinding.ok=true [api_version:true,workload_keyset_digest:true,report_data:true,not_after:true]
+  verifyComposeMeasurement.ok=true composeHash=f9c6a938bf10c9674d665d0a3327732f206e59411ac9dca4ae175ae18ef4d113
+  verifyQuote.ok=true status=UpToDate
+
+[verdict] phala altered:vm_config_os_image_hash
+  verdict: VERIFIED (4 pass, 2 skipped: custody not checked by this verifier, no live channel to bind)
+  lines: id-1=pass id-2=pass id-3=pass id-4=pass id-5=skip id-6=skip
+  verifyReportBinding.ok=true [api_version:true,workload_keyset_digest:true,report_data:true,not_after:true]
+  verifyComposeMeasurement.ok=true composeHash=f9c6a938bf10c9674d665d0a3327732f206e59411ac9dca4ae175ae18ef4d113
+  verifyQuote.ok=true status=UpToDate
+
+[verdict] phala altered:source_provenance_commit
+  verdict: VERIFIED (4 pass, 2 skipped: custody not checked by this verifier, no live channel to bind)
+  lines: id-1=pass id-2=pass id-3=pass id-4=pass id-5=skip id-6=skip
+  verifyReportBinding.ok=true [api_version:true,workload_keyset_digest:true,report_data:true,not_after:true]
+  verifyComposeMeasurement.ok=true composeHash=f9c6a938bf10c9674d665d0a3327732f206e59411ac9dca4ae175ae18ef4d113
+  verifyQuote.ok=true status=UpToDate
+
+[verdict] phala altered:app_compose_and_event_payload(policy: genuine report, acceptedComposeHashes=[forged hash])
+  verdict: NOT VERIFIED (1 fail: id-4; 3 pass, 2 skipped: custody not checked by this verifier, no live channel to bind)
+  lines: id-1=pass id-2=pass id-3=pass id-4=fail id-5=skip id-6=skip
+  verifyReportBinding.ok=true [api_version:true,workload_keyset_digest:true,report_data:true,not_after:true]
+  verifyComposeMeasurement.ok=true composeHash=f9c6a938bf10c9674d665d0a3327732f206e59411ac9dca4ae175ae18ef4d113
+  verifyQuote.ok=true status=UpToDate
+  id-4: measured compose-hash=f9c6a938bf10c9674d665d0a3327732f206e59411ac9dca4ae175ae18ef4d113 is not in the accepted list
+
+[verdict] phala altered:app_compose_and_event_payload(policy: forged report, acceptedComposeHashes=[forged hash])
+  verdict: VERIFIED (4 pass, 2 skipped: custody not checked by this verifier, no live channel to bind)
+  lines: id-1=pass id-2=pass id-3=pass id-4=pass id-5=skip id-6=skip
+  verifyReportBinding.ok=true [api_version:true,workload_keyset_digest:true,report_data:true,not_after:true]
+  verifyComposeMeasurement.ok=true composeHash=3080da081ec41881cd4460c8e81d79b313179f62be93179a118a165e5cb1bb78
+  verifyQuote.ok=true status=UpToDate
+
+[verdict] phala altered:app_compose_and_event_payload(policy: forged report, acceptedComposeHashes=[genuine hash])
+  verdict: NOT VERIFIED (1 fail: id-4; 3 pass, 2 skipped: custody not checked by this verifier, no live channel to bind)
+  lines: id-1=pass id-2=pass id-3=pass id-4=fail id-5=skip id-6=skip
+  verifyReportBinding.ok=true [api_version:true,workload_keyset_digest:true,report_data:true,not_after:true]
+  verifyComposeMeasurement.ok=true composeHash=3080da081ec41881cd4460c8e81d79b313179f62be93179a118a165e5cb1bb78
+  verifyQuote.ok=true status=UpToDate
+  id-4: measured compose-hash=3080da081ec41881cd4460c8e81d79b313179f62be93179a118a165e5cb1bb78 is not in the accepted list
+
+[verdict] redpill baseline
+  verdict: VERIFIED (4 pass, 2 skipped: custody not checked by this verifier, no live channel to bind)
+  lines: id-1=pass id-2=pass id-3=pass id-4=pass id-5=skip id-6=skip
+  verifyReportBinding.ok=true [api_version:true,workload_keyset_digest:true,report_data:true,not_after:true]
+  verifyComposeMeasurement.ok=true composeHash=f9c6a938bf10c9674d665d0a3327732f206e59411ac9dca4ae175ae18ef4d113
+  verifyQuote.ok=true status=UpToDate
+
+[verdict] redpill baseline:verifyService(no channel)
+  NOT VERIFIED (1 fail: id-6; 4 pass, 1 skipped: custody not checked by this verifier)
+  id-1=pass id-2=pass id-3=pass id-4=pass id-5=skip id-6=fail
+  id-6: the channel used is not bound to the attested keyset: browsers cannot observe the TLS certificate — supply the SPKI your own stack observed, or use the `aci` CLI / `aci serve` proxy (§1.1, §9.1(6))
+
+[verdict] redpill baseline:verifyService(channel=attested SPKI)
+  VERIFIED (5 pass, 1 skipped: custody not checked by this verifier)
+  id-1=pass id-2=pass id-3=pass id-4=pass id-5=skip id-6=pass
+  
+
+[verdict] redpill stale:keyset_not_after_passed(now=not_after)
+  verdict: NOT VERIFIED (1 fail: id-3; 3 pass, 2 skipped: custody not checked by this verifier, no live channel to bind)
+  lines: id-1=pass id-2=pass id-3=fail id-4=pass id-5=skip id-6=skip
+  verifyReportBinding.ok=false [api_version:true,workload_keyset_digest:true,report_data:true,not_after:false]
+  verifyComposeMeasurement.ok=true composeHash=f9c6a938bf10c9674d665d0a3327732f206e59411ac9dca4ae175ae18ef4d113
+  verifyQuote.ok=true status=UpToDate
+  id-3: now 1796345432 >= not_after 1796345432
+
+[verdict] redpill stale:keyset_not_after_passed(now=not_after+365d)
+  verdict: NOT VERIFIED (1 fail: id-3; 3 pass, 2 skipped: custody not checked by this verifier, no live channel to bind)
+  lines: id-1=pass id-2=pass id-3=fail id-4=pass id-5=skip id-6=skip
+  verifyReportBinding.ok=false [api_version:true,workload_keyset_digest:true,report_data:true,not_after:false]
+  verifyComposeMeasurement.ok=true composeHash=f9c6a938bf10c9674d665d0a3327732f206e59411ac9dca4ae175ae18ef4d113
+  verifyQuote.ok=true status=UpToDate
+  id-3: now 1827881432 >= not_after 1796345432
+
+[verdict] redpill stale:tcb_status=OutOfDate(injected)
+  verdict: VERIFIED (4 pass, 2 skipped: custody not checked by this verifier, no live channel to bind)
+  lines: id-1=pass id-2=pass id-3=pass id-4=pass id-5=skip id-6=skip
+  verifyReportBinding.ok=true [api_version:true,workload_keyset_digest:true,report_data:true,not_after:true]
+  verifyComposeMeasurement.ok=true composeHash=f9c6a938bf10c9674d665d0a3327732f206e59411ac9dca4ae175ae18ef4d113
+  verifyQuote.ok=true status=OutOfDate
+
+[verdict] redpill stale:tcb_status=OutOfDateConfigurationNeeded(injected)
+  verdict: VERIFIED (4 pass, 2 skipped: custody not checked by this verifier, no live channel to bind)
+  lines: id-1=pass id-2=pass id-3=pass id-4=pass id-5=skip id-6=skip
+  verifyReportBinding.ok=true [api_version:true,workload_keyset_digest:true,report_data:true,not_after:true]
+  verifyComposeMeasurement.ok=true composeHash=f9c6a938bf10c9674d665d0a3327732f206e59411ac9dca4ae175ae18ef4d113
+  verifyQuote.ok=true status=OutOfDateConfigurationNeeded
+
+[verdict] redpill stale:tcb_status=SWHardeningNeeded(injected)
+  verdict: VERIFIED (4 pass, 2 skipped: custody not checked by this verifier, no live channel to bind)
+  lines: id-1=pass id-2=pass id-3=pass id-4=pass id-5=skip id-6=skip
+  verifyReportBinding.ok=true [api_version:true,workload_keyset_digest:true,report_data:true,not_after:true]
+  verifyComposeMeasurement.ok=true composeHash=f9c6a938bf10c9674d665d0a3327732f206e59411ac9dca4ae175ae18ef4d113
+  verifyQuote.ok=true status=SWHardeningNeeded
+
+[verdict] redpill stale:tcb_status=Revoked(injected)
+  verdict: NOT VERIFIED (1 fail: id-1; 3 pass, 2 skipped: custody not checked by this verifier, no live channel to bind)
+  lines: id-1=fail id-2=pass id-3=pass id-4=pass id-5=skip id-6=skip
+  verifyReportBinding.ok=true [api_version:true,workload_keyset_digest:true,report_data:true,not_after:true]
+  verifyComposeMeasurement.ok=true composeHash=f9c6a938bf10c9674d665d0a3327732f206e59411ac9dca4ae175ae18ef4d113
+  verifyQuote.ok=false status=- detail=quote did not verify: TCB status is invalid: Revoked
+  id-1: quote did not verify: TCB status is invalid: Revoked
+
+[verdict] redpill replayed:wrong_nonce(other host nonce)
+  verdict: NOT VERIFIED (1 fail: id-2; 3 pass, 2 skipped: custody not checked by this verifier, no live channel to bind)
+  lines: id-1=pass id-2=fail id-3=pass id-4=pass id-5=skip id-6=skip
+  verifyReportBinding.ok=false [api_version:true,workload_keyset_digest:true,report_data:false,not_after:true]
+  verifyComposeMeasurement.ok=true composeHash=f9c6a938bf10c9674d665d0a3327732f206e59411ac9dca4ae175ae18ef4d113
+  verifyQuote.ok=true status=UpToDate
+  id-2: report 4a2710686b5a7c2ae7a1d8a5c8ea9f4ef961d9d96b1fca5950a8fac40d27cec5 != recomputed 94ce730cb9d754d2f881484ebd0f8bcb48f0c7bca6529ce155eb54c7c002cde2
+
+[verdict] redpill altered:keyset_tls_spki
+  verdict: NOT VERIFIED (1 fail: id-2; 3 pass, 2 skipped: custody not checked by this verifier, no live channel to bind)
+  lines: id-1=pass id-2=fail id-3=pass id-4=pass id-5=skip id-6=skip
+  verifyReportBinding.ok=false [api_version:true,workload_keyset_digest:false,report_data:false,not_after:true]
+  verifyComposeMeasurement.ok=true composeHash=f9c6a938bf10c9674d665d0a3327732f206e59411ac9dca4ae175ae18ef4d113
+  verifyQuote.ok=true status=UpToDate
+  id-2: report sha256:5a0bf9116f25590608cea4ed687ebb9c8634f20ed7e8f35fdd9cabdc01b5156c != recomputed sha256:0823565893192d25f8ec7eadb57e82cf18f5b85f53366a990e6210f659e13df2
+
+[verdict] redpill altered:keyset_not_after
+  verdict: NOT VERIFIED (1 fail: id-2; 3 pass, 2 skipped: custody not checked by this verifier, no live channel to bind)
+  lines: id-1=pass id-2=fail id-3=pass id-4=pass id-5=skip id-6=skip
+  verifyReportBinding.ok=false [api_version:true,workload_keyset_digest:false,report_data:false,not_after:true]
+  verifyComposeMeasurement.ok=true composeHash=f9c6a938bf10c9674d665d0a3327732f206e59411ac9dca4ae175ae18ef4d113
+  verifyQuote.ok=true status=UpToDate
+  id-2: report sha256:5a0bf9116f25590608cea4ed687ebb9c8634f20ed7e8f35fdd9cabdc01b5156c != recomputed sha256:9c41c12dc17d1ce6a21839be62bfb4eaa1a2a1251e8608f76d00d975cfb1d1d1
+
+[verdict] redpill altered:app_compose_byte
+  verdict: NOT VERIFIED (1 fail: id-4; 3 pass, 2 skipped: custody not checked by this verifier, no live channel to bind)
+  lines: id-1=pass id-2=pass id-3=pass id-4=fail id-5=skip id-6=skip
+  verifyReportBinding.ok=true [api_version:true,workload_keyset_digest:true,report_data:true,not_after:true]
+  verifyComposeMeasurement.ok=false
+  verifyQuote.ok=true status=UpToDate
+  id-4: sha256(app_compose)=3080da081ec41881cd4460c8e81d79b313179f62be93179a118a165e5cb1bb78 != measured f9c6a938bf10c9674d665d0a3327732f206e59411ac9dca4ae175ae18ef4d113
+
+[verdict] redpill altered:app_compose_and_event_payload
+  verdict: VERIFIED (4 pass, 2 skipped: custody not checked by this verifier, no live channel to bind)
+  lines: id-1=pass id-2=pass id-3=pass id-4=pass id-5=skip id-6=skip
+  verifyReportBinding.ok=true [api_version:true,workload_keyset_digest:true,report_data:true,not_after:true]
+  verifyComposeMeasurement.ok=true composeHash=3080da081ec41881cd4460c8e81d79b313179f62be93179a118a165e5cb1bb78
+  verifyQuote.ok=true status=UpToDate
+
+[verdict] redpill altered:event_log_imr3_digest
+  verdict: NOT VERIFIED (1 fail: id-4; 3 pass, 2 skipped: custody not checked by this verifier, no live channel to bind)
+  lines: id-1=pass id-2=pass id-3=pass id-4=fail id-5=skip id-6=skip
+  verifyReportBinding.ok=true [api_version:true,workload_keyset_digest:true,report_data:true,not_after:true]
+  verifyComposeMeasurement.ok=false
+  verifyQuote.ok=true status=UpToDate
+  id-4: event log RTMR3 != quote RTMR3
+
+[verdict] redpill altered:event_log_imr0_digest
+  verdict: VERIFIED (4 pass, 2 skipped: custody not checked by this verifier, no live channel to bind)
+  lines: id-1=pass id-2=pass id-3=pass id-4=pass id-5=skip id-6=skip
+  verifyReportBinding.ok=true [api_version:true,workload_keyset_digest:true,report_data:true,not_after:true]
+  verifyComposeMeasurement.ok=true composeHash=f9c6a938bf10c9674d665d0a3327732f206e59411ac9dca4ae175ae18ef4d113
+  verifyQuote.ok=true status=UpToDate
+
+[verdict] redpill altered:quote_mrtd_byte
+  verdict: NOT VERIFIED (1 fail: id-1; 3 pass, 2 skipped: custody not checked by this verifier, no live channel to bind)
+  lines: id-1=fail id-2=pass id-3=pass id-4=pass id-5=skip id-6=skip
+  verifyReportBinding.ok=true [api_version:true,workload_keyset_digest:true,report_data:true,not_after:true]
+  verifyComposeMeasurement.ok=true composeHash=f9c6a938bf10c9674d665d0a3327732f206e59411ac9dca4ae175ae18ef4d113
+  verifyQuote.ok=false status=- detail=quote did not verify: ISV enclave report signature is invalid
+  id-1: quote did not verify: ISV enclave report signature is invalid
+
+[verdict] redpill altered:quote_rtmr3_byte
+  verdict: NOT VERIFIED (2 fail: id-1, id-4; 2 pass, 2 skipped: custody not checked by this verifier, no live channel to bind)
+  lines: id-1=fail id-2=pass id-3=pass id-4=fail id-5=skip id-6=skip
+  verifyReportBinding.ok=true [api_version:true,workload_keyset_digest:true,report_data:true,not_after:true]
+  verifyComposeMeasurement.ok=false
+  verifyQuote.ok=false status=- detail=quote did not verify: ISV enclave report signature is invalid
+  id-1: quote did not verify: ISV enclave report signature is invalid
+  id-4: event log RTMR3 != quote RTMR3
+
+[verdict] redpill altered:quote_signature_byte
+  verdict: NOT VERIFIED (1 fail: id-1; 3 pass, 2 skipped: custody not checked by this verifier, no live channel to bind)
+  lines: id-1=fail id-2=pass id-3=pass id-4=pass id-5=skip id-6=skip
+  verifyReportBinding.ok=true [api_version:true,workload_keyset_digest:true,report_data:true,not_after:true]
+  verifyComposeMeasurement.ok=true composeHash=f9c6a938bf10c9674d665d0a3327732f206e59411ac9dca4ae175ae18ef4d113
+  verifyQuote.ok=false status=- detail=quote did not verify: ISV enclave report signature is invalid
+  id-1: quote did not verify: ISV enclave report signature is invalid
+
+[verdict] redpill altered:report_data
+  verdict: NOT VERIFIED (2 fail: id-1, id-2; 2 pass, 2 skipped: custody not checked by this verifier, no live channel to bind)
+  lines: id-1=fail id-2=fail id-3=pass id-4=pass id-5=skip id-6=skip
+  verifyReportBinding.ok=false [api_version:true,workload_keyset_digest:true,report_data:false,not_after:true]
+  verifyComposeMeasurement.ok=true composeHash=f9c6a938bf10c9674d665d0a3327732f206e59411ac9dca4ae175ae18ef4d113
+  verifyQuote.ok=false status=UpToDate detail=quote report_data does not bind the report
+  id-1: quote report_data does not bind the report
+  id-2: report 4a2710686b5a7c2ae7a1d8a5c8ea9f4ef961d9d96b1fca5950a8fac40d27cec4 != recomputed 4a2710686b5a7c2ae7a1d8a5c8ea9f4ef961d9d96b1fca5950a8fac40d27cec5
+
+[verdict] redpill altered:downstream_tls_binding
+  verdict: VERIFIED (4 pass, 2 skipped: custody not checked by this verifier, no live channel to bind)
+  lines: id-1=pass id-2=pass id-3=pass id-4=pass id-5=skip id-6=skip
+  verifyReportBinding.ok=true [api_version:true,workload_keyset_digest:true,report_data:true,not_after:true]
+  verifyComposeMeasurement.ok=true composeHash=f9c6a938bf10c9674d665d0a3327732f206e59411ac9dca4ae175ae18ef4d113
+  verifyQuote.ok=true status=UpToDate
+
+[verdict] redpill altered:vm_config_os_image_hash
+  verdict: VERIFIED (4 pass, 2 skipped: custody not checked by this verifier, no live channel to bind)
+  lines: id-1=pass id-2=pass id-3=pass id-4=pass id-5=skip id-6=skip
+  verifyReportBinding.ok=true [api_version:true,workload_keyset_digest:true,report_data:true,not_after:true]
+  verifyComposeMeasurement.ok=true composeHash=f9c6a938bf10c9674d665d0a3327732f206e59411ac9dca4ae175ae18ef4d113
+  verifyQuote.ok=true status=UpToDate
+
+[verdict] redpill altered:source_provenance_commit
+  verdict: VERIFIED (4 pass, 2 skipped: custody not checked by this verifier, no live channel to bind)
+  lines: id-1=pass id-2=pass id-3=pass id-4=pass id-5=skip id-6=skip
+  verifyReportBinding.ok=true [api_version:true,workload_keyset_digest:true,report_data:true,not_after:true]
+  verifyComposeMeasurement.ok=true composeHash=f9c6a938bf10c9674d665d0a3327732f206e59411ac9dca4ae175ae18ef4d113
+  verifyQuote.ok=true status=UpToDate
+
+[verdict] redpill altered:app_compose_and_event_payload(policy: genuine report, acceptedComposeHashes=[forged hash])
+  verdict: NOT VERIFIED (1 fail: id-4; 3 pass, 2 skipped: custody not checked by this verifier, no live channel to bind)
+  lines: id-1=pass id-2=pass id-3=pass id-4=fail id-5=skip id-6=skip
+  verifyReportBinding.ok=true [api_version:true,workload_keyset_digest:true,report_data:true,not_after:true]
+  verifyComposeMeasurement.ok=true composeHash=f9c6a938bf10c9674d665d0a3327732f206e59411ac9dca4ae175ae18ef4d113
+  verifyQuote.ok=true status=UpToDate
+  id-4: measured compose-hash=f9c6a938bf10c9674d665d0a3327732f206e59411ac9dca4ae175ae18ef4d113 is not in the accepted list
+
+[verdict] redpill altered:app_compose_and_event_payload(policy: forged report, acceptedComposeHashes=[forged hash])
+  verdict: VERIFIED (4 pass, 2 skipped: custody not checked by this verifier, no live channel to bind)
+  lines: id-1=pass id-2=pass id-3=pass id-4=pass id-5=skip id-6=skip
+  verifyReportBinding.ok=true [api_version:true,workload_keyset_digest:true,report_data:true,not_after:true]
+  verifyComposeMeasurement.ok=true composeHash=3080da081ec41881cd4460c8e81d79b313179f62be93179a118a165e5cb1bb78
+  verifyQuote.ok=true status=UpToDate
+
+[verdict] redpill altered:app_compose_and_event_payload(policy: forged report, acceptedComposeHashes=[genuine hash])
+  verdict: NOT VERIFIED (1 fail: id-4; 3 pass, 2 skipped: custody not checked by this verifier, no live channel to bind)
+  lines: id-1=pass id-2=pass id-3=pass id-4=fail id-5=skip id-6=skip
+  verifyReportBinding.ok=true [api_version:true,workload_keyset_digest:true,report_data:true,not_after:true]
+  verifyComposeMeasurement.ok=true composeHash=3080da081ec41881cd4460c8e81d79b313179f62be93179a118a165e5cb1bb78
+  verifyQuote.ok=true status=UpToDate
+  id-4: measured compose-hash=3080da081ec41881cd4460c8e81d79b313179f62be93179a118a165e5cb1bb78 is not in the accepted list
+
+# dcap-qvl wrapper calls: 102 (module <redacted-scratchpad>/verifier-pilot/phala/src/private-ai-gateway/clients/node_modules/@phala/dcap-qvl/src/index.js)
+# PCCS replay: 400 hits, 0 misses []
+# live requests this run: 8; blocked: 0
+===== exit 0
+
+===== 2026-11-04T14:40:38Z node harness/tcb.mjs
+[tcb] sample tdx_quote_outdated | npm @phala/dcap-qvl 0.7.0 (ACI lockfile) | clock inside collateral window 2026-03-01 -> error: No matching TCB level found
+[tcb] sample tdx_quote_outdated | dcap-qvl-js v0.7.1 (repo tag) | clock inside collateral window 2026-03-01 -> error: No matching TCB level found
+[tcb] sample tdx_quote_outdated | Rust dcap-qvl 0.7.1 default verify() | clock inside collateral window 2026-03-01 -> error: No matching TCB level found
+[tcb] sample tdx_quote_outdated | Rust dcap-qvl 0.7.1 QuotePolicy::strict(now) | clock inside collateral window 2026-03-01 -> error: No matching TCB level found
+[tcb] sample tdx_quote_outdated | Rust dcap-qvl 0.7.1 QuotePolicy::strict(now).allow_status(OutOfDate) | clock inside collateral window 2026-03-01 -> error: No matching TCB level found
+[tcb] sample tdx_quote_outdated | npm @phala/dcap-qvl 0.7.0 (ACI lockfile) | clock today -> error: TCBInfo expired
+[tcb] sample tdx_quote_outdated | dcap-qvl-js v0.7.1 (repo tag) | clock today -> error: TCBInfo expired
+[tcb] sample tdx_quote_outdated | Rust dcap-qvl 0.7.1 default verify() | clock today -> error: CrlExpired { time: UnixTime(1793803238), next_update: UnixTime(1775215317) }
+[tcb] sample tdx_quote_outdated | Rust dcap-qvl 0.7.1 QuotePolicy::strict(now) | clock today -> error: CrlExpired { time: UnixTime(1793803238), next_update: UnixTime(1775215317) }
+[tcb] sample tdx_quote_outdated | Rust dcap-qvl 0.7.1 QuotePolicy::strict(now).allow_status(OutOfDate) | clock today -> error: CrlExpired { time: UnixTime(1793803238), next_update: UnixTime(1775215317) }
+[tcb] phala recorded collateral: fmspc 20A06F000000, tcbInfo 2026-11-03T23:51:01Z .. 2026-12-03T23:51:01Z, qeIdentity 2026-11-04T00:13:38Z .. 2026-12-04T00:13:38Z, tcbEvaluationDataNumber 20
+[tcb] phala live quote | Rust dcap-qvl 0.7.1 default verify() -> ok status=UpToDate
+[tcb] phala live quote | Rust dcap-qvl 0.7.1 QuotePolicy::strict(now) -> error: Dynamic platform is not allowed by policy
+[tcb] phala live quote | Rust dcap-qvl 0.7.1 QuotePolicy::strict(now).allow_status(OutOfDate) -> error: Dynamic platform is not allowed by policy
+[tcb] redpill recorded collateral: fmspc 20A06F000000, tcbInfo 2026-11-03T23:51:01Z .. 2026-12-03T23:51:01Z, qeIdentity 2026-11-04T00:13:38Z .. 2026-12-04T00:13:38Z, tcbEvaluationDataNumber 20
+[tcb] redpill live quote | Rust dcap-qvl 0.7.1 default verify() -> ok status=UpToDate
+[tcb] redpill live quote | Rust dcap-qvl 0.7.1 QuotePolicy::strict(now) -> error: Dynamic platform is not allowed by policy
+[tcb] redpill live quote | Rust dcap-qvl 0.7.1 QuotePolicy::strict(now).allow_status(OutOfDate) -> error: Dynamic platform is not allowed by policy
+===== exit 0
+
+===== 2026-11-04T14:36:07Z sample tdx_quote at the midpoint of its collateral window (1751624163)
+--- node harness/dcap-sample.cjs <dcap-qvl-js v0.7.1> sample/tdx_quote sample/tdx_quote_collateral.json 1751624163
+{"package":"@phala/dcap-qvl@0.7.1","quote":"tdx_quote","now":1751624163,"now_iso":"2025-07-04T10:16:03.000Z","tee_tcb_svn":"06010300000000000000000000000000","collateral_fmspc":"B0C06F000000","collateral_window":["2025-06-19T10:16:03Z","2025-07-19T10:16:03Z"],"tdx_module_identities":[{"id":"TDX_03","levels":["3:UpToDate"]},{"id":"TDX_01","levels":["4:UpToDate","2:OutOfDate"]}],"tcb_levels":[{"status":"UpToDate","tdx":"5,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0","pcesvn":11},{"status":"OutOfDate","tdx":"5,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0","pcesvn":5}],"ok":true,"status":"UpToDate"}
+--- pilot_tcb sample/tdx_quote sample/tdx_quote_collateral.json 1751624163
+{"policy":"default verify()","now":1751624163,"ok":true,"status":"UpToDate","advisories":[]}
+{"policy":"QuotePolicy::strict(now)","now":1751624163,"ok":false,"error":"Dynamic platform is not allowed by policy"}
+{"policy":"QuotePolicy::strict(now).allow_status(OutOfDate)","now":1751624163,"ok":false,"error":"Dynamic platform is not allowed by policy"}
+===== 2026-11-04T14:36:07Z sample tdx_quote_td15ex at the midpoint of its collateral window (1792714186)
+--- node harness/dcap-sample.cjs <dcap-qvl-js v0.7.1> sample/tdx_quote_td15ex sample/tdx_quote_td15ex_collateral.json 1792714186
+{"package":"@phala/dcap-qvl@0.7.1","quote":"tdx_quote_td15ex","now":1792714186,"now_iso":"2026-10-23T00:09:46.000Z","tee_tcb_svn":"0f010400000000000000000000000000","collateral_fmspc":"B0C06F000000","collateral_window":["2026-10-08T00:09:46Z","2026-11-07T00:09:46Z"],"tdx_module_identities":[{"id":"TDX_03","levels":["5:UpToDate","3:OutOfDate"]},{"id":"TDX_01","levels":["11:UpToDate","6:OutOfDate","4:OutOfDate","2:OutOfDate"]}],"tcb_levels":[{"status":"UpToDate","tdx":"5,0,4,0,0,0,0,0,0,0,0,0,0,0,0,0","pcesvn":11},{"status":"OutOfDate","tdx":"5,0,3,0,0,0,0,0,0,0,0,0,0,0,0,0","pcesvn":11},{"status":"OutOfDate","tdx":"5,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0","pcesvn":11},{"status":"OutOfDate","tdx":"5,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0","pcesvn":5}],"ok":true,"status":"UpToDate"}
+--- pilot_tcb sample/tdx_quote_td15ex sample/tdx_quote_td15ex_collateral.json 1792714186
+{"policy":"default verify()","now":1792714186,"ok":true,"status":"UpToDate","advisories":[]}
+{"policy":"QuotePolicy::strict(now)","now":1792714186,"ok":false,"error":"Dynamic platform is not allowed by policy"}
+{"policy":"QuotePolicy::strict(now).allow_status(OutOfDate)","now":1792714186,"ok":false,"error":"Dynamic platform is not allowed by policy"}
+===== 2026-11-04T14:36:07Z sample sgx_quote at the midpoint of its collateral window (1751626571)
+--- node harness/dcap-sample.cjs <dcap-qvl-js v0.7.1> sample/sgx_quote sample/sgx_quote_collateral.json 1751626571
+{"package":"@phala/dcap-qvl@0.7.1","quote":"sgx_quote","now":1751626571,"now_iso":"2025-07-04T10:56:11.000Z","tee_tcb_svn":null,"collateral_fmspc":"00A067110000","collateral_window":["2025-06-19T10:56:11Z","2025-07-19T10:56:11Z"],"tdx_module_identities":[],"tcb_levels":[{"status":"SWHardeningNeeded","tdx":"","pcesvn":13},{"status":"ConfigurationAndSWHardeningNeeded","tdx":"","pcesvn":13},{"status":"OutOfDate","tdx":"","pcesvn":13},{"status":"OutOfDateConfigurationNeeded","tdx":"","pcesvn":13},{"status":"OutOfDate","tdx":"","pcesvn":13},{"status":"OutOfDateConfigurationNeeded","tdx":"","pcesvn":13},{"status":"OutOfDate","tdx":"","pcesvn":11},{"status":"OutOfDate","tdx":"","pcesvn":10},{"status":"OutOfDateConfigurationNeeded","tdx":"","pcesvn":11},{"status":"OutOfDateConfigurationNeeded","tdx":"","pcesvn":10},{"status":"OutOfDate","tdx":"","pcesvn":5}],"ok":true,"status":"ConfigurationAndSWHardeningNeeded"}
+--- pilot_tcb sample/sgx_quote sample/sgx_quote_collateral.json 1751626571
+{"policy":"default verify()","now":1751626571,"ok":true,"status":"ConfigurationAndSWHardeningNeeded","advisories":["INTEL-SA-00289", "INTEL-SA-00615"]}
+{"policy":"QuotePolicy::strict(now)","now":1751626571,"ok":false,"error":"TCB status ConfigurationAndSWHardeningNeeded is not acceptable by policy"}
+{"policy":"QuotePolicy::strict(now).allow_status(OutOfDate)","now":1751626571,"ok":false,"error":"TCB status ConfigurationAndSWHardeningNeeded is not acceptable by policy"}
+===== exit 0
+
+===== 2026-11-04T14:32:11Z node harness/send.mjs
+
+[send] phala baseline [simulated pin (vendor test hook)]
+  model requests sent: 1
+  connected; POST -> HTTP 200
+  bootstrap GETs: 1, pinned-channel attestation GETs: 1, CONNECT tunnels: 0
+  nonces in attestation URLs: e47425456babced0eb4435a1c86d5ac16352efc6fabee488a0ab5ef136f0f881
+
+[send] phala baseline [node transport via local TLS mock]
+  model requests sent: 0
+  error: AciConnectionError(channel_binding): ACI pinned request failed: TLS SPKI pin mismatch for inference.phala.com: peer=89095d855633879ce1088d7c6f4d446262a2fafb32583187bc4bf0e8bf0bb9e3 expected=32a2825658a7377a37d6b6e854627dd16bdd8abd82353259884eac7866229ea7 <- fetch failed <- TLS SPKI pin mismatch for inference.phala.com: peer=89095d855633879ce1088d7c6f4d446262a2fafb32583187bc4bf0e8bf0bb9e3 expected=32a2825658a7377a37d6b6e854627dd16bdd8abd82353259884eac7866229ea7
+  bootstrap GETs: 1, pinned-channel attestation GETs: 0, CONNECT tunnels: 1
+  nonces in attestation URLs: e47425456babced0eb4435a1c86d5ac16352efc6fabee488a0ab5ef136f0f881
+
+[send] phala stale:keyset_not_after_passed(clock=not_after+60s at connect) [simulated pin (vendor test hook)]
+  model requests sent: 0
+  error: AciConnectionError(attestation_verification): ACI attestation verification failed: id-1: quote did not verify: TCBInfo expired; id-3: now 1796345492 >= not_after 1796345432
+  bootstrap GETs: 1, pinned-channel attestation GETs: 0, CONNECT tunnels: 0
+  nonces in attestation URLs: e47425456babced0eb4435a1c86d5ac16352efc6fabee488a0ab5ef136f0f881
+
+[send] phala stale:keyset_not_after_passed(clock=not_after+60s at connect) [node transport via local TLS mock]
+  model requests sent: 0
+  error: AciConnectionError(attestation_verification): ACI attestation verification failed: id-1: quote did not verify: TCBInfo expired; id-3: now 1796345492 >= not_after 1796345432
+  bootstrap GETs: 1, pinned-channel attestation GETs: 0, CONNECT tunnels: 0
+  nonces in attestation URLs: e47425456babced0eb4435a1c86d5ac16352efc6fabee488a0ab5ef136f0f881
+
+[send] phala stale:session_past_not_after(connect now, send at not_after+60s) [simulated pin (vendor test hook)]
+  model requests sent: 0
+  error: AciConnectionError(identity_expired): ACI workload identity expired and re-verification failed <- ACI attestation verification failed: id-1: quote did not verify: TCBInfo expired; id-3: now 1796345492 >= not_after 1796345432
+  bootstrap GETs: 2, pinned-channel attestation GETs: 1, CONNECT tunnels: 0
+  nonces in attestation URLs: e47425456babced0eb4435a1c86d5ac16352efc6fabee488a0ab5ef136f0f881,e47425456babced0eb4435a1c86d5ac16352efc6fabee488a0ab5ef136f0f881
+
+[send] phala stale:session_past_not_after(connect now, send at not_after+60s) [node transport via local TLS mock]
+  model requests sent: 0
+  error: AciConnectionError(channel_binding): ACI pinned request failed: TLS SPKI pin mismatch for inference.phala.com: peer=89095d855633879ce1088d7c6f4d446262a2fafb32583187bc4bf0e8bf0bb9e3 expected=32a2825658a7377a37d6b6e854627dd16bdd8abd82353259884eac7866229ea7 <- fetch failed <- TLS SPKI pin mismatch for inference.phala.com: peer=89095d855633879ce1088d7c6f4d446262a2fafb32583187bc4bf0e8bf0bb9e3 expected=32a2825658a7377a37d6b6e854627dd16bdd8abd82353259884eac7866229ea7
+  bootstrap GETs: 1, pinned-channel attestation GETs: 0, CONNECT tunnels: 1
+  nonces in attestation URLs: e47425456babced0eb4435a1c86d5ac16352efc6fabee488a0ab5ef136f0f881
+
+[send] phala stale:tcb_status=OutOfDate(injected) [simulated pin (vendor test hook)]
+  model requests sent: 1
+  connected; POST -> HTTP 200
+  bootstrap GETs: 1, pinned-channel attestation GETs: 1, CONNECT tunnels: 0
+  nonces in attestation URLs: e47425456babced0eb4435a1c86d5ac16352efc6fabee488a0ab5ef136f0f881
+
+[send] phala stale:tcb_status=OutOfDate(injected) [node transport via local TLS mock]
+  model requests sent: 0
+  error: AciConnectionError(channel_binding): ACI pinned request failed: TLS SPKI pin mismatch for inference.phala.com: peer=89095d855633879ce1088d7c6f4d446262a2fafb32583187bc4bf0e8bf0bb9e3 expected=32a2825658a7377a37d6b6e854627dd16bdd8abd82353259884eac7866229ea7 <- fetch failed <- TLS SPKI pin mismatch for inference.phala.com: peer=89095d855633879ce1088d7c6f4d446262a2fafb32583187bc4bf0e8bf0bb9e3 expected=32a2825658a7377a37d6b6e854627dd16bdd8abd82353259884eac7866229ea7
+  bootstrap GETs: 1, pinned-channel attestation GETs: 0, CONNECT tunnels: 1
+  nonces in attestation URLs: e47425456babced0eb4435a1c86d5ac16352efc6fabee488a0ab5ef136f0f881
+
+[send] phala stale:tcb_status=Revoked(injected) [simulated pin (vendor test hook)]
+  model requests sent: 0
+  error: AciConnectionError(attestation_verification): ACI attestation verification failed: id-1: quote did not verify: TCB status is invalid: Revoked
+  bootstrap GETs: 1, pinned-channel attestation GETs: 0, CONNECT tunnels: 0
+  nonces in attestation URLs: e47425456babced0eb4435a1c86d5ac16352efc6fabee488a0ab5ef136f0f881
+
+[send] phala stale:tcb_status=Revoked(injected) [node transport via local TLS mock]
+  model requests sent: 0
+  error: AciConnectionError(attestation_verification): ACI attestation verification failed: id-1: quote did not verify: TCB status is invalid: Revoked
+  bootstrap GETs: 1, pinned-channel attestation GETs: 0, CONNECT tunnels: 0
+  nonces in attestation URLs: e47425456babced0eb4435a1c86d5ac16352efc6fabee488a0ab5ef136f0f881
+
+[send] phala replayed:recorded_report_vs_fresh_client_nonce [simulated pin (vendor test hook)]
+  model requests sent: 0
+  error: AciConnectionError(attestation_verification): ACI attestation verification failed: id-2: report 94ce730cb9d754d2f881484ebd0f8bcb48f0c7bca6529ce155eb54c7c002cde2 != recomputed e1c84cf7dfe681089c38ec2f78e6b194a0aef5ef99e8654c4c77ed9888825c8a
+  bootstrap GETs: 1, pinned-channel attestation GETs: 0, CONNECT tunnels: 0
+  nonces in attestation URLs: fc9e1d4d583879d8df3b6d99cbec7fb5013d8b8f3a014e3e3dd33472c0b6ac6f
+
+[send] phala replayed:recorded_report_vs_fresh_client_nonce [node transport via local TLS mock]
+  model requests sent: 0
+  error: AciConnectionError(attestation_verification): ACI attestation verification failed: id-2: report 94ce730cb9d754d2f881484ebd0f8bcb48f0c7bca6529ce155eb54c7c002cde2 != recomputed d1d867c57811e0beef21ef40de214191433c3cd17abca6dbb623b979f60c88df
+  bootstrap GETs: 1, pinned-channel attestation GETs: 0, CONNECT tunnels: 0
+  nonces in attestation URLs: f3a47366cb95e09f1284eb046a86574d1a0843a60fee7287631b587c9ecec931
+
+[send] phala altered:keyset_tls_spki [simulated pin (vendor test hook)]
+  model requests sent: 0
+  error: AciConnectionError(attestation_verification): ACI attestation verification failed: id-2: report sha256:5a0bf9116f25590608cea4ed687ebb9c8634f20ed7e8f35fdd9cabdc01b5156c != recomputed sha256:4fd7e9c7d215a1cf7e983b858d20006306c4f3cabbfea4802e09092b46a46b57
+  bootstrap GETs: 1, pinned-channel attestation GETs: 0, CONNECT tunnels: 0
+  nonces in attestation URLs: e47425456babced0eb4435a1c86d5ac16352efc6fabee488a0ab5ef136f0f881
+
+[send] phala altered:keyset_tls_spki [node transport via local TLS mock]
+  model requests sent: 0
+  error: AciConnectionError(attestation_verification): ACI attestation verification failed: id-2: report sha256:5a0bf9116f25590608cea4ed687ebb9c8634f20ed7e8f35fdd9cabdc01b5156c != recomputed sha256:4fd7e9c7d215a1cf7e983b858d20006306c4f3cabbfea4802e09092b46a46b57
+  bootstrap GETs: 1, pinned-channel attestation GETs: 0, CONNECT tunnels: 0
+  nonces in attestation URLs: e47425456babced0eb4435a1c86d5ac16352efc6fabee488a0ab5ef136f0f881
+
+[send] phala altered:keyset_not_after [simulated pin (vendor test hook)]
+  model requests sent: 0
+  error: AciConnectionError(attestation_verification): ACI attestation verification failed: id-2: report sha256:5a0bf9116f25590608cea4ed687ebb9c8634f20ed7e8f35fdd9cabdc01b5156c != recomputed sha256:9c41c12dc17d1ce6a21839be62bfb4eaa1a2a1251e8608f76d00d975cfb1d1d1
+  bootstrap GETs: 1, pinned-channel attestation GETs: 0, CONNECT tunnels: 0
+  nonces in attestation URLs: e47425456babced0eb4435a1c86d5ac16352efc6fabee488a0ab5ef136f0f881
+
+[send] phala altered:keyset_not_after [node transport via local TLS mock]
+  model requests sent: 0
+  error: AciConnectionError(attestation_verification): ACI attestation verification failed: id-2: report sha256:5a0bf9116f25590608cea4ed687ebb9c8634f20ed7e8f35fdd9cabdc01b5156c != recomputed sha256:9c41c12dc17d1ce6a21839be62bfb4eaa1a2a1251e8608f76d00d975cfb1d1d1
+  bootstrap GETs: 1, pinned-channel attestation GETs: 0, CONNECT tunnels: 0
+  nonces in attestation URLs: e47425456babced0eb4435a1c86d5ac16352efc6fabee488a0ab5ef136f0f881
+
+[send] phala altered:app_compose_byte [simulated pin (vendor test hook)]
+  model requests sent: 0
+  error: AciConnectionError(attestation_verification): ACI attestation verification failed: id-4: sha256(app_compose)=3080da081ec41881cd4460c8e81d79b313179f62be93179a118a165e5cb1bb78 != measured f9c6a938bf10c9674d665d0a3327732f206e59411ac9dca4ae175ae18ef4d113
+  bootstrap GETs: 1, pinned-channel attestation GETs: 0, CONNECT tunnels: 0
+  nonces in attestation URLs: e47425456babced0eb4435a1c86d5ac16352efc6fabee488a0ab5ef136f0f881
+
+[send] phala altered:app_compose_byte [node transport via local TLS mock]
+  model requests sent: 0
+  error: AciConnectionError(attestation_verification): ACI attestation verification failed: id-4: sha256(app_compose)=3080da081ec41881cd4460c8e81d79b313179f62be93179a118a165e5cb1bb78 != measured f9c6a938bf10c9674d665d0a3327732f206e59411ac9dca4ae175ae18ef4d113
+  bootstrap GETs: 1, pinned-channel attestation GETs: 0, CONNECT tunnels: 0
+  nonces in attestation URLs: e47425456babced0eb4435a1c86d5ac16352efc6fabee488a0ab5ef136f0f881
+
+[send] phala altered:app_compose_and_event_payload [simulated pin (vendor test hook)]
+  model requests sent: 1
+  connected; POST -> HTTP 200
+  bootstrap GETs: 1, pinned-channel attestation GETs: 1, CONNECT tunnels: 0
+  nonces in attestation URLs: e47425456babced0eb4435a1c86d5ac16352efc6fabee488a0ab5ef136f0f881
+
+[send] phala altered:app_compose_and_event_payload [node transport via local TLS mock]
+  model requests sent: 0
+  error: AciConnectionError(channel_binding): ACI pinned request failed: TLS SPKI pin mismatch for inference.phala.com: peer=89095d855633879ce1088d7c6f4d446262a2fafb32583187bc4bf0e8bf0bb9e3 expected=32a2825658a7377a37d6b6e854627dd16bdd8abd82353259884eac7866229ea7 <- fetch failed <- TLS SPKI pin mismatch for inference.phala.com: peer=89095d855633879ce1088d7c6f4d446262a2fafb32583187bc4bf0e8bf0bb9e3 expected=32a2825658a7377a37d6b6e854627dd16bdd8abd82353259884eac7866229ea7
+  bootstrap GETs: 1, pinned-channel attestation GETs: 0, CONNECT tunnels: 1
+  nonces in attestation URLs: e47425456babced0eb4435a1c86d5ac16352efc6fabee488a0ab5ef136f0f881
+
+[send] phala altered:event_log_imr3_digest [simulated pin (vendor test hook)]
+  model requests sent: 0
+  error: AciConnectionError(attestation_verification): ACI attestation verification failed: id-4: event log RTMR3 != quote RTMR3
+  bootstrap GETs: 1, pinned-channel attestation GETs: 0, CONNECT tunnels: 0
+  nonces in attestation URLs: e47425456babced0eb4435a1c86d5ac16352efc6fabee488a0ab5ef136f0f881
+
+[send] phala altered:event_log_imr3_digest [node transport via local TLS mock]
+  model requests sent: 0
+  error: AciConnectionError(attestation_verification): ACI attestation verification failed: id-4: event log RTMR3 != quote RTMR3
+  bootstrap GETs: 1, pinned-channel attestation GETs: 0, CONNECT tunnels: 0
+  nonces in attestation URLs: e47425456babced0eb4435a1c86d5ac16352efc6fabee488a0ab5ef136f0f881
+
+[send] phala altered:event_log_imr0_digest [simulated pin (vendor test hook)]
+  model requests sent: 1
+  connected; POST -> HTTP 200
+  bootstrap GETs: 1, pinned-channel attestation GETs: 1, CONNECT tunnels: 0
+  nonces in attestation URLs: e47425456babced0eb4435a1c86d5ac16352efc6fabee488a0ab5ef136f0f881
+
+[send] phala altered:event_log_imr0_digest [node transport via local TLS mock]
+  model requests sent: 0
+  error: AciConnectionError(channel_binding): ACI pinned request failed: TLS SPKI pin mismatch for inference.phala.com: peer=89095d855633879ce1088d7c6f4d446262a2fafb32583187bc4bf0e8bf0bb9e3 expected=32a2825658a7377a37d6b6e854627dd16bdd8abd82353259884eac7866229ea7 <- fetch failed <- TLS SPKI pin mismatch for inference.phala.com: peer=89095d855633879ce1088d7c6f4d446262a2fafb32583187bc4bf0e8bf0bb9e3 expected=32a2825658a7377a37d6b6e854627dd16bdd8abd82353259884eac7866229ea7
+  bootstrap GETs: 1, pinned-channel attestation GETs: 0, CONNECT tunnels: 1
+  nonces in attestation URLs: e47425456babced0eb4435a1c86d5ac16352efc6fabee488a0ab5ef136f0f881
+
+[send] phala altered:quote_mrtd_byte [simulated pin (vendor test hook)]
+  model requests sent: 0
+  error: AciConnectionError(attestation_verification): ACI attestation verification failed: id-1: quote did not verify: ISV enclave report signature is invalid
+  bootstrap GETs: 1, pinned-channel attestation GETs: 0, CONNECT tunnels: 0
+  nonces in attestation URLs: e47425456babced0eb4435a1c86d5ac16352efc6fabee488a0ab5ef136f0f881
+
+[send] phala altered:quote_mrtd_byte [node transport via local TLS mock]
+  model requests sent: 0
+  error: AciConnectionError(attestation_verification): ACI attestation verification failed: id-1: quote did not verify: ISV enclave report signature is invalid
+  bootstrap GETs: 1, pinned-channel attestation GETs: 0, CONNECT tunnels: 0
+  nonces in attestation URLs: e47425456babced0eb4435a1c86d5ac16352efc6fabee488a0ab5ef136f0f881
+
+[send] phala altered:quote_rtmr3_byte [simulated pin (vendor test hook)]
+  model requests sent: 0
+  error: AciConnectionError(attestation_verification): ACI attestation verification failed: id-1: quote did not verify: ISV enclave report signature is invalid; id-4: event log RTMR3 != quote RTMR3
+  bootstrap GETs: 1, pinned-channel attestation GETs: 0, CONNECT tunnels: 0
+  nonces in attestation URLs: e47425456babced0eb4435a1c86d5ac16352efc6fabee488a0ab5ef136f0f881
+
+[send] phala altered:quote_rtmr3_byte [node transport via local TLS mock]
+  model requests sent: 0
+  error: AciConnectionError(attestation_verification): ACI attestation verification failed: id-1: quote did not verify: ISV enclave report signature is invalid; id-4: event log RTMR3 != quote RTMR3
+  bootstrap GETs: 1, pinned-channel attestation GETs: 0, CONNECT tunnels: 0
+  nonces in attestation URLs: e47425456babced0eb4435a1c86d5ac16352efc6fabee488a0ab5ef136f0f881
+
+[send] phala altered:quote_signature_byte [simulated pin (vendor test hook)]
+  model requests sent: 0
+  error: AciConnectionError(attestation_verification): ACI attestation verification failed: id-1: quote did not verify: ISV enclave report signature is invalid
+  bootstrap GETs: 1, pinned-channel attestation GETs: 0, CONNECT tunnels: 0
+  nonces in attestation URLs: e47425456babced0eb4435a1c86d5ac16352efc6fabee488a0ab5ef136f0f881
+
+[send] phala altered:quote_signature_byte [node transport via local TLS mock]
+  model requests sent: 0
+  error: AciConnectionError(attestation_verification): ACI attestation verification failed: id-1: quote did not verify: ISV enclave report signature is invalid
+  bootstrap GETs: 1, pinned-channel attestation GETs: 0, CONNECT tunnels: 0
+  nonces in attestation URLs: e47425456babced0eb4435a1c86d5ac16352efc6fabee488a0ab5ef136f0f881
+
+[send] phala altered:report_data [simulated pin (vendor test hook)]
+  model requests sent: 0
+  error: AciConnectionError(attestation_verification): ACI attestation verification failed: id-1: quote report_data does not bind the report; id-2: report 94ce730cb9d754d2f881484ebd0f8bcb48f0c7bca6529ce155eb54c7c002cde3 != recomputed 94ce730cb9d754d2f881484ebd0f8bcb48f0c7bca6529ce155eb54c7c002cde2
+  bootstrap GETs: 1, pinned-channel attestation GETs: 0, CONNECT tunnels: 0
+  nonces in attestation URLs: e47425456babced0eb4435a1c86d5ac16352efc6fabee488a0ab5ef136f0f881
+
+[send] phala altered:report_data [node transport via local TLS mock]
+  model requests sent: 0
+  error: AciConnectionError(attestation_verification): ACI attestation verification failed: id-1: quote report_data does not bind the report; id-2: report 94ce730cb9d754d2f881484ebd0f8bcb48f0c7bca6529ce155eb54c7c002cde3 != recomputed 94ce730cb9d754d2f881484ebd0f8bcb48f0c7bca6529ce155eb54c7c002cde2
+  bootstrap GETs: 1, pinned-channel attestation GETs: 0, CONNECT tunnels: 0
+  nonces in attestation URLs: e47425456babced0eb4435a1c86d5ac16352efc6fabee488a0ab5ef136f0f881
+
+[send] phala altered:downstream_tls_binding [simulated pin (vendor test hook)]
+  model requests sent: 1
+  connected; POST -> HTTP 200
+  bootstrap GETs: 1, pinned-channel attestation GETs: 1, CONNECT tunnels: 0
+  nonces in attestation URLs: e47425456babced0eb4435a1c86d5ac16352efc6fabee488a0ab5ef136f0f881
+
+[send] phala altered:downstream_tls_binding [node transport via local TLS mock]
+  model requests sent: 0
+  error: AciConnectionError(channel_binding): ACI pinned request failed: TLS SPKI pin mismatch for inference.phala.com: peer=89095d855633879ce1088d7c6f4d446262a2fafb32583187bc4bf0e8bf0bb9e3 expected=32a2825658a7377a37d6b6e854627dd16bdd8abd82353259884eac7866229ea7 <- fetch failed <- TLS SPKI pin mismatch for inference.phala.com: peer=89095d855633879ce1088d7c6f4d446262a2fafb32583187bc4bf0e8bf0bb9e3 expected=32a2825658a7377a37d6b6e854627dd16bdd8abd82353259884eac7866229ea7
+  bootstrap GETs: 1, pinned-channel attestation GETs: 0, CONNECT tunnels: 1
+  nonces in attestation URLs: e47425456babced0eb4435a1c86d5ac16352efc6fabee488a0ab5ef136f0f881
+
+[send] phala altered:vm_config_os_image_hash [simulated pin (vendor test hook)]
+  model requests sent: 1
+  connected; POST -> HTTP 200
+  bootstrap GETs: 1, pinned-channel attestation GETs: 1, CONNECT tunnels: 0
+  nonces in attestation URLs: e47425456babced0eb4435a1c86d5ac16352efc6fabee488a0ab5ef136f0f881
+
+[send] phala altered:vm_config_os_image_hash [node transport via local TLS mock]
+  model requests sent: 0
+  error: AciConnectionError(channel_binding): ACI pinned request failed: TLS SPKI pin mismatch for inference.phala.com: peer=89095d855633879ce1088d7c6f4d446262a2fafb32583187bc4bf0e8bf0bb9e3 expected=32a2825658a7377a37d6b6e854627dd16bdd8abd82353259884eac7866229ea7 <- fetch failed <- TLS SPKI pin mismatch for inference.phala.com: peer=89095d855633879ce1088d7c6f4d446262a2fafb32583187bc4bf0e8bf0bb9e3 expected=32a2825658a7377a37d6b6e854627dd16bdd8abd82353259884eac7866229ea7
+  bootstrap GETs: 1, pinned-channel attestation GETs: 0, CONNECT tunnels: 1
+  nonces in attestation URLs: e47425456babced0eb4435a1c86d5ac16352efc6fabee488a0ab5ef136f0f881
+
+[send] phala altered:source_provenance_commit [simulated pin (vendor test hook)]
+  model requests sent: 1
+  connected; POST -> HTTP 200
+  bootstrap GETs: 1, pinned-channel attestation GETs: 1, CONNECT tunnels: 0
+  nonces in attestation URLs: e47425456babced0eb4435a1c86d5ac16352efc6fabee488a0ab5ef136f0f881
+
+[send] phala altered:source_provenance_commit [node transport via local TLS mock]
+  model requests sent: 0
+  error: AciConnectionError(channel_binding): ACI pinned request failed: TLS SPKI pin mismatch for inference.phala.com: peer=89095d855633879ce1088d7c6f4d446262a2fafb32583187bc4bf0e8bf0bb9e3 expected=32a2825658a7377a37d6b6e854627dd16bdd8abd82353259884eac7866229ea7 <- fetch failed <- TLS SPKI pin mismatch for inference.phala.com: peer=89095d855633879ce1088d7c6f4d446262a2fafb32583187bc4bf0e8bf0bb9e3 expected=32a2825658a7377a37d6b6e854627dd16bdd8abd82353259884eac7866229ea7
+  bootstrap GETs: 1, pinned-channel attestation GETs: 0, CONNECT tunnels: 1
+  nonces in attestation URLs: e47425456babced0eb4435a1c86d5ac16352efc6fabee488a0ab5ef136f0f881
+
+[send] phala altered:app_compose_and_event_payload(policy: genuine report, acceptedComposeHashes=[forged hash]) [simulated pin (vendor test hook)]
+  model requests sent: 0
+  error: AciConnectionError(attestation_verification): ACI attestation verification failed: id-4: measured compose-hash=f9c6a938bf10c9674d665d0a3327732f206e59411ac9dca4ae175ae18ef4d113 is not in the accepted list
+  bootstrap GETs: 1, pinned-channel attestation GETs: 0, CONNECT tunnels: 0
+  nonces in attestation URLs: e47425456babced0eb4435a1c86d5ac16352efc6fabee488a0ab5ef136f0f881
+
+[send] phala altered:app_compose_and_event_payload(policy: genuine report, acceptedComposeHashes=[forged hash]) [node transport via local TLS mock]
+  model requests sent: 0
+  error: AciConnectionError(attestation_verification): ACI attestation verification failed: id-4: measured compose-hash=f9c6a938bf10c9674d665d0a3327732f206e59411ac9dca4ae175ae18ef4d113 is not in the accepted list
+  bootstrap GETs: 1, pinned-channel attestation GETs: 0, CONNECT tunnels: 0
+  nonces in attestation URLs: e47425456babced0eb4435a1c86d5ac16352efc6fabee488a0ab5ef136f0f881
+
+[send] phala altered:app_compose_and_event_payload(policy: forged report, acceptedComposeHashes=[forged hash]) [simulated pin (vendor test hook)]
+  model requests sent: 1
+  connected; POST -> HTTP 200
+  bootstrap GETs: 1, pinned-channel attestation GETs: 1, CONNECT tunnels: 0
+  nonces in attestation URLs: e47425456babced0eb4435a1c86d5ac16352efc6fabee488a0ab5ef136f0f881
+
+[send] phala altered:app_compose_and_event_payload(policy: forged report, acceptedComposeHashes=[forged hash]) [node transport via local TLS mock]
+  model requests sent: 0
+  error: AciConnectionError(channel_binding): ACI pinned request failed: TLS SPKI pin mismatch for inference.phala.com: peer=89095d855633879ce1088d7c6f4d446262a2fafb32583187bc4bf0e8bf0bb9e3 expected=32a2825658a7377a37d6b6e854627dd16bdd8abd82353259884eac7866229ea7 <- fetch failed <- TLS SPKI pin mismatch for inference.phala.com: peer=89095d855633879ce1088d7c6f4d446262a2fafb32583187bc4bf0e8bf0bb9e3 expected=32a2825658a7377a37d6b6e854627dd16bdd8abd82353259884eac7866229ea7
+  bootstrap GETs: 1, pinned-channel attestation GETs: 0, CONNECT tunnels: 1
+  nonces in attestation URLs: e47425456babced0eb4435a1c86d5ac16352efc6fabee488a0ab5ef136f0f881
+
+[send] phala altered:app_compose_and_event_payload(policy: forged report, acceptedComposeHashes=[genuine hash]) [simulated pin (vendor test hook)]
+  model requests sent: 0
+  error: AciConnectionError(attestation_verification): ACI attestation verification failed: id-4: measured compose-hash=3080da081ec41881cd4460c8e81d79b313179f62be93179a118a165e5cb1bb78 is not in the accepted list
+  bootstrap GETs: 1, pinned-channel attestation GETs: 0, CONNECT tunnels: 0
+  nonces in attestation URLs: e47425456babced0eb4435a1c86d5ac16352efc6fabee488a0ab5ef136f0f881
+
+[send] phala altered:app_compose_and_event_payload(policy: forged report, acceptedComposeHashes=[genuine hash]) [node transport via local TLS mock]
+  model requests sent: 0
+  error: AciConnectionError(attestation_verification): ACI attestation verification failed: id-4: measured compose-hash=3080da081ec41881cd4460c8e81d79b313179f62be93179a118a165e5cb1bb78 is not in the accepted list
+  bootstrap GETs: 1, pinned-channel attestation GETs: 0, CONNECT tunnels: 0
+  nonces in attestation URLs: e47425456babced0eb4435a1c86d5ac16352efc6fabee488a0ab5ef136f0f881
+
+[send] redpill baseline [simulated pin (vendor test hook)]
+  model requests sent: 1
+  connected; POST -> HTTP 200
+  bootstrap GETs: 1, pinned-channel attestation GETs: 1, CONNECT tunnels: 0
+  nonces in attestation URLs: c04b6af071ec2b8d2f46450bc6e7d6cac4fff550b1e0b88c2acb938634655b6c
+
+[send] redpill baseline [node transport via local TLS mock]
+  model requests sent: 0
+  error: AciConnectionError(channel_binding): ACI pinned request failed: TLS SPKI pin mismatch for tee.redpill.ai: peer=89095d855633879ce1088d7c6f4d446262a2fafb32583187bc4bf0e8bf0bb9e3 expected=951885459fbd27cad038c40a198e6a1fb63f4d18dd5d5a24d408d5d951488ffe <- fetch failed <- TLS SPKI pin mismatch for tee.redpill.ai: peer=89095d855633879ce1088d7c6f4d446262a2fafb32583187bc4bf0e8bf0bb9e3 expected=951885459fbd27cad038c40a198e6a1fb63f4d18dd5d5a24d408d5d951488ffe
+  bootstrap GETs: 1, pinned-channel attestation GETs: 0, CONNECT tunnels: 1
+  nonces in attestation URLs: c04b6af071ec2b8d2f46450bc6e7d6cac4fff550b1e0b88c2acb938634655b6c
+
+[send] redpill stale:keyset_not_after_passed(clock=not_after+60s at connect) [simulated pin (vendor test hook)]
+  model requests sent: 0
+  error: AciConnectionError(attestation_verification): ACI attestation verification failed: id-1: quote did not verify: TCBInfo expired; id-3: now 1796345492 >= not_after 1796345432
+  bootstrap GETs: 1, pinned-channel attestation GETs: 0, CONNECT tunnels: 0
+  nonces in attestation URLs: c04b6af071ec2b8d2f46450bc6e7d6cac4fff550b1e0b88c2acb938634655b6c
+
+[send] redpill stale:keyset_not_after_passed(clock=not_after+60s at connect) [node transport via local TLS mock]
+  model requests sent: 0
+  error: AciConnectionError(attestation_verification): ACI attestation verification failed: id-1: quote did not verify: TCBInfo expired; id-3: now 1796345492 >= not_after 1796345432
+  bootstrap GETs: 1, pinned-channel attestation GETs: 0, CONNECT tunnels: 0
+  nonces in attestation URLs: c04b6af071ec2b8d2f46450bc6e7d6cac4fff550b1e0b88c2acb938634655b6c
+
+[send] redpill stale:session_past_not_after(connect now, send at not_after+60s) [simulated pin (vendor test hook)]
+  model requests sent: 0
+  error: AciConnectionError(identity_expired): ACI workload identity expired and re-verification failed <- ACI attestation verification failed: id-1: quote did not verify: TCBInfo expired; id-3: now 1796345492 >= not_after 1796345432
+  bootstrap GETs: 2, pinned-channel attestation GETs: 1, CONNECT tunnels: 0
+  nonces in attestation URLs: c04b6af071ec2b8d2f46450bc6e7d6cac4fff550b1e0b88c2acb938634655b6c,c04b6af071ec2b8d2f46450bc6e7d6cac4fff550b1e0b88c2acb938634655b6c
+
+[send] redpill stale:session_past_not_after(connect now, send at not_after+60s) [node transport via local TLS mock]
+  model requests sent: 0
+  error: AciConnectionError(channel_binding): ACI pinned request failed: TLS SPKI pin mismatch for tee.redpill.ai: peer=89095d855633879ce1088d7c6f4d446262a2fafb32583187bc4bf0e8bf0bb9e3 expected=951885459fbd27cad038c40a198e6a1fb63f4d18dd5d5a24d408d5d951488ffe <- fetch failed <- TLS SPKI pin mismatch for tee.redpill.ai: peer=89095d855633879ce1088d7c6f4d446262a2fafb32583187bc4bf0e8bf0bb9e3 expected=951885459fbd27cad038c40a198e6a1fb63f4d18dd5d5a24d408d5d951488ffe
+  bootstrap GETs: 1, pinned-channel attestation GETs: 0, CONNECT tunnels: 1
+  nonces in attestation URLs: c04b6af071ec2b8d2f46450bc6e7d6cac4fff550b1e0b88c2acb938634655b6c
+
+[send] redpill stale:tcb_status=OutOfDate(injected) [simulated pin (vendor test hook)]
+  model requests sent: 1
+  connected; POST -> HTTP 200
+  bootstrap GETs: 1, pinned-channel attestation GETs: 1, CONNECT tunnels: 0
+  nonces in attestation URLs: c04b6af071ec2b8d2f46450bc6e7d6cac4fff550b1e0b88c2acb938634655b6c
+
+[send] redpill stale:tcb_status=OutOfDate(injected) [node transport via local TLS mock]
+  model requests sent: 0
+  error: AciConnectionError(channel_binding): ACI pinned request failed: TLS SPKI pin mismatch for tee.redpill.ai: peer=89095d855633879ce1088d7c6f4d446262a2fafb32583187bc4bf0e8bf0bb9e3 expected=951885459fbd27cad038c40a198e6a1fb63f4d18dd5d5a24d408d5d951488ffe <- fetch failed <- TLS SPKI pin mismatch for tee.redpill.ai: peer=89095d855633879ce1088d7c6f4d446262a2fafb32583187bc4bf0e8bf0bb9e3 expected=951885459fbd27cad038c40a198e6a1fb63f4d18dd5d5a24d408d5d951488ffe
+  bootstrap GETs: 1, pinned-channel attestation GETs: 0, CONNECT tunnels: 1
+  nonces in attestation URLs: c04b6af071ec2b8d2f46450bc6e7d6cac4fff550b1e0b88c2acb938634655b6c
+
+[send] redpill stale:tcb_status=Revoked(injected) [simulated pin (vendor test hook)]
+  model requests sent: 0
+  error: AciConnectionError(attestation_verification): ACI attestation verification failed: id-1: quote did not verify: TCB status is invalid: Revoked
+  bootstrap GETs: 1, pinned-channel attestation GETs: 0, CONNECT tunnels: 0
+  nonces in attestation URLs: c04b6af071ec2b8d2f46450bc6e7d6cac4fff550b1e0b88c2acb938634655b6c
+
+[send] redpill stale:tcb_status=Revoked(injected) [node transport via local TLS mock]
+  model requests sent: 0
+  error: AciConnectionError(attestation_verification): ACI attestation verification failed: id-1: quote did not verify: TCB status is invalid: Revoked
+  bootstrap GETs: 1, pinned-channel attestation GETs: 0, CONNECT tunnels: 0
+  nonces in attestation URLs: c04b6af071ec2b8d2f46450bc6e7d6cac4fff550b1e0b88c2acb938634655b6c
+
+[send] redpill replayed:recorded_report_vs_fresh_client_nonce [simulated pin (vendor test hook)]
+  model requests sent: 0
+  error: AciConnectionError(attestation_verification): ACI attestation verification failed: id-2: report 4a2710686b5a7c2ae7a1d8a5c8ea9f4ef961d9d96b1fca5950a8fac40d27cec5 != recomputed 646d8357736b27b479ed2a1079323091af3beb01cb967ae88d4c46b11ace7f86
+  bootstrap GETs: 1, pinned-channel attestation GETs: 0, CONNECT tunnels: 0
+  nonces in attestation URLs: 54a6647d5f09a7df51ecf3cec023e7e3e451286869486591b8a0c527d4b65da6
+
+[send] redpill replayed:recorded_report_vs_fresh_client_nonce [node transport via local TLS mock]
+  model requests sent: 0
+  error: AciConnectionError(attestation_verification): ACI attestation verification failed: id-2: report 4a2710686b5a7c2ae7a1d8a5c8ea9f4ef961d9d96b1fca5950a8fac40d27cec5 != recomputed 08187143ad15d8ae137494d27b6d32b7b5133ca691dfb849ba7cd57feff5d717
+  bootstrap GETs: 1, pinned-channel attestation GETs: 0, CONNECT tunnels: 0
+  nonces in attestation URLs: 82986787c4d4d413a2f8043b0fb58e7184ad0d16f02e414d7b874ddb08340966
+
+[send] redpill altered:keyset_tls_spki [simulated pin (vendor test hook)]
+  model requests sent: 0
+  error: AciConnectionError(attestation_verification): ACI attestation verification failed: id-2: report sha256:5a0bf9116f25590608cea4ed687ebb9c8634f20ed7e8f35fdd9cabdc01b5156c != recomputed sha256:0823565893192d25f8ec7eadb57e82cf18f5b85f53366a990e6210f659e13df2
+  bootstrap GETs: 1, pinned-channel attestation GETs: 0, CONNECT tunnels: 0
+  nonces in attestation URLs: c04b6af071ec2b8d2f46450bc6e7d6cac4fff550b1e0b88c2acb938634655b6c
+
+[send] redpill altered:keyset_tls_spki [node transport via local TLS mock]
+  model requests sent: 0
+  error: AciConnectionError(attestation_verification): ACI attestation verification failed: id-2: report sha256:5a0bf9116f25590608cea4ed687ebb9c8634f20ed7e8f35fdd9cabdc01b5156c != recomputed sha256:0823565893192d25f8ec7eadb57e82cf18f5b85f53366a990e6210f659e13df2
+  bootstrap GETs: 1, pinned-channel attestation GETs: 0, CONNECT tunnels: 0
+  nonces in attestation URLs: c04b6af071ec2b8d2f46450bc6e7d6cac4fff550b1e0b88c2acb938634655b6c
+
+[send] redpill altered:keyset_not_after [simulated pin (vendor test hook)]
+  model requests sent: 0
+  error: AciConnectionError(attestation_verification): ACI attestation verification failed: id-2: report sha256:5a0bf9116f25590608cea4ed687ebb9c8634f20ed7e8f35fdd9cabdc01b5156c != recomputed sha256:9c41c12dc17d1ce6a21839be62bfb4eaa1a2a1251e8608f76d00d975cfb1d1d1
+  bootstrap GETs: 1, pinned-channel attestation GETs: 0, CONNECT tunnels: 0
+  nonces in attestation URLs: c04b6af071ec2b8d2f46450bc6e7d6cac4fff550b1e0b88c2acb938634655b6c
+
+[send] redpill altered:keyset_not_after [node transport via local TLS mock]
+  model requests sent: 0
+  error: AciConnectionError(attestation_verification): ACI attestation verification failed: id-2: report sha256:5a0bf9116f25590608cea4ed687ebb9c8634f20ed7e8f35fdd9cabdc01b5156c != recomputed sha256:9c41c12dc17d1ce6a21839be62bfb4eaa1a2a1251e8608f76d00d975cfb1d1d1
+  bootstrap GETs: 1, pinned-channel attestation GETs: 0, CONNECT tunnels: 0
+  nonces in attestation URLs: c04b6af071ec2b8d2f46450bc6e7d6cac4fff550b1e0b88c2acb938634655b6c
+
+[send] redpill altered:app_compose_byte [simulated pin (vendor test hook)]
+  model requests sent: 0
+  error: AciConnectionError(attestation_verification): ACI attestation verification failed: id-4: sha256(app_compose)=3080da081ec41881cd4460c8e81d79b313179f62be93179a118a165e5cb1bb78 != measured f9c6a938bf10c9674d665d0a3327732f206e59411ac9dca4ae175ae18ef4d113
+  bootstrap GETs: 1, pinned-channel attestation GETs: 0, CONNECT tunnels: 0
+  nonces in attestation URLs: c04b6af071ec2b8d2f46450bc6e7d6cac4fff550b1e0b88c2acb938634655b6c
+
+[send] redpill altered:app_compose_byte [node transport via local TLS mock]
+  model requests sent: 0
+  error: AciConnectionError(attestation_verification): ACI attestation verification failed: id-4: sha256(app_compose)=3080da081ec41881cd4460c8e81d79b313179f62be93179a118a165e5cb1bb78 != measured f9c6a938bf10c9674d665d0a3327732f206e59411ac9dca4ae175ae18ef4d113
+  bootstrap GETs: 1, pinned-channel attestation GETs: 0, CONNECT tunnels: 0
+  nonces in attestation URLs: c04b6af071ec2b8d2f46450bc6e7d6cac4fff550b1e0b88c2acb938634655b6c
+
+[send] redpill altered:app_compose_and_event_payload [simulated pin (vendor test hook)]
+  model requests sent: 1
+  connected; POST -> HTTP 200
+  bootstrap GETs: 1, pinned-channel attestation GETs: 1, CONNECT tunnels: 0
+  nonces in attestation URLs: c04b6af071ec2b8d2f46450bc6e7d6cac4fff550b1e0b88c2acb938634655b6c
+
+[send] redpill altered:app_compose_and_event_payload [node transport via local TLS mock]
+  model requests sent: 0
+  error: AciConnectionError(channel_binding): ACI pinned request failed: TLS SPKI pin mismatch for tee.redpill.ai: peer=89095d855633879ce1088d7c6f4d446262a2fafb32583187bc4bf0e8bf0bb9e3 expected=951885459fbd27cad038c40a198e6a1fb63f4d18dd5d5a24d408d5d951488ffe <- fetch failed <- TLS SPKI pin mismatch for tee.redpill.ai: peer=89095d855633879ce1088d7c6f4d446262a2fafb32583187bc4bf0e8bf0bb9e3 expected=951885459fbd27cad038c40a198e6a1fb63f4d18dd5d5a24d408d5d951488ffe
+  bootstrap GETs: 1, pinned-channel attestation GETs: 0, CONNECT tunnels: 1
+  nonces in attestation URLs: c04b6af071ec2b8d2f46450bc6e7d6cac4fff550b1e0b88c2acb938634655b6c
+
+[send] redpill altered:event_log_imr3_digest [simulated pin (vendor test hook)]
+  model requests sent: 0
+  error: AciConnectionError(attestation_verification): ACI attestation verification failed: id-4: event log RTMR3 != quote RTMR3
+  bootstrap GETs: 1, pinned-channel attestation GETs: 0, CONNECT tunnels: 0
+  nonces in attestation URLs: c04b6af071ec2b8d2f46450bc6e7d6cac4fff550b1e0b88c2acb938634655b6c
+
+[send] redpill altered:event_log_imr3_digest [node transport via local TLS mock]
+  model requests sent: 0
+  error: AciConnectionError(attestation_verification): ACI attestation verification failed: id-4: event log RTMR3 != quote RTMR3
+  bootstrap GETs: 1, pinned-channel attestation GETs: 0, CONNECT tunnels: 0
+  nonces in attestation URLs: c04b6af071ec2b8d2f46450bc6e7d6cac4fff550b1e0b88c2acb938634655b6c
+
+[send] redpill altered:event_log_imr0_digest [simulated pin (vendor test hook)]
+  model requests sent: 1
+  connected; POST -> HTTP 200
+  bootstrap GETs: 1, pinned-channel attestation GETs: 1, CONNECT tunnels: 0
+  nonces in attestation URLs: c04b6af071ec2b8d2f46450bc6e7d6cac4fff550b1e0b88c2acb938634655b6c
+
+[send] redpill altered:event_log_imr0_digest [node transport via local TLS mock]
+  model requests sent: 0
+  error: AciConnectionError(channel_binding): ACI pinned request failed: TLS SPKI pin mismatch for tee.redpill.ai: peer=89095d855633879ce1088d7c6f4d446262a2fafb32583187bc4bf0e8bf0bb9e3 expected=951885459fbd27cad038c40a198e6a1fb63f4d18dd5d5a24d408d5d951488ffe <- fetch failed <- TLS SPKI pin mismatch for tee.redpill.ai: peer=89095d855633879ce1088d7c6f4d446262a2fafb32583187bc4bf0e8bf0bb9e3 expected=951885459fbd27cad038c40a198e6a1fb63f4d18dd5d5a24d408d5d951488ffe
+  bootstrap GETs: 1, pinned-channel attestation GETs: 0, CONNECT tunnels: 1
+  nonces in attestation URLs: c04b6af071ec2b8d2f46450bc6e7d6cac4fff550b1e0b88c2acb938634655b6c
+
+[send] redpill altered:quote_mrtd_byte [simulated pin (vendor test hook)]
+  model requests sent: 0
+  error: AciConnectionError(attestation_verification): ACI attestation verification failed: id-1: quote did not verify: ISV enclave report signature is invalid
+  bootstrap GETs: 1, pinned-channel attestation GETs: 0, CONNECT tunnels: 0
+  nonces in attestation URLs: c04b6af071ec2b8d2f46450bc6e7d6cac4fff550b1e0b88c2acb938634655b6c
+
+[send] redpill altered:quote_mrtd_byte [node transport via local TLS mock]
+  model requests sent: 0
+  error: AciConnectionError(attestation_verification): ACI attestation verification failed: id-1: quote did not verify: ISV enclave report signature is invalid
+  bootstrap GETs: 1, pinned-channel attestation GETs: 0, CONNECT tunnels: 0
+  nonces in attestation URLs: c04b6af071ec2b8d2f46450bc6e7d6cac4fff550b1e0b88c2acb938634655b6c
+
+[send] redpill altered:quote_rtmr3_byte [simulated pin (vendor test hook)]
+  model requests sent: 0
+  error: AciConnectionError(attestation_verification): ACI attestation verification failed: id-1: quote did not verify: ISV enclave report signature is invalid; id-4: event log RTMR3 != quote RTMR3
+  bootstrap GETs: 1, pinned-channel attestation GETs: 0, CONNECT tunnels: 0
+  nonces in attestation URLs: c04b6af071ec2b8d2f46450bc6e7d6cac4fff550b1e0b88c2acb938634655b6c
+
+[send] redpill altered:quote_rtmr3_byte [node transport via local TLS mock]
+  model requests sent: 0
+  error: AciConnectionError(attestation_verification): ACI attestation verification failed: id-1: quote did not verify: ISV enclave report signature is invalid; id-4: event log RTMR3 != quote RTMR3
+  bootstrap GETs: 1, pinned-channel attestation GETs: 0, CONNECT tunnels: 0
+  nonces in attestation URLs: c04b6af071ec2b8d2f46450bc6e7d6cac4fff550b1e0b88c2acb938634655b6c
+
+[send] redpill altered:quote_signature_byte [simulated pin (vendor test hook)]
+  model requests sent: 0
+  error: AciConnectionError(attestation_verification): ACI attestation verification failed: id-1: quote did not verify: ISV enclave report signature is invalid
+  bootstrap GETs: 1, pinned-channel attestation GETs: 0, CONNECT tunnels: 0
+  nonces in attestation URLs: c04b6af071ec2b8d2f46450bc6e7d6cac4fff550b1e0b88c2acb938634655b6c
+
+[send] redpill altered:quote_signature_byte [node transport via local TLS mock]
+  model requests sent: 0
+  error: AciConnectionError(attestation_verification): ACI attestation verification failed: id-1: quote did not verify: ISV enclave report signature is invalid
+  bootstrap GETs: 1, pinned-channel attestation GETs: 0, CONNECT tunnels: 0
+  nonces in attestation URLs: c04b6af071ec2b8d2f46450bc6e7d6cac4fff550b1e0b88c2acb938634655b6c
+
+[send] redpill altered:report_data [simulated pin (vendor test hook)]
+  model requests sent: 0
+  error: AciConnectionError(attestation_verification): ACI attestation verification failed: id-1: quote report_data does not bind the report; id-2: report 4a2710686b5a7c2ae7a1d8a5c8ea9f4ef961d9d96b1fca5950a8fac40d27cec4 != recomputed 4a2710686b5a7c2ae7a1d8a5c8ea9f4ef961d9d96b1fca5950a8fac40d27cec5
+  bootstrap GETs: 1, pinned-channel attestation GETs: 0, CONNECT tunnels: 0
+  nonces in attestation URLs: c04b6af071ec2b8d2f46450bc6e7d6cac4fff550b1e0b88c2acb938634655b6c
+
+[send] redpill altered:report_data [node transport via local TLS mock]
+  model requests sent: 0
+  error: AciConnectionError(attestation_verification): ACI attestation verification failed: id-1: quote report_data does not bind the report; id-2: report 4a2710686b5a7c2ae7a1d8a5c8ea9f4ef961d9d96b1fca5950a8fac40d27cec4 != recomputed 4a2710686b5a7c2ae7a1d8a5c8ea9f4ef961d9d96b1fca5950a8fac40d27cec5
+  bootstrap GETs: 1, pinned-channel attestation GETs: 0, CONNECT tunnels: 0
+  nonces in attestation URLs: c04b6af071ec2b8d2f46450bc6e7d6cac4fff550b1e0b88c2acb938634655b6c
+
+[send] redpill altered:downstream_tls_binding [simulated pin (vendor test hook)]
+  model requests sent: 1
+  connected; POST -> HTTP 200
+  bootstrap GETs: 1, pinned-channel attestation GETs: 1, CONNECT tunnels: 0
+  nonces in attestation URLs: c04b6af071ec2b8d2f46450bc6e7d6cac4fff550b1e0b88c2acb938634655b6c
+
+[send] redpill altered:downstream_tls_binding [node transport via local TLS mock]
+  model requests sent: 0
+  error: AciConnectionError(channel_binding): ACI pinned request failed: TLS SPKI pin mismatch for tee.redpill.ai: peer=89095d855633879ce1088d7c6f4d446262a2fafb32583187bc4bf0e8bf0bb9e3 expected=951885459fbd27cad038c40a198e6a1fb63f4d18dd5d5a24d408d5d951488ffe <- fetch failed <- TLS SPKI pin mismatch for tee.redpill.ai: peer=89095d855633879ce1088d7c6f4d446262a2fafb32583187bc4bf0e8bf0bb9e3 expected=951885459fbd27cad038c40a198e6a1fb63f4d18dd5d5a24d408d5d951488ffe
+  bootstrap GETs: 1, pinned-channel attestation GETs: 0, CONNECT tunnels: 1
+  nonces in attestation URLs: c04b6af071ec2b8d2f46450bc6e7d6cac4fff550b1e0b88c2acb938634655b6c
+
+[send] redpill altered:vm_config_os_image_hash [simulated pin (vendor test hook)]
+  model requests sent: 1
+  connected; POST -> HTTP 200
+  bootstrap GETs: 1, pinned-channel attestation GETs: 1, CONNECT tunnels: 0
+  nonces in attestation URLs: c04b6af071ec2b8d2f46450bc6e7d6cac4fff550b1e0b88c2acb938634655b6c
+
+[send] redpill altered:vm_config_os_image_hash [node transport via local TLS mock]
+  model requests sent: 0
+  error: AciConnectionError(channel_binding): ACI pinned request failed: TLS SPKI pin mismatch for tee.redpill.ai: peer=89095d855633879ce1088d7c6f4d446262a2fafb32583187bc4bf0e8bf0bb9e3 expected=951885459fbd27cad038c40a198e6a1fb63f4d18dd5d5a24d408d5d951488ffe <- fetch failed <- TLS SPKI pin mismatch for tee.redpill.ai: peer=89095d855633879ce1088d7c6f4d446262a2fafb32583187bc4bf0e8bf0bb9e3 expected=951885459fbd27cad038c40a198e6a1fb63f4d18dd5d5a24d408d5d951488ffe
+  bootstrap GETs: 1, pinned-channel attestation GETs: 0, CONNECT tunnels: 1
+  nonces in attestation URLs: c04b6af071ec2b8d2f46450bc6e7d6cac4fff550b1e0b88c2acb938634655b6c
+
+[send] redpill altered:source_provenance_commit [simulated pin (vendor test hook)]
+  model requests sent: 1
+  connected; POST -> HTTP 200
+  bootstrap GETs: 1, pinned-channel attestation GETs: 1, CONNECT tunnels: 0
+  nonces in attestation URLs: c04b6af071ec2b8d2f46450bc6e7d6cac4fff550b1e0b88c2acb938634655b6c
+
+[send] redpill altered:source_provenance_commit [node transport via local TLS mock]
+  model requests sent: 0
+  error: AciConnectionError(channel_binding): ACI pinned request failed: TLS SPKI pin mismatch for tee.redpill.ai: peer=89095d855633879ce1088d7c6f4d446262a2fafb32583187bc4bf0e8bf0bb9e3 expected=951885459fbd27cad038c40a198e6a1fb63f4d18dd5d5a24d408d5d951488ffe <- fetch failed <- TLS SPKI pin mismatch for tee.redpill.ai: peer=89095d855633879ce1088d7c6f4d446262a2fafb32583187bc4bf0e8bf0bb9e3 expected=951885459fbd27cad038c40a198e6a1fb63f4d18dd5d5a24d408d5d951488ffe
+  bootstrap GETs: 1, pinned-channel attestation GETs: 0, CONNECT tunnels: 1
+  nonces in attestation URLs: c04b6af071ec2b8d2f46450bc6e7d6cac4fff550b1e0b88c2acb938634655b6c
+
+[send] redpill altered:app_compose_and_event_payload(policy: genuine report, acceptedComposeHashes=[forged hash]) [simulated pin (vendor test hook)]
+  model requests sent: 0
+  error: AciConnectionError(attestation_verification): ACI attestation verification failed: id-4: measured compose-hash=f9c6a938bf10c9674d665d0a3327732f206e59411ac9dca4ae175ae18ef4d113 is not in the accepted list
+  bootstrap GETs: 1, pinned-channel attestation GETs: 0, CONNECT tunnels: 0
+  nonces in attestation URLs: c04b6af071ec2b8d2f46450bc6e7d6cac4fff550b1e0b88c2acb938634655b6c
+
+[send] redpill altered:app_compose_and_event_payload(policy: genuine report, acceptedComposeHashes=[forged hash]) [node transport via local TLS mock]
+  model requests sent: 0
+  error: AciConnectionError(attestation_verification): ACI attestation verification failed: id-4: measured compose-hash=f9c6a938bf10c9674d665d0a3327732f206e59411ac9dca4ae175ae18ef4d113 is not in the accepted list
+  bootstrap GETs: 1, pinned-channel attestation GETs: 0, CONNECT tunnels: 0
+  nonces in attestation URLs: c04b6af071ec2b8d2f46450bc6e7d6cac4fff550b1e0b88c2acb938634655b6c
+
+[send] redpill altered:app_compose_and_event_payload(policy: forged report, acceptedComposeHashes=[forged hash]) [simulated pin (vendor test hook)]
+  model requests sent: 1
+  connected; POST -> HTTP 200
+  bootstrap GETs: 1, pinned-channel attestation GETs: 1, CONNECT tunnels: 0
+  nonces in attestation URLs: c04b6af071ec2b8d2f46450bc6e7d6cac4fff550b1e0b88c2acb938634655b6c
+
+[send] redpill altered:app_compose_and_event_payload(policy: forged report, acceptedComposeHashes=[forged hash]) [node transport via local TLS mock]
+  model requests sent: 0
+  error: AciConnectionError(channel_binding): ACI pinned request failed: TLS SPKI pin mismatch for tee.redpill.ai: peer=89095d855633879ce1088d7c6f4d446262a2fafb32583187bc4bf0e8bf0bb9e3 expected=951885459fbd27cad038c40a198e6a1fb63f4d18dd5d5a24d408d5d951488ffe <- fetch failed <- TLS SPKI pin mismatch for tee.redpill.ai: peer=89095d855633879ce1088d7c6f4d446262a2fafb32583187bc4bf0e8bf0bb9e3 expected=951885459fbd27cad038c40a198e6a1fb63f4d18dd5d5a24d408d5d951488ffe
+  bootstrap GETs: 1, pinned-channel attestation GETs: 0, CONNECT tunnels: 1
+  nonces in attestation URLs: c04b6af071ec2b8d2f46450bc6e7d6cac4fff550b1e0b88c2acb938634655b6c
+
+[send] redpill altered:app_compose_and_event_payload(policy: forged report, acceptedComposeHashes=[genuine hash]) [simulated pin (vendor test hook)]
+  model requests sent: 0
+  error: AciConnectionError(attestation_verification): ACI attestation verification failed: id-4: measured compose-hash=3080da081ec41881cd4460c8e81d79b313179f62be93179a118a165e5cb1bb78 is not in the accepted list
+  bootstrap GETs: 1, pinned-channel attestation GETs: 0, CONNECT tunnels: 0
+  nonces in attestation URLs: c04b6af071ec2b8d2f46450bc6e7d6cac4fff550b1e0b88c2acb938634655b6c
+
+[send] redpill altered:app_compose_and_event_payload(policy: forged report, acceptedComposeHashes=[genuine hash]) [node transport via local TLS mock]
+  model requests sent: 0
+  error: AciConnectionError(attestation_verification): ACI attestation verification failed: id-4: measured compose-hash=3080da081ec41881cd4460c8e81d79b313179f62be93179a118a165e5cb1bb78 is not in the accepted list
+  bootstrap GETs: 1, pinned-channel attestation GETs: 0, CONNECT tunnels: 0
+  nonces in attestation URLs: c04b6af071ec2b8d2f46450bc6e7d6cac4fff550b1e0b88c2acb938634655b6c
+
+# PCCS replay: 360 hits, 0 misses []
+# live requests this run: 0; blocked: 0
+# fetch attempts through the undici dispatcher (pinned transport -> local proxy): 18; completed: 0; failed: 18
+# CONNECT targets seen by the local proxy (never dialled): inference.phala.com:443, tee.redpill.ai:443
+===== exit 0
+
+===== 2026-11-04T14:31:51Z node harness/relay.mjs
+[relay] phala: tee_type=tdx | evidence keys: quote,quote_report_data,event_log,vm_config,app_compose,key_custody,downstream_tls_binding | vm_config num_gpus=0, num_nvswitches=0 | grep -niE "gpu|nvidia|nras" clients/verifier-ts/src: 0 hits | checks run: id-1..id-6 (transcript.ts:92-99), none GPU | Phala docs (evidence/phala-docs-providers.html): a GPU attestation alone "does not establish its binding to the serving CPU TEE"
+[relay] redpill: tee_type=tdx | evidence keys: quote,quote_report_data,event_log,vm_config,app_compose,key_custody,downstream_tls_binding | vm_config num_gpus=0, num_nvswitches=0 | grep -niE "gpu|nvidia|nras" clients/verifier-ts/src: 0 hits | checks run: id-1..id-6 (transcript.ts:92-99), none GPU | Phala docs (evidence/phala-docs-providers.html): a GPU attestation alone "does not establish its binding to the serving CPU TEE"
+===== exit 0
+
+===== 2026-11-04T14:31:50Z node harness/crosscheck.mjs
+[crosscheck] evidence/phala-aci.json: ACCEPT compose-hash=f9c6a938bf10c9674d665d0a3327732f206e59411ac9dca4ae175ae18ef4d113
+[crosscheck] cases/phala.altered.app_compose_and_event_payload.json: REJECT dstack event_log RTMR3 does not match verified quote
+[crosscheck] cases/phala.altered.app_compose_byte.json: REJECT dstack app_compose preimage does not match the RTMR3-bound compose hash
+[crosscheck] cases/phala.altered.event_log_imr3_digest.json: ACCEPT compose-hash=f9c6a938bf10c9674d665d0a3327732f206e59411ac9dca4ae175ae18ef4d113
+[crosscheck] cases/phala.altered.event_log_imr0_digest.json: ACCEPT compose-hash=f9c6a938bf10c9674d665d0a3327732f206e59411ac9dca4ae175ae18ef4d113
+[crosscheck] evidence/redpill-aci.json: ACCEPT compose-hash=f9c6a938bf10c9674d665d0a3327732f206e59411ac9dca4ae175ae18ef4d113
+[crosscheck] cases/redpill.altered.app_compose_and_event_payload.json: REJECT dstack event_log RTMR3 does not match verified quote
+[crosscheck] cases/redpill.altered.app_compose_byte.json: REJECT dstack app_compose preimage does not match the RTMR3-bound compose hash
+[crosscheck] cases/redpill.altered.event_log_imr3_digest.json: ACCEPT compose-hash=f9c6a938bf10c9674d665d0a3327732f206e59411ac9dca4ae175ae18ef4d113
+[crosscheck] cases/redpill.altered.event_log_imr0_digest.json: ACCEPT compose-hash=f9c6a938bf10c9674d665d0a3327732f206e59411ac9dca4ae175ae18ef4d113
+===== exit 0
+
+===== dstack-verifier build (optional; failed). Last 30 lines of cargo output:
+start 14:31:10
+      CertTableEntry::from_guid
+      CertTableEntry::new
+   --> <redacted-cargo-cache>/sev-6.0.0/src/firmware/host/types/snp.rs:171:5
+    |
+171 |     pub fn from_guid(guid: &uuid::Uuid, data: Vec<u8>) -> Result<Self, uuid::Error> {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+179 |     pub fn new(cert_type: CertType, data: Vec<u8>) -> Self {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0308]: mismatched types
+   --> sev-snp-attest/src/lib.rs:187:19
+    |
+187 |     Ok(SnpQuote { report, cert_chain })
+    |                   ^^^^^^ expected `Vec<u8>`, found `[u8]`
+    |
+    = note: expected struct `Vec<u8>`
+                found slice `[u8]`
+help: try using a conversion method
+    |
+187 |     Ok(SnpQuote { report: report.to_vec(), cert_chain })
+    |                   +++++++       +++++++++
+
+   Compiling reqwest v0.13.4
+   Compiling tdx-attest v0.6.3 (<redacted-scratchpad>/verifier-pilot/phala/src/dstack/dstack/tdx-attest)
+   Compiling safe-write v0.2.0
+Some errors have detailed explanations: E0282, E0308, E0432, E0599.
+For more information about an error, try `rustc --explain E0282`.
+error: could not compile `sev-snp-attest` (lib) due to 4 previous errors
+warning: build failed, waiting for other jobs to finish...
+exit 101 end 14:33:24
+
+===== 2026-11-04T14:40:53Z node harness/merge-results.mjs
+results.json: 173 rows
+{
+  'verdict:accepted': 32,
+  'verdict:refused': 48,
+  'send:accepted': 16,
+  'send:refused': 72,
+  'verdict:not_covered': 2,
+  'send:not_covered': 2,
+  'verdict:could_not_run': 1
+}

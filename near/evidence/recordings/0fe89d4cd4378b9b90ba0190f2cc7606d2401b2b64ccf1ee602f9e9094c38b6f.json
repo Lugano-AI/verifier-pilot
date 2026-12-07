@@ -1,0 +1,75 @@
+{
+ "method": "GET",
+ "url": "https://certificates.trustedservices.intel.com/IntelSGXRootCA.der",
+ "reqBodySha256": null,
+ "status": 200,
+ "headers": [
+  [
+   "accept-ranges",
+   "bytes"
+  ],
+  [
+   "age",
+   "122"
+  ],
+  [
+   "connection",
+   "keep-alive"
+  ],
+  [
+   "content-length",
+   "294"
+  ],
+  [
+   "content-type",
+   "binary/octet-stream"
+  ],
+  [
+   "date",
+   "Wed, 04 Nov 2026 14:19:49 GMT"
+  ],
+  [
+   "etag",
+   "\"a3d246a50122dbdb11caf9749a4fc40f\""
+  ],
+  [
+   "last-modified",
+   "Wed, 30 Sep 2026 07:01:36 GMT"
+  ],
+  [
+   "server",
+   "AmazonS3"
+  ],
+  [
+   "vary",
+   "Accept-Encoding"
+  ],
+  [
+   "via",
+   "1.1 cc84d2cb9b2fa683fe4830d78c61d54a.cloudfront.net (CloudFront)"
+  ],
+  [
+   "x-amz-cf-id",
+   "wBOAQ-Z5v9L5eTV0kpaG2CVWZPn5zhqwcaNvSjRcS7dWdQ4aZPmW_A=="
+  ],
+  [
+   "x-amz-cf-pop",
+   "LAX54-P3"
+  ],
+  [
+   "x-amz-server-side-encryption",
+   "AES256"
+  ],
+  [
+   "x-amz-version-id",
+   "_idSmllT3i3tkT.ZPCaB1IQvyc1dpNZC"
+  ],
+  [
+   "x-cache",
+   "Hit from cloudfront"
+  ]
+ ],
+ "bodyB64": "MIIBIjCByAIBATAKBggqhkjOPQQDAjBoMRowGAYDVQQDDBFJbnRlbCBTR1ggUm9vdCBDQTEaMBgGA1UECgwRSW50ZWwgQ29ycG9yYXRpb24xFDASBgNVBAcMC1NhbnRhIENsYXJhMQswCQYDVQQIDAJDQTELMAkGA1UEBhMCVVMXDTI2MDIyNjEzMDQwMFoXDTI3MDIyNjEzMDQwMFqgLzAtMAoGA1UdFAQDAgEBMB8GA1UdIwQYMBaAFCJlDNZanTSJ84O0lVK/UBs5JwasMAoGCCqGSM49BAMCA0kAMEYCIQDCUu1Zx5W6KxFJakqZdYu4y8OAoeu7CGW+afLEs4u2QAIhAJp9iwNgKp7i1iMi11kWbWkz0k2d+gGrP95FIGkdcVvX",
+ "bodySha256": "c114be5d5ca7aab2d37817eca55aa8a2353853809904ff3695b31c26bcb7465b",
+ "recordedAt": "2026-11-04T14:19:46.221Z"
+}

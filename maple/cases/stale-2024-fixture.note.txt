@@ -1,0 +1,1 @@
+Unchanged copy of NITRO_ATTESTATION_DOCUMENT_2024 from sdk/src/lib/test/fixtures/nitroAttestationDocument2024.ts (captured from production 2024-10-28; signed timestamp 2024-10-28T18:54:16.206Z; nonce cc6b95ef-a0d7-477d-90f2-36cc088d2449).

@@ -1,0 +1,22 @@
+# Diffs between the docs text (verbatim/) and the harness copies
+# Source: https://docs.venice.ai/guides/features/tee-e2ee-models (GET 2026-11-04T14:13:11Z).
+# The four verbatim blocks are byte-identical to fences 15, 16, 23, 24 of
+# veniceai/api-docs@3f5d0fc83347ae651d19ab11ebfad685a5dd175c guides/features/tee-e2ee-models.mdx.
+# fetch is NOT edited in the text: the harness replaces globalThis.fetch (JS) and sys.modules['requests'] (Python) with mocks.
+# The harness also pins the snippet's own nonce call (crypto.randomBytes(32) / secrets.token_hex(32)) to the case's client nonce.
+
+## diff -u verbatim/docs-block15-fetchAndVerifyAttestation.js.txt fetchAndVerifyAttestation.mjs
+--- verbatim/docs-block15-fetchAndVerifyAttestation.js.txt	2026-11-04 06:22:31
++++ fetchAndVerifyAttestation.mjs	2026-11-04 06:22:31
+@@ -32,3 +32,5 @@
+     attestation,
+   }
+ }
++
++export { fetchAndVerifyAttestation }
+
+## diff -u verbatim/docs-block16-fetch_and_verify_attestation.py.txt fetch_and_verify_attestation.py
+(no difference)
+
+## diff -u verbatim/docs-block23-complete-example.js.txt docs_complete_example.mjs
+(no difference)

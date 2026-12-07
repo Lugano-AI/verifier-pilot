@@ -1,0 +1,1 @@
+payload public_key byte 5 (outside the PCRs): COSE byte offset 4350 0x5b -> 0x5a. Nothing else changed.

@@ -1,0 +1,1 @@
+intel_quote byte 184 (TD report MRTD byte 0, a measurement) XOR 0x01. All other fields unchanged, including server_verification.

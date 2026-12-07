@@ -1,0 +1,132 @@
+#!/usr/bin/env python3
+"""Complete E2EE implementation example for Venice AI API."""
+
+import os
+import json
+import secrets
+import requests
+from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+from cryptography.hazmat.primitives.kdf.hkdf import HKDF
+from cryptography.hazmat.primitives import hashes
+from ecdsa import SECP256k1, VerifyingKey, SigningKey
+
+API_KEY = os.environ.get('API_KEY_VENICE')
+BASE_URL = 'https://api.venice.ai/api/v1'
+MODEL = 'e2ee-qwen3-6-35b-a3b'
+HKDF_INFO = b'ecdsa_encryption'
+
+def main():
+    # Step 1: Generate ephemeral key pair
+    print('🔑 Generating ephemeral key pair...')
+    private_key = SigningKey.generate(curve=SECP256k1)
+    public_key = private_key.get_verifying_key()
+    client_public_key_hex = (b'\x04' + public_key.to_string()).hex()
+
+    # Step 2: Fetch and verify attestation
+    print('🔍 Fetching TEE attestation...')
+    client_nonce = secrets.token_hex(32)  # 32 bytes required
+    attestation_res = requests.get(
+        f'{BASE_URL}/tee/attestation',
+        params={'model': MODEL, 'nonce': client_nonce},
+        headers={'Authorization': f'Bearer {API_KEY}'},
+        timeout=30
+    )
+    attestation = attestation_res.json()
+
+    if attestation.get('verified') != True or attestation.get('nonce') != client_nonce:
+        raise ValueError('Attestation verification failed')
+
+    model_public_key = attestation.get('signing_key') or attestation.get('signing_public_key')
+    print(f'✅ TEE attestation verified (provider: {attestation.get("tee_provider", "unknown")})')
+
+    # Step 3: Encrypt message
+    print('🔐 Encrypting message...')
+    plaintext = 'What is 2+2? Answer briefly.'
+
+    # Normalize public key
+    key_hex = model_public_key
+    if not key_hex.startswith('04') and len(key_hex) == 128:
+        key_hex = '04' + key_hex
+
+    model_key_bytes = bytes.fromhex(key_hex)
+    model_verifying_key = VerifyingKey.from_string(model_key_bytes[1:], curve=SECP256k1)
+
+    # ECDH
+    ephemeral_private = SigningKey.generate(curve=SECP256k1)
+    ephemeral_public = ephemeral_private.get_verifying_key()
+    shared_point = model_verifying_key.pubkey.point * ephemeral_private.privkey.secret_multiplier
+    shared_secret = shared_point.x().to_bytes(32, 'big')
+
+    # Derive AES key
+    hkdf = HKDF(algorithm=hashes.SHA256(), length=32, salt=None, info=HKDF_INFO)
+    aes_key = hkdf.derive(shared_secret)
+
+    # Encrypt
+    nonce = os.urandom(12)
+    aesgcm = AESGCM(aes_key)
+    ciphertext = aesgcm.encrypt(nonce, plaintext.encode('utf-8'), None)
+
+    ephemeral_public_bytes = b'\x04' + ephemeral_public.to_string()
+    result = ephemeral_public_bytes + nonce + ciphertext
+    encrypted_content = result.hex()
+
+    messages = [{'role': 'user', 'content': encrypted_content}]
+
+    # Step 4: Send E2EE request
+    print('📤 Sending encrypted request...')
+    response = requests.post(
+        f'{BASE_URL}/chat/completions',
+        headers={
+            'Authorization': f'Bearer {API_KEY}',
+            'Content-Type': 'application/json',
+            'X-Venice-TEE-Client-Pub-Key': client_public_key_hex,
+            'X-Venice-TEE-Model-Pub-Key': model_public_key,
+            'X-Venice-TEE-Signing-Algo': 'ecdsa'
+        },
+        json={'model': MODEL, 'messages': messages, 'stream': True},
+        stream=True,
+        timeout=60
+    )
+
+    # Step 5: Decrypt response
+    print('📥 Decrypting response...\n')
+
+    for line in response.iter_lines():
+        if not line:
+            continue
+        line_str = line.decode('utf-8')
+        if not line_str.startswith('data: ') or '[DONE]' in line_str:
+            continue
+
+        try:
+            chunk = json.loads(line_str[6:])
+            content = chunk.get('choices', [{}])[0].get('delta', {}).get('content', '')
+            if not content:
+                continue
+
+            # Check if encrypted
+            if len(content) >= 186 and all(c in '0123456789abcdefABCDEF' for c in content):
+                raw = bytes.fromhex(content)
+                server_ephemeral_pub = raw[:65]
+                nonce = raw[65:77]
+                ciphertext = raw[77:]
+
+                server_verifying_key = VerifyingKey.from_string(server_ephemeral_pub[1:], curve=SECP256k1)
+                shared_point = server_verifying_key.pubkey.point * private_key.privkey.secret_multiplier
+                shared_secret = shared_point.x().to_bytes(32, 'big')
+
+                hkdf = HKDF(algorithm=hashes.SHA256(), length=32, salt=None, info=HKDF_INFO)
+                aes_key = hkdf.derive(shared_secret)
+
+                aesgcm = AESGCM(aes_key)
+                plaintext = aesgcm.decrypt(nonce, ciphertext, None)
+                print(plaintext.decode('utf-8'), end='', flush=True)
+            else:
+                print(content, end='', flush=True)
+        except Exception:
+            pass
+
+    print('\n\n🔐 Response decrypted end-to-end')
+
+if __name__ == '__main__':
+    main()

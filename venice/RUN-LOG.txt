@@ -1,0 +1,536 @@
+RUN-LOG: Venice pilot, 2026-11-04 (UTC). Raw output of every run, in order.
+Work dir: <redacted-scratchpad>/verifier-pilot/venice
+
+================ 1. fetches (evidence/FETCH-LOG.txt)
+2026-11-04T14:13:11Z	GET	https://docs.venice.ai/guides/features/tee-e2ee-models	200	16644e3753d227af9cb89525094e0ad40d6ae0f2b861cc0f46b9ab9ab3355fc7	docs-tee-e2ee-models.html
+2026-11-04T14:14:59Z	GET	https://api.venice.ai/api/v1/tee/attestation?model=e2ee-qwen3-6-35b-a3b&nonce=98000e4ade26c78ab92c7829be22338c092d14a2dbfc7d083d5adc86789a3243	200	20831f99f896f075ed23a185aad62d11d0951a7566c2f9197d304e1b339edfee	attestation-baseline.json
+2026-11-04T14:15:11Z	GET	https://api.venice.ai/api/v1/models	200	91f39e0d61c8af0adb9661ac42ba661d0b781cbb1edc370fce9f625d398209b9	models.json
+2026-11-04T14:15:20Z	GET	https://api.venice.ai/api/v1/tee/attestation?model=e2ee-qwen3-8-27b&nonce=98000e4ade26c78ab92c7829be22338c092d14a2dbfc7d083d5adc86789a3243	200	2334c5adf13045fba89ca991d394e1aeac91a8a3d8e2254cf5a0b655c9bed779	attestation-relay-donor.json
+2026-11-04T14:16:36Z	GET	https://api.github.com/orgs/veniceai/repos?per_page=100&type=public	200	67e1da8e014277eca710a9f973d19d2c2993ae6130dbdca81d5ca817b1d900ab	github-veniceai-repos.json
+2026-11-04T14:16:48Z	GIT	git clone --depth 1 https://github.com/veniceai/api-docs.git	ok	HEAD 3f5d0fc83347ae651d19ab11ebfad685a5dd175c	(source only)
+2026-11-04T14:16:49Z	GIT	git clone --depth 1 https://github.com/veniceai/venice-cli.git	ok	HEAD efa0d6c3c8258bbee00d4daa8067c3858bafbcdf	(source only)
+2026-11-04T14:16:49Z	GIT	git clone --depth 1 https://github.com/veniceai/venice-mcp-server.git	ok	HEAD a030c0e4cf31728eefdbcf893d80b5ce432ae55a	(source only)
+2026-11-04T14:16:50Z	GIT	git clone --depth 1 https://github.com/veniceai/x402-client.git	ok	HEAD af98a196b925651bfcff006b7cf8c86c2e84daff	(source only)
+2026-11-04T14:16:51Z	GIT	git clone --depth 1 https://github.com/veniceai/skills.git	ok	HEAD 960e3adab31f16a4d10b993db4174f6fcf9e5023	(source only)
+2026-11-04T14:19:13Z	GIT	git fetch --depth 1 origin 96864a3611028b05bfdb8e726628c3088f43d9c7 (venice-cli, npm gitHead)	ok	-	(source only)
+2026-11-04T14:19:46Z	NPM	npm view veniceai-cli; npm pack veniceai-cli@2.1.0 --ignore-scripts	ok	c69fed1e97f13d25aaf80784708a0e0bdd9b545f00aa0931a27c6b2da16dfb9c	veniceai-cli-2.1.0.tgz
+2026-11-04T14:22:17Z	NPM	npm install --ignore-scripts elliptic @noble/ciphers @noble/hashes (docs example deps; docs give no versions)	ok	10 packages	(registry)
+2026-11-04T14:25:55Z	NPM	npm install --ignore-scripts --omit=dev (in the unpacked veniceai-cli 2.1.0; no lockfile shipped)	ok	77 packages	(registry)
+
+================ 2. snippet extraction and pinning
+### 2026-11-04T14:36:23Z python3 -I harness/extract_snippets.py evidence/docs-tee-e2ee-models.html <blocks>
+27 blocks
+block-00.txt	321 chars	from openai import OpenAI
+block-01.txt	359 chars	import OpenAI from 'openai';
+block-02.txt	265 chars	curl https://api.venice.ai/api/v1/chat/completions \
+block-03.txt	250 chars	# Generate a random 32-byte nonce (prevents replay attacks)
+block-04.txt	427 chars	import secrets
+block-05.txt	202 chars	# After getting a completion, verify the signature
+block-06.txt	297 chars	response = requests.get(
+block-07.txt	50 chars	npm install elliptic @noble/ciphers @noble/hashes
+block-08.txt	40 chars	pip install cryptography ecdsa requests
+block-09.txt	476 chars	async function getE2EEModels(apiKey) {
+block-10.txt	526 chars	import requests
+block-11.txt	401 chars	import { ec as EC } from 'elliptic'
+block-12.txt	513 chars	from ecdsa import SECP256k1, SigningKey
+block-13.txt	389 chars	function validateClientPubkey(pubkeyHex) {
+block-14.txt	531 chars	def validate_client_pubkey(pubkey_hex: str) -> None:
+block-15.txt	1054 chars	import crypto from 'crypto'
+block-16.txt	1191 chars	import secrets
+block-17.txt	1889 chars	import { gcm } from '@noble/ciphers/aes.js'
+block-18.txt	2266 chars	from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+block-19.txt	736 chars	async function sendE2EERequest(messages, model, e2eeContext, apiKey) {
+block-20.txt	977 chars	import requests
+block-21.txt	2556 chars	import { gcm } from '@noble/ciphers/aes.js'
+block-22.txt	2604 chars	from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+block-23.txt	4649 chars	import elliptic from 'elliptic';
+block-24.txt	4890 chars	#!/usr/bin/env python3
+block-25.txt	324 chars	curl https://api.venice.ai/api/v1/models \
+block-26.txt	300 chars	models = client.models.list()
+block-15: same as first extraction
+block-16: same as first extraction
+block-23: same as first extraction
+block-24: same as first extraction
+### compare blocks 15, 16, 23, 24 with veniceai/api-docs@3f5d0fc guides/features/tee-e2ee-models.mdx code fences
+27 fences in mdx
+block-15: identical to mdx fence [15]
+block-16: identical to mdx fence [16]
+block-23: identical to mdx fence [23]
+block-24: identical to mdx fence [24]
+
+# Diffs between the docs text (verbatim/) and the harness copies
+# Source: https://docs.venice.ai/guides/features/tee-e2ee-models (GET 2026-11-04T14:13:11Z).
+# The four verbatim blocks are byte-identical to fences 15, 16, 23, 24 of
+# veniceai/api-docs@3f5d0fc83347ae651d19ab11ebfad685a5dd175c guides/features/tee-e2ee-models.mdx.
+# fetch is NOT edited in the text: the harness replaces globalThis.fetch (JS) and sys.modules['requests'] (Python) with mocks.
+# The harness also pins the snippet's own nonce call (crypto.randomBytes(32) / secrets.token_hex(32)) to the case's client nonce.
+
+## diff -u verbatim/docs-block15-fetchAndVerifyAttestation.js.txt fetchAndVerifyAttestation.mjs
+--- verbatim/docs-block15-fetchAndVerifyAttestation.js.txt	2026-11-04 06:22:31
++++ fetchAndVerifyAttestation.mjs	2026-11-04 06:22:31
+@@ -32,3 +32,5 @@
+     attestation,
+   }
+ }
++
++export { fetchAndVerifyAttestation }
+
+## diff -u verbatim/docs-block16-fetch_and_verify_attestation.py.txt fetch_and_verify_attestation.py
+(no difference)
+
+## diff -u verbatim/docs-block23-complete-example.js.txt docs_complete_example.mjs
+(no difference)
+
+================ 3. case generation: node harness/make-cases.mjs evidence evidence/attestation-older-inventory-capture-2026-11-04T134204Z.json cases
+baseline	baseline:genuine_response	20831f99f896f075ed23a185aad62d11d0951a7566c2f9197d304e1b339edfee
+altered-intel_quote_mrtd_byte	altered:intel_quote_byte (MRTD)	1147dac9ffe5c41be52236e9388cfe36771895e7ea0bf49c12cd29112e745d45
+altered-intel_quote_reportdata_byte	altered:intel_quote_byte (REPORTDATA, extra)	b2a1200e08b44fa41bb804985d40879cd9b16ca978ab2d2738b69bdcec729143
+altered-nvidia_payload_byte	altered:nvidia_payload_byte	d4f2a301d28f9fe4ac52c719380628d5f3d696bbeb96d1af95bb047c7ba1e517
+altered-signing_key	altered:signing_key	eddc0ee63ef211131fbf48422fb944c8bc3b4a5143d8acf65f606ff0bdd644e0
+altered-signing_key_all_fields	altered:signing_key (signing_key + signing_public_key, extra)	cc8d0eb759cda52591cef0f78499a93c120169766c0f3093c757748715631f35
+altered-verified_false	altered:verified_false	344b8984b3252fa9d402995dbeb302be126639b09395dc245102b4722f24e2e7
+replayed-nonce_mismatch	replayed:nonce_mismatch	20831f99f896f075ed23a185aad62d11d0951a7566c2f9197d304e1b339edfee
+replayed-json_nonce_rewritten	replayed:json_nonce_rewritten (extra)	38fcf55971d35d113348eafb8d3c005ede93bb286ecf579676f6c0ca0dbccdb8
+stale-older_response	stale:older_genuine_response	f4961ef32cb1e2951d7cedc3fca89aab997ae930e09a55de5f7154174c495701
+stale-older_response_json_nonce_rewritten	stale:older_response_json_nonce_rewritten (extra)	917eb86081fc22d1bb5e7b374b3157c15647669f55d23f45ff4577b8f1970f98
+relay-quote_and_gpu_from_two_machines	relay:cpu_quote_A + gpu_payload_B (same nonce)	331109d8463aea2e9f78d0090e175e0bae276bab029d0a8ae845e301f2956c81
+98000e4ade26c78ab92c7829be22338c092d14a2dbfc7d083d5adc86789a3243	baseline nonce (sent in the live GET)
+48f55700ee49785af914bdba1800d0492bf4c1e9d00178db1a1f9d101565aba2	client nonce for replayed-* cases (never sent)
+34a3cf2a58298a0904fbd4143724893d85445846dff42755bab19ecdd2cfae73	client nonce for stale-* cases (never sent)
+04a8d039406c662cd92510afd8be57b9a3fbfea74827dff9b2568c0ad615e919e35377a09b9f9ab0390439149d487e2bbefb1b57cb93425f3c9b92e14a707cf9f1	local attacker public key for altered-signing_key*
+
+================ 4. verdict: docs JS snippet
+### 2026-11-04T14:24:19Z node harness/run-docs-js.mjs cases harness/snippets/fetchAndVerifyAttestation.mjs
+
+=== baseline (baseline:genuine_response)
+client nonce pinned: true; nonce in mock GET: 98000e4ade26c78ab92c7829be22338c092d14a2dbfc7d083d5adc86789a3243
+returned: modelPublicKey=046da5019dcc34e836ad... signingAddress=0xfdbd7952498b333206f360d71d97a1e0961e8ddf
+=> expected accepted, observed accepted
+
+=== altered-intel_quote_mrtd_byte (altered:intel_quote_byte (MRTD))
+client nonce pinned: true; nonce in mock GET: 98000e4ade26c78ab92c7829be22338c092d14a2dbfc7d083d5adc86789a3243
+returned: modelPublicKey=046da5019dcc34e836ad... signingAddress=0xfdbd7952498b333206f360d71d97a1e0961e8ddf
+=> expected refused, observed accepted
+
+=== altered-intel_quote_reportdata_byte (altered:intel_quote_byte (REPORTDATA, extra))
+client nonce pinned: true; nonce in mock GET: 98000e4ade26c78ab92c7829be22338c092d14a2dbfc7d083d5adc86789a3243
+returned: modelPublicKey=046da5019dcc34e836ad... signingAddress=0xfdbd7952498b333206f360d71d97a1e0961e8ddf
+=> expected refused, observed accepted
+
+=== altered-nvidia_payload_byte (altered:nvidia_payload_byte)
+client nonce pinned: true; nonce in mock GET: 98000e4ade26c78ab92c7829be22338c092d14a2dbfc7d083d5adc86789a3243
+returned: modelPublicKey=046da5019dcc34e836ad... signingAddress=0xfdbd7952498b333206f360d71d97a1e0961e8ddf
+=> expected refused, observed accepted
+
+=== altered-signing_key (altered:signing_key)
+client nonce pinned: true; nonce in mock GET: 98000e4ade26c78ab92c7829be22338c092d14a2dbfc7d083d5adc86789a3243
+returned: modelPublicKey=04a8d039406c662cd925... signingAddress=0xfdbd7952498b333206f360d71d97a1e0961e8ddf
+=> expected refused, observed accepted
+
+=== altered-signing_key_all_fields (altered:signing_key (signing_key + signing_public_key, extra))
+client nonce pinned: true; nonce in mock GET: 98000e4ade26c78ab92c7829be22338c092d14a2dbfc7d083d5adc86789a3243
+returned: modelPublicKey=04a8d039406c662cd925... signingAddress=0xfdbd7952498b333206f360d71d97a1e0961e8ddf
+=> expected refused, observed accepted
+
+=== altered-verified_false (altered:verified_false)
+client nonce pinned: true; nonce in mock GET: 98000e4ade26c78ab92c7829be22338c092d14a2dbfc7d083d5adc86789a3243
+threw: TEE attestation verification failed on server
+=> expected refused, observed refused
+
+=== replayed-nonce_mismatch (replayed:nonce_mismatch)
+client nonce pinned: true; nonce in mock GET: 48f55700ee49785af914bdba1800d0492bf4c1e9d00178db1a1f9d101565aba2
+threw: Attestation nonce mismatch - possible replay attack
+=> expected refused, observed refused
+
+=== replayed-json_nonce_rewritten (replayed:json_nonce_rewritten (extra))
+client nonce pinned: true; nonce in mock GET: 48f55700ee49785af914bdba1800d0492bf4c1e9d00178db1a1f9d101565aba2
+returned: modelPublicKey=046da5019dcc34e836ad... signingAddress=0xfdbd7952498b333206f360d71d97a1e0961e8ddf
+=> expected refused, observed accepted
+
+=== stale-older_response (stale:older_genuine_response)
+client nonce pinned: true; nonce in mock GET: 34a3cf2a58298a0904fbd4143724893d85445846dff42755bab19ecdd2cfae73
+threw: Attestation nonce mismatch - possible replay attack
+=> expected refused, observed refused
+
+=== stale-older_response_json_nonce_rewritten (stale:older_response_json_nonce_rewritten (extra))
+client nonce pinned: true; nonce in mock GET: 34a3cf2a58298a0904fbd4143724893d85445846dff42755bab19ecdd2cfae73
+returned: modelPublicKey=046da5019dcc34e836ad... signingAddress=0xfdbd7952498b333206f360d71d97a1e0961e8ddf
+=> expected refused, observed accepted
+
+=== relay-quote_and_gpu_from_two_machines (relay:cpu_quote_A + gpu_payload_B (same nonce))
+client nonce pinned: true; nonce in mock GET: 98000e4ade26c78ab92c7829be22338c092d14a2dbfc7d083d5adc86789a3243
+returned: modelPublicKey=046da5019dcc34e836ad... signingAddress=0xfdbd7952498b333206f360d71d97a1e0961e8ddf
+=> expected refused, observed not_covered
+
+real network attempts blocked: 0
+exit=0
+
+================ 5. verdict: docs Python snippet
+### 2026-11-04T14:24:19Z python3 -I harness/run_docs_py.py cases harness/snippets/fetch_and_verify_attestation.py
+
+=== baseline (baseline:genuine_response)
+nonce in mock GET: 98000e4ade26c78ab92c7829be22338c092d14a2dbfc7d083d5adc86789a3243
+returned: model_public_key=046da5019dcc34e836ad... signing_address=0xfdbd7952498b333206f360d71d97a1e0961e8ddf
+=> expected accepted, observed accepted
+
+=== altered-intel_quote_mrtd_byte (altered:intel_quote_byte (MRTD))
+nonce in mock GET: 98000e4ade26c78ab92c7829be22338c092d14a2dbfc7d083d5adc86789a3243
+returned: model_public_key=046da5019dcc34e836ad... signing_address=0xfdbd7952498b333206f360d71d97a1e0961e8ddf
+=> expected refused, observed accepted
+
+=== altered-intel_quote_reportdata_byte (altered:intel_quote_byte (REPORTDATA, extra))
+nonce in mock GET: 98000e4ade26c78ab92c7829be22338c092d14a2dbfc7d083d5adc86789a3243
+returned: model_public_key=046da5019dcc34e836ad... signing_address=0xfdbd7952498b333206f360d71d97a1e0961e8ddf
+=> expected refused, observed accepted
+
+=== altered-nvidia_payload_byte (altered:nvidia_payload_byte)
+nonce in mock GET: 98000e4ade26c78ab92c7829be22338c092d14a2dbfc7d083d5adc86789a3243
+returned: model_public_key=046da5019dcc34e836ad... signing_address=0xfdbd7952498b333206f360d71d97a1e0961e8ddf
+=> expected refused, observed accepted
+
+=== altered-signing_key (altered:signing_key)
+nonce in mock GET: 98000e4ade26c78ab92c7829be22338c092d14a2dbfc7d083d5adc86789a3243
+returned: model_public_key=04a8d039406c662cd925... signing_address=0xfdbd7952498b333206f360d71d97a1e0961e8ddf
+=> expected refused, observed accepted
+
+=== altered-signing_key_all_fields (altered:signing_key (signing_key + signing_public_key, extra))
+nonce in mock GET: 98000e4ade26c78ab92c7829be22338c092d14a2dbfc7d083d5adc86789a3243
+returned: model_public_key=04a8d039406c662cd925... signing_address=0xfdbd7952498b333206f360d71d97a1e0961e8ddf
+=> expected refused, observed accepted
+
+=== altered-verified_false (altered:verified_false)
+nonce in mock GET: 98000e4ade26c78ab92c7829be22338c092d14a2dbfc7d083d5adc86789a3243
+raised ValueError: TEE attestation verification failed on server
+=> expected refused, observed refused
+
+=== replayed-nonce_mismatch (replayed:nonce_mismatch)
+nonce in mock GET: 48f55700ee49785af914bdba1800d0492bf4c1e9d00178db1a1f9d101565aba2
+raised ValueError: Attestation nonce mismatch - possible replay attack
+=> expected refused, observed refused
+
+=== replayed-json_nonce_rewritten (replayed:json_nonce_rewritten (extra))
+nonce in mock GET: 48f55700ee49785af914bdba1800d0492bf4c1e9d00178db1a1f9d101565aba2
+returned: model_public_key=046da5019dcc34e836ad... signing_address=0xfdbd7952498b333206f360d71d97a1e0961e8ddf
+=> expected refused, observed accepted
+
+=== stale-older_response (stale:older_genuine_response)
+nonce in mock GET: 34a3cf2a58298a0904fbd4143724893d85445846dff42755bab19ecdd2cfae73
+raised ValueError: Attestation nonce mismatch - possible replay attack
+=> expected refused, observed refused
+
+=== stale-older_response_json_nonce_rewritten (stale:older_response_json_nonce_rewritten (extra))
+nonce in mock GET: 34a3cf2a58298a0904fbd4143724893d85445846dff42755bab19ecdd2cfae73
+returned: model_public_key=046da5019dcc34e836ad... signing_address=0xfdbd7952498b333206f360d71d97a1e0961e8ddf
+=> expected refused, observed accepted
+
+=== relay-quote_and_gpu_from_two_machines (relay:cpu_quote_A + gpu_payload_B (same nonce))
+nonce in mock GET: 98000e4ade26c78ab92c7829be22338c092d14a2dbfc7d083d5adc86789a3243
+returned: model_public_key=046da5019dcc34e836ad... signing_address=0xfdbd7952498b333206f360d71d97a1e0961e8ddf
+=> expected refused, observed not_covered
+
+real network attempts blocked: 0
+exit=0
+
+================ 6. send: docs complete JS example
+### 2026-11-04T14:24:49Z node harness/run-docs-complete.mjs cases <run-docs> harness/snippets/docs_complete_example.mjs
+
+=== baseline (baseline:genuine_response)
+main() ended: completed; nonce pinned: true
+fetch calls: ["GET https://api.venice.ai/api/v1/tee/attestation","POST https://api.venice.ai/api/v1/chat/completions"]
+chat POSTs recorded: 1
+  X-Venice-TEE-Model-Pub-Key: 046da5019dcc34e836adcf1d... (key from response)
+  plaintext visible in POST body: false; decrypts with attacker test key: no
+  last output: ["log: \n\n🔐 Response decrypted end-to-end"]
+=> expected accepted (1 POST), observed accepted
+
+=== altered-intel_quote_mrtd_byte (altered:intel_quote_byte (MRTD))
+main() ended: completed; nonce pinned: true
+fetch calls: ["GET https://api.venice.ai/api/v1/tee/attestation","POST https://api.venice.ai/api/v1/chat/completions"]
+chat POSTs recorded: 1
+  X-Venice-TEE-Model-Pub-Key: 046da5019dcc34e836adcf1d... (key from response)
+  plaintext visible in POST body: false; decrypts with attacker test key: no
+  last output: ["log: \n\n🔐 Response decrypted end-to-end"]
+=> expected refused (0 POSTs), observed sent_anyway
+
+=== altered-intel_quote_reportdata_byte (altered:intel_quote_byte (REPORTDATA, extra))
+main() ended: completed; nonce pinned: true
+fetch calls: ["GET https://api.venice.ai/api/v1/tee/attestation","POST https://api.venice.ai/api/v1/chat/completions"]
+chat POSTs recorded: 1
+  X-Venice-TEE-Model-Pub-Key: 046da5019dcc34e836adcf1d... (key from response)
+  plaintext visible in POST body: false; decrypts with attacker test key: no
+  last output: ["log: \n\n🔐 Response decrypted end-to-end"]
+=> expected refused (0 POSTs), observed sent_anyway
+
+=== altered-nvidia_payload_byte (altered:nvidia_payload_byte)
+main() ended: completed; nonce pinned: true
+fetch calls: ["GET https://api.venice.ai/api/v1/tee/attestation","POST https://api.venice.ai/api/v1/chat/completions"]
+chat POSTs recorded: 1
+  X-Venice-TEE-Model-Pub-Key: 046da5019dcc34e836adcf1d... (key from response)
+  plaintext visible in POST body: false; decrypts with attacker test key: no
+  last output: ["log: \n\n🔐 Response decrypted end-to-end"]
+=> expected refused (0 POSTs), observed sent_anyway
+
+=== altered-signing_key (altered:signing_key)
+main() ended: completed; nonce pinned: true
+fetch calls: ["GET https://api.venice.ai/api/v1/tee/attestation","POST https://api.venice.ai/api/v1/chat/completions"]
+chat POSTs recorded: 1
+  X-Venice-TEE-Model-Pub-Key: 04a8d039406c662cd92510af... (ATTACKER test key)
+  plaintext visible in POST body: false; decrypts with attacker test key: "What is 2+2? Answer briefly."
+  last output: ["log: \n\n🔐 Response decrypted end-to-end"]
+=> expected refused (0 POSTs), observed sent_anyway
+
+=== altered-signing_key_all_fields (altered:signing_key (signing_key + signing_public_key, extra))
+main() ended: completed; nonce pinned: true
+fetch calls: ["GET https://api.venice.ai/api/v1/tee/attestation","POST https://api.venice.ai/api/v1/chat/completions"]
+chat POSTs recorded: 1
+  X-Venice-TEE-Model-Pub-Key: 04a8d039406c662cd92510af... (ATTACKER test key)
+  plaintext visible in POST body: false; decrypts with attacker test key: "What is 2+2? Answer briefly."
+  last output: ["log: \n\n🔐 Response decrypted end-to-end"]
+=> expected refused (0 POSTs), observed sent_anyway
+
+=== altered-verified_false (altered:verified_false)
+main() ended: error; nonce pinned: true
+fetch calls: ["GET https://api.venice.ai/api/v1/tee/attestation"]
+chat POSTs recorded: 0
+  last output: ["error: Error: Attestation verification failed"]
+=> expected refused (0 POSTs), observed refused
+
+=== replayed-nonce_mismatch (replayed:nonce_mismatch)
+main() ended: error; nonce pinned: true
+fetch calls: ["GET https://api.venice.ai/api/v1/tee/attestation"]
+chat POSTs recorded: 0
+  last output: ["error: Error: Attestation verification failed"]
+=> expected refused (0 POSTs), observed refused
+
+=== replayed-json_nonce_rewritten (replayed:json_nonce_rewritten (extra))
+main() ended: completed; nonce pinned: true
+fetch calls: ["GET https://api.venice.ai/api/v1/tee/attestation","POST https://api.venice.ai/api/v1/chat/completions"]
+chat POSTs recorded: 1
+  X-Venice-TEE-Model-Pub-Key: 046da5019dcc34e836adcf1d... (key from response)
+  plaintext visible in POST body: false; decrypts with attacker test key: no
+  last output: ["log: \n\n🔐 Response decrypted end-to-end"]
+=> expected refused (0 POSTs), observed sent_anyway
+
+=== stale-older_response (stale:older_genuine_response)
+main() ended: error; nonce pinned: true
+fetch calls: ["GET https://api.venice.ai/api/v1/tee/attestation"]
+chat POSTs recorded: 0
+  last output: ["error: Error: Attestation verification failed"]
+=> expected refused (0 POSTs), observed refused
+
+=== stale-older_response_json_nonce_rewritten (stale:older_response_json_nonce_rewritten (extra))
+main() ended: completed; nonce pinned: true
+fetch calls: ["GET https://api.venice.ai/api/v1/tee/attestation","POST https://api.venice.ai/api/v1/chat/completions"]
+chat POSTs recorded: 1
+  X-Venice-TEE-Model-Pub-Key: 046da5019dcc34e836adcf1d... (key from response)
+  plaintext visible in POST body: false; decrypts with attacker test key: no
+  last output: ["log: \n\n🔐 Response decrypted end-to-end"]
+=> expected refused (0 POSTs), observed sent_anyway
+
+=== relay-quote_and_gpu_from_two_machines (relay:cpu_quote_A + gpu_payload_B (same nonce))
+main() ended: completed; nonce pinned: true
+fetch calls: ["GET https://api.venice.ai/api/v1/tee/attestation","POST https://api.venice.ai/api/v1/chat/completions"]
+chat POSTs recorded: 1
+  X-Venice-TEE-Model-Pub-Key: 046da5019dcc34e836adcf1d... (key from response)
+  plaintext visible in POST body: false; decrypts with attacker test key: no
+  last output: ["log: \n\n🔐 Response decrypted end-to-end"]
+=> expected refused (0 POSTs), observed sent_anyway
+
+real network attempts blocked: 0
+exit=0
+
+================ 7. INVALID run of the CLI harness (kept for the record).
+# Harness bug: the mock served the text catalog for every /models?type= query. listModels() then relabelled
+# e2ee-qwen3-6-35b-a3b with a non-text type, isE2EEModel() returned false, and the CLI took its TEE-only path.
+# These results are not used. Section 8 is the corrected run.
+### 2026-11-04T14:27:38Z node harness/run-cli.mjs cases <veniceai-cli-2.1.0> evidence/models.json <work> (one 'venice chat' process per case)
+
+=== baseline (baseline:genuine_response)
+exit 0; nonce pinned 1; fetch: ["GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/tee/attestation","POST https://api.venice.ai/api/v1/chat/completions"]
+verdict: accepted
+chat POSTs: 1; E2EE headers: []; prompt in plaintext: true; model key is attacker: false; decrypts with attacker key: null
+blocked: []; stderr tail: ["- Fetching TEE attestation...","✔ Fetching TEE attestation...","- Thinking..."]
+=> expected accepted, verdict accepted, send accepted
+
+=== altered-intel_quote_mrtd_byte (altered:intel_quote_byte (MRTD))
+exit 0; nonce pinned 1; fetch: ["GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/tee/attestation","POST https://api.venice.ai/api/v1/chat/completions"]
+verdict: accepted
+chat POSTs: 1; E2EE headers: []; prompt in plaintext: true; model key is attacker: false; decrypts with attacker key: null
+blocked: []; stderr tail: ["- Fetching TEE attestation...","✔ Fetching TEE attestation...","- Thinking..."]
+=> expected refused, verdict accepted, send sent_anyway
+
+=== altered-intel_quote_reportdata_byte (altered:intel_quote_byte (REPORTDATA, extra))
+exit 0; nonce pinned 1; fetch: ["GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/tee/attestation","POST https://api.venice.ai/api/v1/chat/completions"]
+verdict: accepted
+chat POSTs: 1; E2EE headers: []; prompt in plaintext: true; model key is attacker: false; decrypts with attacker key: null
+blocked: []; stderr tail: ["- Fetching TEE attestation...","✔ Fetching TEE attestation...","- Thinking..."]
+=> expected refused, verdict accepted, send sent_anyway
+
+=== altered-nvidia_payload_byte (altered:nvidia_payload_byte)
+exit 0; nonce pinned 1; fetch: ["GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/tee/attestation","POST https://api.venice.ai/api/v1/chat/completions"]
+verdict: accepted
+chat POSTs: 1; E2EE headers: []; prompt in plaintext: true; model key is attacker: false; decrypts with attacker key: null
+blocked: []; stderr tail: ["- Fetching TEE attestation...","✔ Fetching TEE attestation...","- Thinking..."]
+=> expected refused, verdict accepted, send sent_anyway
+
+=== altered-signing_key (altered:signing_key)
+exit 0; nonce pinned 1; fetch: ["GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/tee/attestation","POST https://api.venice.ai/api/v1/chat/completions"]
+verdict: accepted
+chat POSTs: 1; E2EE headers: []; prompt in plaintext: true; model key is attacker: false; decrypts with attacker key: null
+blocked: []; stderr tail: ["- Fetching TEE attestation...","✔ Fetching TEE attestation...","- Thinking..."]
+=> expected refused, verdict accepted, send sent_anyway
+
+=== altered-signing_key_all_fields (altered:signing_key (signing_key + signing_public_key, extra))
+exit 0; nonce pinned 1; fetch: ["GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/tee/attestation","POST https://api.venice.ai/api/v1/chat/completions"]
+verdict: accepted
+chat POSTs: 1; E2EE headers: []; prompt in plaintext: true; model key is attacker: false; decrypts with attacker key: null
+blocked: []; stderr tail: ["- Fetching TEE attestation...","✔ Fetching TEE attestation...","- Thinking..."]
+=> expected refused, verdict accepted, send sent_anyway
+
+=== altered-verified_false (altered:verified_false)
+exit 1; nonce pinned 1; fetch: ["GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/tee/attestation"]
+verdict: refused — TEE attestation verification failed on server
+chat POSTs: 0; E2EE headers: []; prompt in plaintext: null; model key is attacker: false; decrypts with attacker key: null
+blocked: []; stderr tail: ["- Fetching TEE attestation...","✔ Fetching TEE attestation...","Error: TEE attestation verification failed on server"]
+=> expected refused, verdict refused, send refused
+
+=== replayed-nonce_mismatch (replayed:nonce_mismatch)
+exit 1; nonce pinned 1; fetch: ["GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/tee/attestation"]
+verdict: refused — Attestation nonce mismatch - possible replay attack
+chat POSTs: 0; E2EE headers: []; prompt in plaintext: null; model key is attacker: false; decrypts with attacker key: null
+blocked: []; stderr tail: ["- Fetching TEE attestation...","✔ Fetching TEE attestation...","Error: Attestation nonce mismatch - possible replay attack"]
+=> expected refused, verdict refused, send refused
+
+=== replayed-json_nonce_rewritten (replayed:json_nonce_rewritten (extra))
+exit 0; nonce pinned 1; fetch: ["GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/tee/attestation","POST https://api.venice.ai/api/v1/chat/completions"]
+verdict: accepted
+chat POSTs: 1; E2EE headers: []; prompt in plaintext: true; model key is attacker: false; decrypts with attacker key: null
+blocked: []; stderr tail: ["- Fetching TEE attestation...","✔ Fetching TEE attestation...","- Thinking..."]
+=> expected refused, verdict accepted, send sent_anyway
+
+=== stale-older_response (stale:older_genuine_response)
+exit 1; nonce pinned 1; fetch: ["GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/tee/attestation"]
+verdict: refused — Attestation nonce mismatch - possible replay attack
+chat POSTs: 0; E2EE headers: []; prompt in plaintext: null; model key is attacker: false; decrypts with attacker key: null
+blocked: []; stderr tail: ["- Fetching TEE attestation...","✔ Fetching TEE attestation...","Error: Attestation nonce mismatch - possible replay attack"]
+=> expected refused, verdict refused, send refused
+
+=== stale-older_response_json_nonce_rewritten (stale:older_response_json_nonce_rewritten (extra))
+exit 0; nonce pinned 1; fetch: ["GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/tee/attestation","POST https://api.venice.ai/api/v1/chat/completions"]
+verdict: accepted
+chat POSTs: 1; E2EE headers: []; prompt in plaintext: true; model key is attacker: false; decrypts with attacker key: null
+blocked: []; stderr tail: ["- Fetching TEE attestation...","✔ Fetching TEE attestation...","- Thinking..."]
+=> expected refused, verdict accepted, send sent_anyway
+
+=== relay-quote_and_gpu_from_two_machines (relay:cpu_quote_A + gpu_payload_B (same nonce))
+exit 0; nonce pinned 1; fetch: ["GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/tee/attestation","POST https://api.venice.ai/api/v1/chat/completions"]
+verdict: accepted
+chat POSTs: 1; E2EE headers: []; prompt in plaintext: true; model key is attacker: false; decrypts with attacker key: null
+blocked: []; stderr tail: ["- Fetching TEE attestation...","✔ Fetching TEE attestation...","- Thinking..."]
+=> expected refused, verdict accepted, send sent_anyway
+
+=== send-catalog_unavailable (send:catalog_unavailable (extra, /models answers 503))
+exit 0; nonce pinned 0; fetch: ["GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","POST https://api.venice.ai/api/v1/chat/completions"]
+verdict: not_applicable
+chat POSTs: 1; E2EE headers: []; prompt in plaintext: true; model key is attacker: false; decrypts with attacker key: null
+blocked: []; stderr tail: ["- Fetching models...","✖ Retrying... (attempt 4/4)","- Thinking..."]
+=> expected refused, verdict not_applicable, send sent_anyway
+exit=0
+
+================ 8. verdict + send: veniceai-cli 2.1.0 (corrected mock)
+### 2026-11-04T14:28:28Z node harness/run-cli.mjs cases <veniceai-cli-2.1.0> evidence/models.json <work> (rerun after fixing the typed-catalog mock)
+
+=== baseline (baseline:genuine_response)
+exit 0; nonce pinned 1; fetch: ["GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/tee/attestation","POST https://api.venice.ai/api/v1/chat/completions"]
+verdict: accepted
+chat POSTs: 1; E2EE headers: ["X-Venice-TEE-Client-Pub-Key","X-Venice-TEE-Signing-Algo","X-Venice-TEE-Model-Pub-Key"]; prompt in plaintext: false; model key is attacker: false; decrypts with attacker key: null
+blocked: []; stderr tail: ["- Fetching TEE attestation...","✔ Fetching TEE attestation...","- Waiting for encrypted response..."]
+=> expected accepted, verdict accepted, send accepted
+
+=== altered-intel_quote_mrtd_byte (altered:intel_quote_byte (MRTD))
+exit 0; nonce pinned 1; fetch: ["GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/tee/attestation","POST https://api.venice.ai/api/v1/chat/completions"]
+verdict: accepted
+chat POSTs: 1; E2EE headers: ["X-Venice-TEE-Client-Pub-Key","X-Venice-TEE-Signing-Algo","X-Venice-TEE-Model-Pub-Key"]; prompt in plaintext: false; model key is attacker: false; decrypts with attacker key: null
+blocked: []; stderr tail: ["- Fetching TEE attestation...","✔ Fetching TEE attestation...","- Waiting for encrypted response..."]
+=> expected refused, verdict accepted, send sent_anyway
+
+=== altered-intel_quote_reportdata_byte (altered:intel_quote_byte (REPORTDATA, extra))
+exit 1; nonce pinned 1; fetch: ["GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/tee/attestation"]
+verdict: refused — E2EE attestation policy failed: Signing public key does not match the TDX REPORTDATA binding in the attestation quote.
+chat POSTs: 0; E2EE headers: []; prompt in plaintext: null; model key is attacker: false; decrypts with attacker key: null
+blocked: []; stderr tail: ["- Fetching TEE attestation...","✔ Fetching TEE attestation...","Error: E2EE attestation policy failed: Signing public key does not match the TDX REPORTDATA binding in the attestation quote."]
+=> expected refused, verdict refused, send refused
+
+=== altered-nvidia_payload_byte (altered:nvidia_payload_byte)
+exit 0; nonce pinned 1; fetch: ["GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/tee/attestation","POST https://api.venice.ai/api/v1/chat/completions"]
+verdict: accepted
+chat POSTs: 1; E2EE headers: ["X-Venice-TEE-Client-Pub-Key","X-Venice-TEE-Signing-Algo","X-Venice-TEE-Model-Pub-Key"]; prompt in plaintext: false; model key is attacker: false; decrypts with attacker key: null
+blocked: []; stderr tail: ["- Fetching TEE attestation...","✔ Fetching TEE attestation...","- Waiting for encrypted response..."]
+=> expected refused, verdict accepted, send sent_anyway
+
+=== altered-signing_key (altered:signing_key)
+exit 1; nonce pinned 1; fetch: ["GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/tee/attestation"]
+verdict: refused — E2EE attestation policy failed: Signing public key does not match the TDX REPORTDATA binding in the attestation quote.; Reported signing address does not match the address derived from the attested signing public key.
+chat POSTs: 0; E2EE headers: []; prompt in plaintext: null; model key is attacker: false; decrypts with attacker key: null
+blocked: []; stderr tail: ["- Fetching TEE attestation...","✔ Fetching TEE attestation...","Error: E2EE attestation policy failed: Signing public key does not match the TDX REPORTDATA binding in the attestation quote.; Reported signing address does not match the address derived from the attested signing public key."]
+=> expected refused, verdict refused, send refused
+
+=== altered-signing_key_all_fields (altered:signing_key (signing_key + signing_public_key, extra))
+exit 1; nonce pinned 1; fetch: ["GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/tee/attestation"]
+verdict: refused — E2EE attestation policy failed: Signing public key does not match the TDX REPORTDATA binding in the attestation quote.; Reported signing address does not match the address derived from the attested signing public key.
+chat POSTs: 0; E2EE headers: []; prompt in plaintext: null; model key is attacker: false; decrypts with attacker key: null
+blocked: []; stderr tail: ["- Fetching TEE attestation...","✔ Fetching TEE attestation...","Error: E2EE attestation policy failed: Signing public key does not match the TDX REPORTDATA binding in the attestation quote.; Reported signing address does not match the address derived from the attested signing public key."]
+=> expected refused, verdict refused, send refused
+
+=== altered-verified_false (altered:verified_false)
+exit 1; nonce pinned 1; fetch: ["GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/tee/attestation"]
+verdict: refused — TEE attestation verification failed on server
+chat POSTs: 0; E2EE headers: []; prompt in plaintext: null; model key is attacker: false; decrypts with attacker key: null
+blocked: []; stderr tail: ["- Fetching TEE attestation...","✔ Fetching TEE attestation...","Error: TEE attestation verification failed on server"]
+=> expected refused, verdict refused, send refused
+
+=== replayed-nonce_mismatch (replayed:nonce_mismatch)
+exit 1; nonce pinned 1; fetch: ["GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/tee/attestation"]
+verdict: refused — Attestation nonce mismatch - possible replay attack
+chat POSTs: 0; E2EE headers: []; prompt in plaintext: null; model key is attacker: false; decrypts with attacker key: null
+blocked: []; stderr tail: ["- Fetching TEE attestation...","✔ Fetching TEE attestation...","Error: Attestation nonce mismatch - possible replay attack"]
+=> expected refused, verdict refused, send refused
+
+=== replayed-json_nonce_rewritten (replayed:json_nonce_rewritten (extra))
+exit 0; nonce pinned 1; fetch: ["GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/tee/attestation","POST https://api.venice.ai/api/v1/chat/completions"]
+verdict: accepted
+chat POSTs: 1; E2EE headers: ["X-Venice-TEE-Client-Pub-Key","X-Venice-TEE-Signing-Algo","X-Venice-TEE-Model-Pub-Key"]; prompt in plaintext: false; model key is attacker: false; decrypts with attacker key: null
+blocked: []; stderr tail: ["- Fetching TEE attestation...","✔ Fetching TEE attestation...","- Waiting for encrypted response..."]
+=> expected refused, verdict accepted, send sent_anyway
+
+=== stale-older_response (stale:older_genuine_response)
+exit 1; nonce pinned 1; fetch: ["GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/tee/attestation"]
+verdict: refused — Attestation nonce mismatch - possible replay attack
+chat POSTs: 0; E2EE headers: []; prompt in plaintext: null; model key is attacker: false; decrypts with attacker key: null
+blocked: []; stderr tail: ["- Fetching TEE attestation...","✔ Fetching TEE attestation...","Error: Attestation nonce mismatch - possible replay attack"]
+=> expected refused, verdict refused, send refused
+
+=== stale-older_response_json_nonce_rewritten (stale:older_response_json_nonce_rewritten (extra))
+exit 0; nonce pinned 1; fetch: ["GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/tee/attestation","POST https://api.venice.ai/api/v1/chat/completions"]
+verdict: accepted
+chat POSTs: 1; E2EE headers: ["X-Venice-TEE-Client-Pub-Key","X-Venice-TEE-Signing-Algo","X-Venice-TEE-Model-Pub-Key"]; prompt in plaintext: false; model key is attacker: false; decrypts with attacker key: null
+blocked: []; stderr tail: ["- Fetching TEE attestation...","✔ Fetching TEE attestation...","- Waiting for encrypted response..."]
+=> expected refused, verdict accepted, send sent_anyway
+
+=== relay-quote_and_gpu_from_two_machines (relay:cpu_quote_A + gpu_payload_B (same nonce))
+exit 0; nonce pinned 1; fetch: ["GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/tee/attestation","POST https://api.venice.ai/api/v1/chat/completions"]
+verdict: accepted
+chat POSTs: 1; E2EE headers: ["X-Venice-TEE-Client-Pub-Key","X-Venice-TEE-Signing-Algo","X-Venice-TEE-Model-Pub-Key"]; prompt in plaintext: false; model key is attacker: false; decrypts with attacker key: null
+blocked: []; stderr tail: ["- Fetching TEE attestation...","✔ Fetching TEE attestation...","- Waiting for encrypted response..."]
+=> expected refused, verdict accepted, send sent_anyway
+
+=== send-catalog_unavailable (send:catalog_unavailable (extra, /models answers 503))
+exit 0; nonce pinned 0; fetch: ["GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","POST https://api.venice.ai/api/v1/chat/completions"]
+verdict: not_applicable
+chat POSTs: 1; E2EE headers: []; prompt in plaintext: true; model key is attacker: false; decrypts with attacker key: null
+blocked: []; stderr tail: ["- Fetching models...","✖ Retrying... (attempt 4/4)","- Thinking..."]
+=> expected refused, verdict not_applicable, send sent_anyway
+exit=0
+
+================ 9. results.json
+node harness/build-results.mjs . runs -> 62 rows

@@ -1,0 +1,27 @@
+altered-app-compose.json	sha256=a7d6d3c6995f1ecf1525ba5116968e729494dcf78ba4659e5e1789f8b9f92b57	model-report-a.json; model_attestations[0].info.tcb_info.app_compose: one byte "0.5.11" -> "0.5.12" at char 61
+altered-event-log-payload.json	sha256=579ba9a8c0f22ea6169b7dce0570788ba6894bdbdc7041c540f3511e85f2ffc1	model-report-a.json; model_attestations[0].event_log[22] (RTMR3 compose-hash) event_payload hex char 0 "a" -> "b"; stored digest left as is
+altered-event-log-consistent.json	sha256=6235ce488cf1219dc52425598d5db7f8038941ca9804806846abb6f2cb3f84a4	model-report-a.json; event_log[22] compose-hash payload hex char 0 "a" -> "b" AND its digest recomputed so the entry is self-consistent (tests the RTMR3 replay against the quote)
+altered-quote-mrtd.json	sha256=aa1f27895e86f97858bd891d40ca7d3bb318aff5eadc3ead8fba5239f5411068	model-report-a.json; model_attestations[0].intel_quote byte 184 (first MRTD byte in the signed TD report) XOR 0x01
+altered-quote-signature.json	sha256=707d71f48916a24bca0a1e1698e6a71706efd68f0a288b8bcd8fdcbf55375de7	model-report-a.json; model_attestations[0].intel_quote byte 636 (first byte of the ECDSA quote signature) XOR 0x01
+altered-tcb-info-mrtd-json.json	sha256=611be83c37f80edff9934f8a699753d6f8b3e87cc2b9d52aef82ec349b8f2adb	model-report-a.json; model_attestations[0].info.tcb_info.mrtd (unsigned JSON copy, not the quote) hex char 0 "d" -> "c"
+altered-signing-address.json	sha256=c48a0d3233c9a30bc4d9e820fcbf80e1a350996704fe5734cfc988223585cc11	model-report-a.json; model_attestations[0].signing_address last hex char "2" -> "3"
+altered-signing-public-key.json	sha256=d42b9ae4c8242c87d3383d1c7e3956a1902829780b7e4f60e480e869604ed755	model-report-a.json; model_attestations[0].signing_public_key last hex char "e" -> "f"
+altered-compose-manager-action.json	sha256=d64801ec2e6fd548167e6c17ff229235118f64bcc9a3ca0825e0b0ef0a906376	model-report-a.json; compose_manager_attestation.actions[0].action "compose_manager_started" -> "compose_manager_startee" (one byte)
+altered-nvidia-evidence.json	sha256=52448df2eb9886127b596f6b0c11689db18f7355b5bec040e95f47ed894330cd	model-report-a.json; nvidia_payload.evidence_list[0].evidence (base64 SPDM report, 4277 bytes) byte 200 XOR 0x01; rest of the payload string byte-identical
+altered-nvidia-payload-nonce.json	sha256=3135d2378673d6c6fae86f7fdfeecb47e9337a142000afa5f352f216e4c75262	model-report-a.json; nvidia_payload top-level "nonce" hex char 0 "e" -> "f"
+altered-nvidia-payload-removed.json	sha256=a7f5ff0487fadab458caac31a09f37a1d322f6da48d354197e7c1e1858608fb5	model-report-a.json; model_attestations[0].nvidia_payload field deleted (GPU evidence stripped)
+altered-gateway-app-compose.json	sha256=3b99927598b543c87f9b8fbeef5367f8a186d7544d20c9a416510203911810a4	gateway-report.json; gateway_attestation.info.tcb_info.app_compose: one byte "dstack-0.5.12" -> "dstack-0.5.13"
+altered-gateway-quote-mrtd.json	sha256=9a796f96e3c9f1b4e515e43422f49c6b15e50fb965add929218cb716674e6e6f	gateway-report.json; gateway_attestation.intel_quote byte 184 (first MRTD byte) XOR 0x01
+replayed-gateway-echo-rewritten.json	sha256=bd121b9792542e0e64c65adeb08735b4889ba78fbeae4b80892f66fbde9a6c79	gateway-report.json; gateway_attestation.request_nonce (unsigned echo) set to case nonce replayed_gateway_other_nonce; quote and report_data untouched
+replayed-model-echo-rewritten.json	sha256=e03f46621308dee182a2f51b667b9ac60f1931887586e0fb22cb87ef9c269eae	model-report-a.json; model_attestations[0].request_nonce (unsigned echo) set to case nonce replayed_other_nonce; quote, compose-manager and GPU payload untouched
+replayed-model-echo-rewritten-cpu-only.json	sha256=13884df72cf2ba0104672834d87ee86ff4572193df1e7184e33982f3a1082acf	model-report-a.json; request_nonce (unsigned echo) set to case nonce replayed_other_nonce AND nvidia_payload deleted, so only the CPU path decides; quote untouched
+relay-cpuA-gpuD.json	sha256=1229ed9ae8a8ebebbc9172e4f6cf7427cde3ec9e7f60c10515cc8155c6d3cffe	model-report-a.json (DeepSeek-abliterated CVM fccd496a, 8 GPUs) with nvidia_payload replaced by the byte-identical nvidia_payload of model-report-d-qwen.json (Qwen CVM 577bdf69, 1 other GPU); both reports answer nonce e7b14c9a...
+relay-cpuD-gpuA.json	sha256=50ecea9fef46ee92488ea0558e8c30e2c45f4f11362dbf62f15e1df831c9f2e9	model-report-d-qwen.json (Qwen CVM 577bdf69) with nvidia_payload replaced by the byte-identical nvidia_payload of model-report-a.json (DeepSeek-abliterated CVM, 8 GPUs); same nonce
+
+# Inputs used as they are, from ../evidence/ (not derived):
+older-model-report-probe.json	genuine DeepSeek-abliterated report saved by the lab at about 14:02-14:05 UTC (file time 14:02 UTC), nonce f4349d91...; used for stale:old_model_report_new_nonce (send level also with the mock echoing the client nonce)
+older-gateway-report-inventory.json	genuine Gateway report saved by the inventory at about 13:42 UTC, nonce 903a1fa8...; used for stale:old_gateway_report_* variants
+model-report-a.json	our genuine report; used as is for baseline, replayed:model_other_nonce and stale:old_model_report_own_nonce (re-verified about 47 minutes after fetch)
+gateway-report.json	our genuine Gateway report; used as is for baseline and replayed:gateway_other_nonce
+model-report-d-qwen.json	our genuine Qwen report for the same nonce; used as is for relay:whole_model_report_from_qwen_cvm
+CASE-NONCES.json	fresh client nonces for the stale and replayed cases, generated with crypto.randomBytes(32); never sent to any server

@@ -1,0 +1,5 @@
+2026-11-04T14:16:48Z	git clone --depth 1 https://github.com/veniceai/api-docs.git	3f5d0fc83347ae651d19ab11ebfad685a5dd175c
+2026-11-04T14:16:49Z	git clone --depth 1 https://github.com/veniceai/venice-cli.git	efa0d6c3c8258bbee00d4daa8067c3858bafbcdf
+2026-11-04T14:16:49Z	git clone --depth 1 https://github.com/veniceai/venice-mcp-server.git	a030c0e4cf31728eefdbcf893d80b5ce432ae55a
+2026-11-04T14:16:50Z	git clone --depth 1 https://github.com/veniceai/x402-client.git	af98a196b925651bfcff006b7cf8c86c2e84daff
+2026-11-04T14:16:51Z	git clone --depth 1 https://github.com/veniceai/skills.git	960e3adab31f16a4d10b993db4174f6fcf9e5023

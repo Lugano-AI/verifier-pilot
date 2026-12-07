@@ -1,0 +1,18 @@
+import requests
+
+def get_e2ee_models(api_key: str) -> list:
+    """Get list of models that support E2EE."""
+    response = requests.get(
+        'https://api.venice.ai/api/v1/models',
+        headers={'Authorization': f'Bearer {api_key}'}
+    )
+    models = response.json()['data']
+
+    return [
+        model for model in models
+        if model.get('model_spec', {}).get('capabilities', {}).get('supportsE2EE')
+    ]
+
+# Example usage
+models = get_e2ee_models('your-api-key')
+print('E2EE Models:', [m['id'] for m in models])

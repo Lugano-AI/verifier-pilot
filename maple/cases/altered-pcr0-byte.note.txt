@@ -1,0 +1,1 @@
+PCR0 value byte 0: COSE byte offset 104 0xdb -> 0xda. Nothing else changed.

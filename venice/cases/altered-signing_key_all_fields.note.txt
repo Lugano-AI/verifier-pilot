@@ -1,0 +1,1 @@
+signing_key and signing_public_key both replaced by 04a8d039406c662cd92510afd8be57b9a3fbfea74827dff9b2568c0ad615e919e35377a09b9f9ab0390439149d487e2bbefb1b57cb93425f3c9b92e14a707cf9f1. signing_address left as served. (pub len 64)

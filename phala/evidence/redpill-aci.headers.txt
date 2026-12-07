@@ -1,0 +1,10 @@
+HTTP/1.1 200 OK
+content-type: application/json
+vary: origin, access-control-request-method, access-control-request-headers
+access-control-allow-origin: *
+access-control-expose-headers: *
+x-aci-version: aci/1
+x-aci-keyset-digest: sha256:5a0bf9116f25590608cea4ed687ebb9c8634f20ed7e8f35fdd9cabdc01b5156c
+content-length: 53726
+date: Wed, 04 Nov 2026 14:09:06 GMT
+

@@ -1,0 +1,20 @@
+HTTP/2 200 
+date: Wed, 04 Nov 2026 14:15:04 GMT
+content-type: application/json; charset=utf-8
+content-security-policy: default-src 'none'; frame-ancestors 'none'; upgrade-insecure-requests
+access-control-allow-origin: *
+access-control-expose-headers: *
+etag: W/"2f33c-RlXqnUCui1xxObZPnzJFjA9v+vk"
+vary: Accept-Encoding
+x-frame-options: SAMEORIGIN
+server: cloudflare
+cf-cache-status: DYNAMIC
+set-cookie: __cf_bm=VILZ7Bt8MdS83mK3lSqsn2nLStpfgjcn7mpxuxB3yDQ-1793801703.622743-1.0.1.1-5skn3exb5CRCyiv6K6PZ5b17FfT.bRPV5zT9lSwPjgnCBY_KVdUNgD8eNSQnWTCMX4qwNqDgFLwZH2f.rXecIxoITqp69ZVpggAYuPBllFJhGKF5OpQvwvNM_j6QtFh7; HttpOnly; SameSite=None; Secure; Path=/; Domain=venice.ai; Expires=Wed, 04 Nov 2026 14:45:04 GMT
+set-cookie: _cfuvid=d9PaW00Hipn9wyp2oXcyMkboaNxMvYX83ntQfCAeAK4-1793801703.622743-1.0.1.1-hrTtLOdobWATqF_WhHQuJf8Le9Suh2Sb5DAko4fQG9g; HttpOnly; SameSite=None; Secure; Path=/; Domain=venice.ai
+permissions-policy: geolocation=(), camera=()
+strict-transport-security: max-age=31536000; includeSubDomains; preload
+x-content-type-options: nosniff
+speculation-rules: "/cdn-cgi/speculation"
+referrer-policy: strict-origin
+cf-ray: a5543a87a8d6dc36-LAX
+

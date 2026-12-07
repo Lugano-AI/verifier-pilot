@@ -1,0 +1,1 @@
+intel_quote from e2ee-qwen3-6-35b-a3b (instance a8a25faab3ef437d2da809382e05e59e3c55a0f5, 8 GPUs); nvidia_payload from e2ee-qwen3-8-27b (instance 577bdf69bcef417e61c22e70d798088fcf23ec5a, 1 GPU). Both genuine, both for nonce 98000e4ade26c78ab92c7829be22338c092d14a2dbfc7d083d5adc86789a3243.

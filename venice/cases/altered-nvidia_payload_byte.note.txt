@@ -1,0 +1,1 @@
+nvidia_payload string char 6675 (inside evidence_list[0].evidence base64) changed 'A'->'B'. JSON stays valid. Other fields unchanged.

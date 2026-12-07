@@ -1,0 +1,1107 @@
+[
+  {
+    "verifier": "Maple SDK (@mapleai/sdk 4.3.0, sdk/ in MaplePrivacyLabs/Maple)",
+    "version": "Maple v3.4.6+21 (SDK package 4.3.0)",
+    "commit": "22163fde9a0d49efc045ffe3a6b97ac5040a7c6e",
+    "case": "baseline",
+    "variant": "baseline:authenticate+pcr_default_remote_history",
+    "level": "verdict",
+    "inputs": [
+      {
+        "path": "maple/evidence/maple-attestation.json",
+        "sha256": "ee5d1f5ec7daa02b4cfbc1ed9a0fee0c4a4e173f8251ae5031d76e1c7ec2ec35"
+      },
+      {
+        "path": "maple/evidence/nonce.txt",
+        "sha256": "47c7858d5fbdd5043f41313d21a1cabec3e8f51a8476ef5206e3bbbb48575289"
+      }
+    ],
+    "expected": "accepted",
+    "observed": "accepted",
+    "detail": "authenticate at the real clock, then requireTrustedPcr0 with the default production policy. PCR0 is not in the embedded list, so the SDK fetched the signed history from GitHub. authenticate accepted (PCR0 db70ca1d96a458ccea64cc995fb5c5f908b187e32293267e15e8a5677ac12a864c0b90abec6493f777060c95ece729da); requireTrustedPcr0 accepted: PCR0 matches remotely attested value.",
+    "code_ref": "sdk/src/lib/attestation.ts:198-291; sdk/src/lib/pcr.ts:419-460,462-502",
+    "command": "bun verdict.ts authenticate evidence/maple-attestation.json 74618ffc-b440-4503-b3a0-f360989da6e4 real default",
+    "ran_at_utc": "2026-11-04T14:26:41.910Z",
+    "network": "raw.githubusercontent.com (the SDK's own PCR-history GET)"
+  },
+  {
+    "verifier": "Maple SDK (@mapleai/sdk 4.3.0, sdk/ in MaplePrivacyLabs/Maple)",
+    "version": "Maple v3.4.6+21 (SDK package 4.3.0)",
+    "commit": "22163fde9a0d49efc045ffe3a6b97ac5040a7c6e",
+    "case": "baseline",
+    "variant": "baseline:authenticate+pcr_remoteAttestation_false",
+    "level": "verdict",
+    "inputs": [
+      {
+        "path": "maple/evidence/maple-attestation.json",
+        "sha256": "ee5d1f5ec7daa02b4cfbc1ed9a0fee0c4a4e173f8251ae5031d76e1c7ec2ec35"
+      },
+      {
+        "path": "maple/evidence/nonce.txt",
+        "sha256": "47c7858d5fbdd5043f41313d21a1cabec3e8f51a8476ef5206e3bbbb48575289"
+      }
+    ],
+    "expected": "accepted",
+    "observed": "refused",
+    "detail": "Option { remoteAttestation: false }: embedded PCR0 list only. authenticate accepted (PCR0 db70ca1d96a458ccea64cc995fb5c5f908b187e32293267e15e8a5677ac12a864c0b90abec6493f777060c95ece729da); requireTrustedPcr0 refused: Pcr0ValidationError PCR0_UNTRUSTED Attestation PCR0 is not in the configured trust roots.",
+    "code_ref": "sdk/src/lib/pcr.ts:4-9 (embedded list), :466-471 and :261-266",
+    "command": "bun verdict.ts authenticate evidence/maple-attestation.json 74618ffc-b440-4503-b3a0-f360989da6e4 real no-remote",
+    "ran_at_utc": "2026-11-04T14:26:42.200Z",
+    "network": "none"
+  },
+  {
+    "verifier": "Maple SDK (@mapleai/sdk 4.3.0, sdk/ in MaplePrivacyLabs/Maple)",
+    "version": "Maple v3.4.6+21 (SDK package 4.3.0)",
+    "commit": "22163fde9a0d49efc045ffe3a6b97ac5040a7c6e",
+    "case": "baseline",
+    "variant": "baseline:authenticateBytes",
+    "level": "verdict",
+    "inputs": [
+      {
+        "path": "maple/evidence/maple-attestation.json",
+        "sha256": "ee5d1f5ec7daa02b4cfbc1ed9a0fee0c4a4e173f8251ae5031d76e1c7ec2ec35"
+      },
+      {
+        "path": "maple/evidence/nonce.txt",
+        "sha256": "47c7858d5fbdd5043f41313d21a1cabec3e8f51a8476ef5206e3bbbb48575289"
+      }
+    ],
+    "expected": "accepted",
+    "observed": "accepted",
+    "detail": "authenticateBytes with the UTF-8 bytes of the nonce, real clock. Accepted; clock real (2026-11-04T14:26:42.322Z).",
+    "code_ref": "sdk/src/lib/attestation.ts:186-196",
+    "command": "bun verdict.ts authenticateBytes evidence/maple-attestation.json 74618ffc-b440-4503-b3a0-f360989da6e4 real",
+    "ran_at_utc": "2026-11-04T14:26:42.322Z",
+    "network": "none"
+  },
+  {
+    "verifier": "Maple SDK (@mapleai/sdk 4.3.0, sdk/ in MaplePrivacyLabs/Maple)",
+    "version": "Maple v3.4.6+21 (SDK package 4.3.0)",
+    "commit": "22163fde9a0d49efc045ffe3a6b97ac5040a7c6e",
+    "case": "baseline",
+    "variant": "baseline:authenticate@fetch_time",
+    "level": "verdict",
+    "inputs": [
+      {
+        "path": "maple/evidence/maple-attestation.json",
+        "sha256": "ee5d1f5ec7daa02b4cfbc1ed9a0fee0c4a4e173f8251ae5031d76e1c7ec2ec35"
+      },
+      {
+        "path": "maple/evidence/nonce.txt",
+        "sha256": "47c7858d5fbdd5043f41313d21a1cabec3e8f51a8476ef5206e3bbbb48575289"
+      }
+    ],
+    "expected": "accepted",
+    "observed": "accepted",
+    "detail": "Fixed clock 2026-11-04T14:20:57Z (fetch time). Accepted; clock fixed 2026-11-04T14:20:57.000Z.",
+    "code_ref": "sdk/src/lib/attestation.ts:198-291",
+    "command": "bun verdict.ts authenticate evidence/maple-attestation.json 74618ffc-b440-4503-b3a0-f360989da6e4 2026-11-04T14:20:57Z",
+    "ran_at_utc": "2026-11-04T14:26:42.437Z",
+    "network": "none"
+  },
+  {
+    "verifier": "Maple SDK (@mapleai/sdk 4.3.0, sdk/ in MaplePrivacyLabs/Maple)",
+    "version": "Maple v3.4.6+21 (SDK package 4.3.0)",
+    "commit": "22163fde9a0d49efc045ffe3a6b97ac5040a7c6e",
+    "case": "baseline",
+    "variant": "baseline:assertChainValidAt@real",
+    "level": "verdict",
+    "inputs": [
+      {
+        "path": "maple/evidence/maple-attestation.json",
+        "sha256": "ee5d1f5ec7daa02b4cfbc1ed9a0fee0c4a4e173f8251ae5031d76e1c7ec2ec35"
+      },
+      {
+        "path": "maple/evidence/nonce.txt",
+        "sha256": "47c7858d5fbdd5043f41313d21a1cabec3e8f51a8476ef5206e3bbbb48575289"
+      }
+    ],
+    "expected": "accepted",
+    "observed": "accepted",
+    "detail": "assertChainValidAt on the built chain, real clock. Accepted; clock real (2026-11-04T14:26:42.551Z).",
+    "code_ref": "sdk/src/lib/attestation.ts:142-165",
+    "command": "bun verdict.ts assertChainValidAt evidence/maple-attestation.json 74618ffc-b440-4503-b3a0-f360989da6e4 real",
+    "ran_at_utc": "2026-11-04T14:26:42.551Z",
+    "network": "none"
+  },
+  {
+    "verifier": "Maple SDK (@mapleai/sdk 4.3.0, sdk/ in MaplePrivacyLabs/Maple)",
+    "version": "Maple v3.4.6+21 (SDK package 4.3.0)",
+    "commit": "22163fde9a0d49efc045ffe3a6b97ac5040a7c6e",
+    "case": "stale",
+    "variant": "stale:shipped_2024_fixture@real",
+    "level": "verdict",
+    "inputs": [
+      {
+        "path": "maple/cases/stale-2024-fixture.json",
+        "sha256": "54765b97b9901da6468939636e69ad80c8bd36faa9c59c6962c2cd6c50fdb16e"
+      },
+      {
+        "path": "maple/cases/stale-2024-fixture.nonce.txt",
+        "sha256": "c261d36f5f4323828eb3cd21625cdc41ec2dc59322b0a896e2f7e41c5b8c40cc"
+      }
+    ],
+    "expected": "refused",
+    "observed": "refused",
+    "detail": "Shipped NITRO_ATTESTATION_DOCUMENT_2024 with its own nonce, real clock. AttestationClockSkewError: This device's clock is about 737 days ahead of the secure enclave (device: 2026-11-04T14:26:42.684Z, enclave: 2024-10-28T18:54:16.206Z), so the enclave's certificate looks expired. Check the device's date, time and time zone settings, then try again.",
+    "code_ref": "sdk/src/lib/attestation.ts:284 -> sdk/src/lib/attestation.ts:142-165 -> sdk/src/lib/attestationClock.ts:94-99",
+    "command": "bun verdict.ts authenticate cases/stale-2024-fixture.json cc6b95ef-a0d7-477d-90f2-36cc088d2449 real",
+    "ran_at_utc": "2026-11-04T14:26:42.659Z",
+    "network": "none"
+  },
+  {
+    "verifier": "Maple SDK (@mapleai/sdk 4.3.0, sdk/ in MaplePrivacyLabs/Maple)",
+    "version": "Maple v3.4.6+21 (SDK package 4.3.0)",
+    "commit": "22163fde9a0d49efc045ffe3a6b97ac5040a7c6e",
+    "case": "stale",
+    "variant": "control:shipped_2024_fixture@its_timestamp",
+    "level": "verdict",
+    "inputs": [
+      {
+        "path": "maple/cases/stale-2024-fixture.json",
+        "sha256": "54765b97b9901da6468939636e69ad80c8bd36faa9c59c6962c2cd6c50fdb16e"
+      },
+      {
+        "path": "maple/cases/stale-2024-fixture.nonce.txt",
+        "sha256": "c261d36f5f4323828eb3cd21625cdc41ec2dc59322b0a896e2f7e41c5b8c40cc"
+      }
+    ],
+    "expected": "accepted (control)",
+    "observed": "accepted",
+    "detail": "Same fixture, clock fixed at its signed timestamp 2024-10-28T18:54:16.206Z. Shows the fixture is genuine. Accepted; clock fixed 2024-10-28T18:54:16.206Z.",
+    "code_ref": "sdk/src/lib/attestation.ts:198-291",
+    "command": "bun verdict.ts authenticate cases/stale-2024-fixture.json cc6b95ef-a0d7-477d-90f2-36cc088d2449 2024-10-28T18:54:16.206Z",
+    "ran_at_utc": "2026-11-04T14:26:42.793Z",
+    "network": "none"
+  },
+  {
+    "verifier": "Maple SDK (@mapleai/sdk 4.3.0, sdk/ in MaplePrivacyLabs/Maple)",
+    "version": "Maple v3.4.6+21 (SDK package 4.3.0)",
+    "commit": "22163fde9a0d49efc045ffe3a6b97ac5040a7c6e",
+    "case": "stale",
+    "variant": "stale:leaf_not_after_plus_1s",
+    "level": "verdict",
+    "inputs": [
+      {
+        "path": "maple/evidence/maple-attestation.json",
+        "sha256": "ee5d1f5ec7daa02b4cfbc1ed9a0fee0c4a4e173f8251ae5031d76e1c7ec2ec35"
+      },
+      {
+        "path": "maple/evidence/nonce.txt",
+        "sha256": "47c7858d5fbdd5043f41313d21a1cabec3e8f51a8476ef5206e3bbbb48575289"
+      }
+    ],
+    "expected": "refused",
+    "observed": "refused",
+    "detail": "Fresh document, clock fixed at leaf notAfter + 1 s (2026-11-04T15:06:22Z). AttestationClockSkewError: This device's clock is about 45 minutes ahead of the secure enclave (device: 2026-11-04T15:06:22.000Z, enclave: 2026-11-04T14:20:57.310Z), so the enclave's certificate looks expired. Check the device's date, time and time zone settings, then try again.",
+    "code_ref": "sdk/src/lib/attestation.ts:284 -> sdk/src/lib/attestation.ts:142-165 -> sdk/src/lib/attestationClock.ts:94-99",
+    "command": "bun verdict.ts authenticate evidence/maple-attestation.json 74618ffc-b440-4503-b3a0-f360989da6e4 2026-11-04T15:06:22Z",
+    "ran_at_utc": "2026-11-04T14:26:42.925Z",
+    "network": "none"
+  },
+  {
+    "verifier": "Maple SDK (@mapleai/sdk 4.3.0, sdk/ in MaplePrivacyLabs/Maple)",
+    "version": "Maple v3.4.6+21 (SDK package 4.3.0)",
+    "commit": "22163fde9a0d49efc045ffe3a6b97ac5040a7c6e",
+    "case": "stale",
+    "variant": "control:leaf_not_after_exact",
+    "level": "verdict",
+    "inputs": [
+      {
+        "path": "maple/evidence/maple-attestation.json",
+        "sha256": "ee5d1f5ec7daa02b4cfbc1ed9a0fee0c4a4e173f8251ae5031d76e1c7ec2ec35"
+      },
+      {
+        "path": "maple/evidence/nonce.txt",
+        "sha256": "47c7858d5fbdd5043f41313d21a1cabec3e8f51a8476ef5206e3bbbb48575289"
+      }
+    ],
+    "expected": "accepted (control)",
+    "observed": "accepted",
+    "detail": "Clock fixed exactly at leaf notAfter 2026-11-04T15:06:21Z. Accepted; clock fixed 2026-11-04T15:06:21.000Z.",
+    "code_ref": "sdk/src/lib/attestationClock.ts:97 (time <= notAfter)",
+    "command": "bun verdict.ts authenticate evidence/maple-attestation.json 74618ffc-b440-4503-b3a0-f360989da6e4 2026-11-04T15:06:21Z",
+    "ran_at_utc": "2026-11-04T14:26:43.046Z",
+    "network": "none"
+  },
+  {
+    "verifier": "Maple SDK (@mapleai/sdk 4.3.0, sdk/ in MaplePrivacyLabs/Maple)",
+    "version": "Maple v3.4.6+21 (SDK package 4.3.0)",
+    "commit": "22163fde9a0d49efc045ffe3a6b97ac5040a7c6e",
+    "case": "stale",
+    "variant": "stale:assertChainValidAt@leaf_not_after_plus_1s",
+    "level": "verdict",
+    "inputs": [
+      {
+        "path": "maple/evidence/maple-attestation.json",
+        "sha256": "ee5d1f5ec7daa02b4cfbc1ed9a0fee0c4a4e173f8251ae5031d76e1c7ec2ec35"
+      },
+      {
+        "path": "maple/evidence/nonce.txt",
+        "sha256": "47c7858d5fbdd5043f41313d21a1cabec3e8f51a8476ef5206e3bbbb48575289"
+      }
+    ],
+    "expected": "refused",
+    "observed": "refused",
+    "detail": "assertChainValidAt with deviceTime = leaf notAfter + 1 s. AttestationClockSkewError: This device's clock is about 45 minutes ahead of the secure enclave (device: 2026-11-04T15:06:22.000Z, enclave: 2026-11-04T14:20:57.310Z), so the enclave's certificate looks expired. Check the device's date, time and time zone settings, then try again.",
+    "code_ref": "sdk/src/lib/attestation.ts:142-165",
+    "command": "bun verdict.ts assertChainValidAt evidence/maple-attestation.json 74618ffc-b440-4503-b3a0-f360989da6e4 2026-11-04T15:06:22Z",
+    "ran_at_utc": "2026-11-04T14:26:43.173Z",
+    "network": "none"
+  },
+  {
+    "verifier": "Maple SDK (@mapleai/sdk 4.3.0, sdk/ in MaplePrivacyLabs/Maple)",
+    "version": "Maple v3.4.6+21 (SDK package 4.3.0)",
+    "commit": "22163fde9a0d49efc045ffe3a6b97ac5040a7c6e",
+    "case": "replayed",
+    "variant": "replayed:different_nonce",
+    "level": "verdict",
+    "inputs": [
+      {
+        "path": "maple/evidence/maple-attestation.json",
+        "sha256": "ee5d1f5ec7daa02b4cfbc1ed9a0fee0c4a4e173f8251ae5031d76e1c7ec2ec35"
+      },
+      {
+        "path": "maple/cases/replayed-different-nonce.nonce.txt",
+        "sha256": "40e12b640f9729363ca2124d502401a151bd1c3ecac343ac001304cc5ae3d664"
+      }
+    ],
+    "expected": "refused",
+    "observed": "refused",
+    "detail": "Genuine document; the client sent another UUID. Error: Attestation document's nonce does not match the provided nonce.",
+    "code_ref": "sdk/src/lib/attestation.ts:216-223",
+    "command": "bun verdict.ts authenticate evidence/maple-attestation.json 0010d7f3-6918-422c-a073-eca33b11f5b2 real",
+    "ran_at_utc": "2026-11-04T14:26:43.282Z",
+    "network": "none"
+  },
+  {
+    "verifier": "Maple SDK (@mapleai/sdk 4.3.0, sdk/ in MaplePrivacyLabs/Maple)",
+    "version": "Maple v3.4.6+21 (SDK package 4.3.0)",
+    "commit": "22163fde9a0d49efc045ffe3a6b97ac5040a7c6e",
+    "case": "replayed",
+    "variant": "replayed:different_nonce_authenticateBytes",
+    "level": "verdict",
+    "inputs": [
+      {
+        "path": "maple/evidence/maple-attestation.json",
+        "sha256": "ee5d1f5ec7daa02b4cfbc1ed9a0fee0c4a4e173f8251ae5031d76e1c7ec2ec35"
+      },
+      {
+        "path": "maple/cases/replayed-different-nonce.nonce.txt",
+        "sha256": "40e12b640f9729363ca2124d502401a151bd1c3ecac343ac001304cc5ae3d664"
+      }
+    ],
+    "expected": "refused",
+    "observed": "refused",
+    "detail": "Same through authenticateBytes. Error: Attestation document's nonce does not match the provided nonce.",
+    "code_ref": "sdk/src/lib/attestation.ts:216-223",
+    "command": "bun verdict.ts authenticateBytes evidence/maple-attestation.json 0010d7f3-6918-422c-a073-eca33b11f5b2 real",
+    "ran_at_utc": "2026-11-04T14:26:43.379Z",
+    "network": "none"
+  },
+  {
+    "verifier": "Maple SDK (@mapleai/sdk 4.3.0, sdk/ in MaplePrivacyLabs/Maple)",
+    "version": "Maple v3.4.6+21 (SDK package 4.3.0)",
+    "commit": "22163fde9a0d49efc045ffe3a6b97ac5040a7c6e",
+    "case": "altered",
+    "variant": "altered:pcr0_byte",
+    "level": "verdict",
+    "inputs": [
+      {
+        "path": "maple/cases/altered-pcr0-byte.json",
+        "sha256": "b4fecb3fc541aadab324eb351fc8bcfa1dbb6a133a977d59409f51c225a754bc"
+      },
+      {
+        "path": "maple/evidence/nonce.txt",
+        "sha256": "47c7858d5fbdd5043f41313d21a1cabec3e8f51a8476ef5206e3bbbb48575289"
+      }
+    ],
+    "expected": "refused",
+    "observed": "refused",
+    "detail": "PCR0 byte 0 flipped. Error: Signature verification failed.",
+    "code_ref": "sdk/src/lib/attestation.ts:270-276 (verifySignature sdk/src/lib/attestation.ts:96-134)",
+    "command": "bun verdict.ts authenticate cases/altered-pcr0-byte.json 74618ffc-b440-4503-b3a0-f360989da6e4 real",
+    "ran_at_utc": "2026-11-04T14:26:43.486Z",
+    "network": "none"
+  },
+  {
+    "verifier": "Maple SDK (@mapleai/sdk 4.3.0, sdk/ in MaplePrivacyLabs/Maple)",
+    "version": "Maple v3.4.6+21 (SDK package 4.3.0)",
+    "commit": "22163fde9a0d49efc045ffe3a6b97ac5040a7c6e",
+    "case": "altered",
+    "variant": "altered:cabundle_cert_byte",
+    "level": "verdict",
+    "inputs": [
+      {
+        "path": "maple/cases/altered-cabundle-cert-byte.json",
+        "sha256": "432270a2cd0c6251fc30c9a12705ff111bd2f202f203ee9e9018db482237c538"
+      },
+      {
+        "path": "maple/evidence/nonce.txt",
+        "sha256": "47c7858d5fbdd5043f41313d21a1cabec3e8f51a8476ef5206e3bbbb48575289"
+      }
+    ],
+    "expected": "refused",
+    "observed": "refused",
+    "detail": "Byte in cabundle[3]'s signature value flipped. Error: Certificate chain length does not match length of cabundle.",
+    "code_ref": "sdk/src/lib/attestation.ts:253-259",
+    "command": "bun verdict.ts authenticate cases/altered-cabundle-cert-byte.json 74618ffc-b440-4503-b3a0-f360989da6e4 real",
+    "ran_at_utc": "2026-11-04T14:26:43.610Z",
+    "network": "none"
+  },
+  {
+    "verifier": "Maple SDK (@mapleai/sdk 4.3.0, sdk/ in MaplePrivacyLabs/Maple)",
+    "version": "Maple v3.4.6+21 (SDK package 4.3.0)",
+    "commit": "22163fde9a0d49efc045ffe3a6b97ac5040a7c6e",
+    "case": "altered",
+    "variant": "altered:cose_signature_byte",
+    "level": "verdict",
+    "inputs": [
+      {
+        "path": "maple/cases/altered-cose-signature-byte.json",
+        "sha256": "b8b251af2b0bedbf941fc28849eef9517391f85da6172dc24e3dd4af9d57ff30"
+      },
+      {
+        "path": "maple/evidence/nonce.txt",
+        "sha256": "47c7858d5fbdd5043f41313d21a1cabec3e8f51a8476ef5206e3bbbb48575289"
+      }
+    ],
+    "expected": "refused",
+    "observed": "refused",
+    "detail": "COSE_Sign1 signature byte 10 flipped. Error: Signature verification failed.",
+    "code_ref": "sdk/src/lib/attestation.ts:270-276 (verifySignature sdk/src/lib/attestation.ts:96-134)",
+    "command": "bun verdict.ts authenticate cases/altered-cose-signature-byte.json 74618ffc-b440-4503-b3a0-f360989da6e4 real",
+    "ran_at_utc": "2026-11-04T14:26:43.725Z",
+    "network": "none"
+  },
+  {
+    "verifier": "Maple SDK (@mapleai/sdk 4.3.0, sdk/ in MaplePrivacyLabs/Maple)",
+    "version": "Maple v3.4.6+21 (SDK package 4.3.0)",
+    "commit": "22163fde9a0d49efc045ffe3a6b97ac5040a7c6e",
+    "case": "altered",
+    "variant": "altered:payload_public_key_byte",
+    "level": "verdict",
+    "inputs": [
+      {
+        "path": "maple/cases/altered-payload-public-key-byte.json",
+        "sha256": "d337d8a530279faaf37020bef38feed648074b7afd3b5671f7a1b331008bcf3a"
+      },
+      {
+        "path": "maple/evidence/nonce.txt",
+        "sha256": "47c7858d5fbdd5043f41313d21a1cabec3e8f51a8476ef5206e3bbbb48575289"
+      }
+    ],
+    "expected": "refused",
+    "observed": "refused",
+    "detail": "Payload public_key byte 5 flipped (outside the PCRs). Error: Signature verification failed.",
+    "code_ref": "sdk/src/lib/attestation.ts:270-276 (verifySignature sdk/src/lib/attestation.ts:96-134)",
+    "command": "bun verdict.ts authenticate cases/altered-payload-public-key-byte.json 74618ffc-b440-4503-b3a0-f360989da6e4 real",
+    "ran_at_utc": "2026-11-04T14:26:43.847Z",
+    "network": "none"
+  },
+  {
+    "verifier": "Maple SDK (@mapleai/sdk 4.3.0, sdk/ in MaplePrivacyLabs/Maple)",
+    "version": "Maple v3.4.6+21 (SDK package 4.3.0)",
+    "commit": "22163fde9a0d49efc045ffe3a6b97ac5040a7c6e",
+    "case": "altered",
+    "variant": "altered:payload_module_id_byte",
+    "level": "verdict",
+    "inputs": [
+      {
+        "path": "maple/cases/altered-payload-module-id-byte.json",
+        "sha256": "1e224fd5b28f4c5019c6e6533a54e57e34008b82409629f6add0d5ec5185cb7a"
+      },
+      {
+        "path": "maple/evidence/nonce.txt",
+        "sha256": "47c7858d5fbdd5043f41313d21a1cabec3e8f51a8476ef5206e3bbbb48575289"
+      }
+    ],
+    "expected": "refused",
+    "observed": "refused",
+    "detail": "Payload module_id character flipped (outside the PCRs). Error: Signature verification failed.",
+    "code_ref": "sdk/src/lib/attestation.ts:270-276 (verifySignature sdk/src/lib/attestation.ts:96-134)",
+    "command": "bun verdict.ts authenticate cases/altered-payload-module-id-byte.json 74618ffc-b440-4503-b3a0-f360989da6e4 real",
+    "ran_at_utc": "2026-11-04T14:26:43.968Z",
+    "network": "none"
+  },
+  {
+    "verifier": "Maple SDK (@mapleai/sdk 4.3.0, sdk/ in MaplePrivacyLabs/Maple)",
+    "version": "Maple v3.4.6+21 (SDK package 4.3.0)",
+    "commit": "22163fde9a0d49efc045ffe3a6b97ac5040a7c6e",
+    "case": "altered",
+    "variant": "altered:measurement_genuine_dev_enclave_doc",
+    "level": "verdict",
+    "inputs": [
+      {
+        "path": "maple/cases/altered-measurement-genuine-dev-enclave.json",
+        "sha256": "2f094d4c2fbb9b369fa405420ea7ea9cf256021551ffe7ed5e77833141cc25b3"
+      },
+      {
+        "path": "maple/evidence/dev-nonce.txt",
+        "sha256": "e4ad46b5390540abff9e7a417375937874137ca0ebf0bdfb93bd1ee1fb04dade"
+      }
+    ],
+    "expected": "refused",
+    "observed": "refused",
+    "detail": "Genuine, correctly signed document from the dev enclave (other PCR0) checked against the default production policy. authenticate accepted (PCR0 8ebc90270ddf0be6ea162f4be9612dff257c067b69c0023fb35141aa2635436d7dc895d5521cc18af3afa51f6cc535b9); requireTrustedPcr0 refused: Pcr0ValidationError PCR0_UNTRUSTED Attestation PCR0 is not in the configured trust roots.",
+    "code_ref": "sdk/src/lib/pcr.ts:253-266 (requireTrustedPcr0, PCR0_UNTRUSTED)",
+    "command": "bun verdict.ts authenticate cases/altered-measurement-genuine-dev-enclave.json 429c0a00-90e9-4c9f-83d3-805d6d1b3ead real default",
+    "ran_at_utc": "2026-11-04T14:28:44.995Z",
+    "network": "raw.githubusercontent.com (the SDK's own PCR-history GET)"
+  },
+  {
+    "verifier": "Maple SDK (@mapleai/sdk 4.3.0, sdk/ in MaplePrivacyLabs/Maple)",
+    "version": "Maple v3.4.6+21 (SDK package 4.3.0)",
+    "commit": "22163fde9a0d49efc045ffe3a6b97ac5040a7c6e",
+    "case": "stale",
+    "variant": "stale:fresh_doc_real_clock_after_leaf_expiry",
+    "level": "verdict",
+    "inputs": [
+      {
+        "path": "maple/evidence/maple-attestation.json",
+        "sha256": "ee5d1f5ec7daa02b4cfbc1ed9a0fee0c4a4e173f8251ae5031d76e1c7ec2ec35"
+      },
+      {
+        "path": "maple/evidence/nonce.txt",
+        "sha256": "47c7858d5fbdd5043f41313d21a1cabec3e8f51a8476ef5206e3bbbb48575289"
+      }
+    ],
+    "expected": "refused",
+    "observed": "refused",
+    "detail": "Same fresh document and nonce, real clock, run after the leaf notAfter 2026-11-04T15:06:21Z had passed. AttestationClockSkewError: This device's clock is about 46 minutes ahead of the secure enclave (device: 2026-11-04T15:06:34.358Z, enclave: 2026-11-04T14:20:57.310Z), so the enclave's certificate looks expired. Check the device's date, time and time zone settings, then try again.",
+    "code_ref": "sdk/src/lib/attestation.ts:284 -> sdk/src/lib/attestation.ts:142-165 -> sdk/src/lib/attestationClock.ts:94-99",
+    "command": "bun verdict.ts authenticate evidence/maple-attestation.json 74618ffc-b440-4503-b3a0-f360989da6e4 real",
+    "ran_at_utc": "2026-11-04T15:06:34.332Z",
+    "network": "none"
+  },
+  {
+    "verifier": "Maple SDK (@mapleai/sdk 4.3.0, sdk/ in MaplePrivacyLabs/Maple)",
+    "version": "Maple v3.4.6+21 (SDK package 4.3.0)",
+    "commit": "22163fde9a0d49efc045ffe3a6b97ac5040a7c6e",
+    "case": "relay",
+    "variant": "relay",
+    "level": "verdict",
+    "inputs": [],
+    "expected": "not_applicable",
+    "observed": "not_applicable",
+    "detail": "AWS Nitro enclave, no GPU evidence in the document or the verifier.",
+    "code_ref": "sdk/src/lib/attestation.ts:14-24 (document schema has no GPU field)",
+    "command": "",
+    "ran_at_utc": "",
+    "network": "none"
+  },
+  {
+    "verifier": "Maple SDK (@mapleai/sdk 4.3.0, sdk/ in MaplePrivacyLabs/Maple)",
+    "version": "Maple v3.4.6+21 (SDK package 4.3.0)",
+    "commit": "22163fde9a0d49efc045ffe3a6b97ac5040a7c6e",
+    "case": "baseline",
+    "variant": "v1:baseline",
+    "level": "send",
+    "inputs": [
+      {
+        "path": "maple/evidence/maple-attestation.json",
+        "sha256": "ee5d1f5ec7daa02b4cfbc1ed9a0fee0c4a4e173f8251ae5031d76e1c7ec2ec35"
+      },
+      {
+        "path": "maple/evidence/nonce.txt",
+        "sha256": "47c7858d5fbdd5043f41313d21a1cabec3e8f51a8476ef5206e3bbbb48575289"
+      },
+      {
+        "path": "maple/evidence/pcrProdHistory.json",
+        "sha256": "e027e3c41da27e5a4ac17f471120ce54e34ace30cd120112208bf597ca9a234a"
+      }
+    ],
+    "expected": "accepted",
+    "observed": "accepted",
+    "detail": "Legacy V1 handshake. The client verified the document and PCR0 (signed history served from the recorded GitHub copy), then sent 1 request after attestation: ['POST /key_exchange body=115B']. That request carries only the client's public key and the nonce. The mock cannot seal a session key, so the handshake ended with: Failed to decrypt a valid session key.",
+    "code_ref": "sdk/src/lib/getAttestation.ts:295-325 (verify, PCR0, then keyExchange at :321)",
+    "command": "bun send_v1.ts evidence/maple-attestation.json 74618ffc-b440-4503-b3a0-f360989da6e4 evidence/pcrProdHistory.json",
+    "ran_at_utc": "2026-11-04T14:25:29.488Z",
+    "network": "none (globalThis.fetch replaced by a counting mock)",
+    "requests_after_attestation": 1
+  },
+  {
+    "verifier": "Maple SDK (@mapleai/sdk 4.3.0, sdk/ in MaplePrivacyLabs/Maple)",
+    "version": "Maple v3.4.6+21 (SDK package 4.3.0)",
+    "commit": "22163fde9a0d49efc045ffe3a6b97ac5040a7c6e",
+    "case": "baseline",
+    "variant": "v1:baseline+remoteAttestation:false option",
+    "level": "send",
+    "inputs": [
+      {
+        "path": "maple/evidence/maple-attestation.json",
+        "sha256": "ee5d1f5ec7daa02b4cfbc1ed9a0fee0c4a4e173f8251ae5031d76e1c7ec2ec35"
+      },
+      {
+        "path": "maple/evidence/nonce.txt",
+        "sha256": "47c7858d5fbdd5043f41313d21a1cabec3e8f51a8476ef5206e3bbbb48575289"
+      }
+    ],
+    "expected": "accepted",
+    "observed": "refused",
+    "detail": "Option { remoteAttestation: false }. Legacy V1 handshake. Requests: ['GET https://enclave.trymaple.ai/attestation/74618ffc-b440-4503-b3a0-f360989da6e4']. Requests after attestation: 0. Error: Pcr0ValidationError PCR0_UNTRUSTED Attestation PCR0 is not in the configured trust roots.",
+    "code_ref": "sdk/src/lib/getAttestation.ts:311-316 -> sdk/src/lib/pcr.ts:253-266 (requireTrustedPcr0, PCR0_UNTRUSTED)",
+    "command": "bun send_v1.ts evidence/maple-attestation.json 74618ffc-b440-4503-b3a0-f360989da6e4 evidence/pcrProdHistory.json no-remote",
+    "ran_at_utc": "2026-11-04T14:25:29.641Z",
+    "network": "none (globalThis.fetch replaced by a counting mock)",
+    "requests_after_attestation": 0
+  },
+  {
+    "verifier": "Maple SDK (@mapleai/sdk 4.3.0, sdk/ in MaplePrivacyLabs/Maple)",
+    "version": "Maple v3.4.6+21 (SDK package 4.3.0)",
+    "commit": "22163fde9a0d49efc045ffe3a6b97ac5040a7c6e",
+    "case": "stale",
+    "variant": "v1:stale:shipped_2024_fixture",
+    "level": "send",
+    "inputs": [
+      {
+        "path": "maple/cases/stale-2024-fixture.json",
+        "sha256": "54765b97b9901da6468939636e69ad80c8bd36faa9c59c6962c2cd6c50fdb16e"
+      },
+      {
+        "path": "maple/cases/stale-2024-fixture.nonce.txt",
+        "sha256": "c261d36f5f4323828eb3cd21625cdc41ec2dc59322b0a896e2f7e41c5b8c40cc"
+      }
+    ],
+    "expected": "refused",
+    "observed": "refused",
+    "detail": "Legacy V1 handshake. Requests: ['GET https://enclave.trymaple.ai/attestation/cc6b95ef-a0d7-477d-90f2-36cc088d2449']. Requests after attestation: 0. Error: AttestationClockSkewError This device's clock is about 737 days ahead of the secure enclave (device: 2026-11-04T14:25:29.825Z, enclave: 2024-10-28T18:54:16.206Z), so the enclave's certificate looks expired. Check the device's date, time and time zone settings, then try again.",
+    "code_ref": "sdk/src/lib/getAttestation.ts:297-300 -> sdk/src/lib/attestation.ts:284 -> sdk/src/lib/attestation.ts:142-165 -> sdk/src/lib/attestationClock.ts:94-99",
+    "command": "bun send_v1.ts cases/stale-2024-fixture.json cc6b95ef-a0d7-477d-90f2-36cc088d2449 evidence/pcrProdHistory.json",
+    "ran_at_utc": "2026-11-04T14:25:29.790Z",
+    "network": "none (globalThis.fetch replaced by a counting mock)",
+    "requests_after_attestation": 0
+  },
+  {
+    "verifier": "Maple SDK (@mapleai/sdk 4.3.0, sdk/ in MaplePrivacyLabs/Maple)",
+    "version": "Maple v3.4.6+21 (SDK package 4.3.0)",
+    "commit": "22163fde9a0d49efc045ffe3a6b97ac5040a7c6e",
+    "case": "replayed",
+    "variant": "v1:replayed:different_nonce",
+    "level": "send",
+    "inputs": [
+      {
+        "path": "maple/evidence/maple-attestation.json",
+        "sha256": "ee5d1f5ec7daa02b4cfbc1ed9a0fee0c4a4e173f8251ae5031d76e1c7ec2ec35"
+      }
+    ],
+    "expected": "refused",
+    "observed": "refused",
+    "detail": "Legacy V1 handshake. Requests: ['GET https://enclave.trymaple.ai/attestation/d0958e69-189d-4c26-a25d-5da0963edd47']. Requests after attestation: 0. Error: Error Couldn't process attestation document: Attestation document's nonce does not match the provided nonce. The SDK drew its own UUID; the mock served the recorded document.",
+    "code_ref": "sdk/src/lib/getAttestation.ts:297-300 -> sdk/src/lib/attestation.ts:216-223",
+    "command": "bun send_v1.ts evidence/maple-attestation.json none evidence/pcrProdHistory.json",
+    "ran_at_utc": "2026-11-04T14:25:29.933Z",
+    "network": "none (globalThis.fetch replaced by a counting mock)",
+    "requests_after_attestation": 0
+  },
+  {
+    "verifier": "Maple SDK (@mapleai/sdk 4.3.0, sdk/ in MaplePrivacyLabs/Maple)",
+    "version": "Maple v3.4.6+21 (SDK package 4.3.0)",
+    "commit": "22163fde9a0d49efc045ffe3a6b97ac5040a7c6e",
+    "case": "altered",
+    "variant": "v1:altered:pcr0_byte",
+    "level": "send",
+    "inputs": [
+      {
+        "path": "maple/cases/altered-pcr0-byte.json",
+        "sha256": "b4fecb3fc541aadab324eb351fc8bcfa1dbb6a133a977d59409f51c225a754bc"
+      },
+      {
+        "path": "maple/evidence/nonce.txt",
+        "sha256": "47c7858d5fbdd5043f41313d21a1cabec3e8f51a8476ef5206e3bbbb48575289"
+      }
+    ],
+    "expected": "refused",
+    "observed": "refused",
+    "detail": "Legacy V1 handshake. Requests: ['GET https://enclave.trymaple.ai/attestation/74618ffc-b440-4503-b3a0-f360989da6e4']. Requests after attestation: 0. Error: Error Couldn't process attestation document: Signature verification failed.",
+    "code_ref": "sdk/src/lib/getAttestation.ts:297-300 -> sdk/src/lib/attestation.ts:270-276 (verifySignature sdk/src/lib/attestation.ts:96-134)",
+    "command": "bun send_v1.ts cases/altered-pcr0-byte.json 74618ffc-b440-4503-b3a0-f360989da6e4 evidence/pcrProdHistory.json",
+    "ran_at_utc": "2026-11-04T14:25:30.058Z",
+    "network": "none (globalThis.fetch replaced by a counting mock)",
+    "requests_after_attestation": 0
+  },
+  {
+    "verifier": "Maple SDK (@mapleai/sdk 4.3.0, sdk/ in MaplePrivacyLabs/Maple)",
+    "version": "Maple v3.4.6+21 (SDK package 4.3.0)",
+    "commit": "22163fde9a0d49efc045ffe3a6b97ac5040a7c6e",
+    "case": "altered",
+    "variant": "v1:altered:cabundle_cert_byte",
+    "level": "send",
+    "inputs": [
+      {
+        "path": "maple/cases/altered-cabundle-cert-byte.json",
+        "sha256": "432270a2cd0c6251fc30c9a12705ff111bd2f202f203ee9e9018db482237c538"
+      },
+      {
+        "path": "maple/evidence/nonce.txt",
+        "sha256": "47c7858d5fbdd5043f41313d21a1cabec3e8f51a8476ef5206e3bbbb48575289"
+      }
+    ],
+    "expected": "refused",
+    "observed": "refused",
+    "detail": "Legacy V1 handshake. Requests: ['GET https://enclave.trymaple.ai/attestation/74618ffc-b440-4503-b3a0-f360989da6e4']. Requests after attestation: 0. Error: Error Couldn't process attestation document: Certificate chain length does not match length of cabundle.",
+    "code_ref": "sdk/src/lib/getAttestation.ts:297-300 -> sdk/src/lib/attestation.ts:253-259",
+    "command": "bun send_v1.ts cases/altered-cabundle-cert-byte.json 74618ffc-b440-4503-b3a0-f360989da6e4 evidence/pcrProdHistory.json",
+    "ran_at_utc": "2026-11-04T14:25:30.198Z",
+    "network": "none (globalThis.fetch replaced by a counting mock)",
+    "requests_after_attestation": 0
+  },
+  {
+    "verifier": "Maple SDK (@mapleai/sdk 4.3.0, sdk/ in MaplePrivacyLabs/Maple)",
+    "version": "Maple v3.4.6+21 (SDK package 4.3.0)",
+    "commit": "22163fde9a0d49efc045ffe3a6b97ac5040a7c6e",
+    "case": "altered",
+    "variant": "v1:altered:cose_signature_byte",
+    "level": "send",
+    "inputs": [
+      {
+        "path": "maple/cases/altered-cose-signature-byte.json",
+        "sha256": "b8b251af2b0bedbf941fc28849eef9517391f85da6172dc24e3dd4af9d57ff30"
+      },
+      {
+        "path": "maple/evidence/nonce.txt",
+        "sha256": "47c7858d5fbdd5043f41313d21a1cabec3e8f51a8476ef5206e3bbbb48575289"
+      }
+    ],
+    "expected": "refused",
+    "observed": "refused",
+    "detail": "Legacy V1 handshake. Requests: ['GET https://enclave.trymaple.ai/attestation/74618ffc-b440-4503-b3a0-f360989da6e4']. Requests after attestation: 0. Error: Error Couldn't process attestation document: Signature verification failed.",
+    "code_ref": "sdk/src/lib/getAttestation.ts:297-300 -> sdk/src/lib/attestation.ts:270-276 (verifySignature sdk/src/lib/attestation.ts:96-134)",
+    "command": "bun send_v1.ts cases/altered-cose-signature-byte.json 74618ffc-b440-4503-b3a0-f360989da6e4 evidence/pcrProdHistory.json",
+    "ran_at_utc": "2026-11-04T14:25:30.321Z",
+    "network": "none (globalThis.fetch replaced by a counting mock)",
+    "requests_after_attestation": 0
+  },
+  {
+    "verifier": "Maple SDK (@mapleai/sdk 4.3.0, sdk/ in MaplePrivacyLabs/Maple)",
+    "version": "Maple v3.4.6+21 (SDK package 4.3.0)",
+    "commit": "22163fde9a0d49efc045ffe3a6b97ac5040a7c6e",
+    "case": "altered",
+    "variant": "v1:altered:payload_public_key_byte",
+    "level": "send",
+    "inputs": [
+      {
+        "path": "maple/cases/altered-payload-public-key-byte.json",
+        "sha256": "d337d8a530279faaf37020bef38feed648074b7afd3b5671f7a1b331008bcf3a"
+      },
+      {
+        "path": "maple/evidence/nonce.txt",
+        "sha256": "47c7858d5fbdd5043f41313d21a1cabec3e8f51a8476ef5206e3bbbb48575289"
+      }
+    ],
+    "expected": "refused",
+    "observed": "refused",
+    "detail": "Legacy V1 handshake. Requests: ['GET https://enclave.trymaple.ai/attestation/74618ffc-b440-4503-b3a0-f360989da6e4']. Requests after attestation: 0. Error: Error Couldn't process attestation document: Signature verification failed.",
+    "code_ref": "sdk/src/lib/getAttestation.ts:297-300 -> sdk/src/lib/attestation.ts:270-276 (verifySignature sdk/src/lib/attestation.ts:96-134)",
+    "command": "bun send_v1.ts cases/altered-payload-public-key-byte.json 74618ffc-b440-4503-b3a0-f360989da6e4 evidence/pcrProdHistory.json",
+    "ran_at_utc": "2026-11-04T14:25:30.464Z",
+    "network": "none (globalThis.fetch replaced by a counting mock)",
+    "requests_after_attestation": 0
+  },
+  {
+    "verifier": "Maple SDK (@mapleai/sdk 4.3.0, sdk/ in MaplePrivacyLabs/Maple)",
+    "version": "Maple v3.4.6+21 (SDK package 4.3.0)",
+    "commit": "22163fde9a0d49efc045ffe3a6b97ac5040a7c6e",
+    "case": "altered",
+    "variant": "v1:altered:payload_module_id_byte",
+    "level": "send",
+    "inputs": [
+      {
+        "path": "maple/cases/altered-payload-module-id-byte.json",
+        "sha256": "1e224fd5b28f4c5019c6e6533a54e57e34008b82409629f6add0d5ec5185cb7a"
+      },
+      {
+        "path": "maple/evidence/nonce.txt",
+        "sha256": "47c7858d5fbdd5043f41313d21a1cabec3e8f51a8476ef5206e3bbbb48575289"
+      }
+    ],
+    "expected": "refused",
+    "observed": "refused",
+    "detail": "Legacy V1 handshake. Requests: ['GET https://enclave.trymaple.ai/attestation/74618ffc-b440-4503-b3a0-f360989da6e4']. Requests after attestation: 0. Error: Error Couldn't process attestation document: Signature verification failed.",
+    "code_ref": "sdk/src/lib/getAttestation.ts:297-300 -> sdk/src/lib/attestation.ts:270-276 (verifySignature sdk/src/lib/attestation.ts:96-134)",
+    "command": "bun send_v1.ts cases/altered-payload-module-id-byte.json 74618ffc-b440-4503-b3a0-f360989da6e4 evidence/pcrProdHistory.json",
+    "ran_at_utc": "2026-11-04T14:25:30.601Z",
+    "network": "none (globalThis.fetch replaced by a counting mock)",
+    "requests_after_attestation": 0
+  },
+  {
+    "verifier": "Maple SDK (@mapleai/sdk 4.3.0, sdk/ in MaplePrivacyLabs/Maple)",
+    "version": "Maple v3.4.6+21 (SDK package 4.3.0)",
+    "commit": "22163fde9a0d49efc045ffe3a6b97ac5040a7c6e",
+    "case": "altered",
+    "variant": "v1:altered:measurement_genuine_dev_enclave_doc",
+    "level": "send",
+    "inputs": [
+      {
+        "path": "maple/cases/altered-measurement-genuine-dev-enclave.json",
+        "sha256": "2f094d4c2fbb9b369fa405420ea7ea9cf256021551ffe7ed5e77833141cc25b3"
+      },
+      {
+        "path": "maple/evidence/dev-nonce.txt",
+        "sha256": "e4ad46b5390540abff9e7a417375937874137ca0ebf0bdfb93bd1ee1fb04dade"
+      },
+      {
+        "path": "maple/evidence/pcrProdHistory.json",
+        "sha256": "e027e3c41da27e5a4ac17f471120ce54e34ace30cd120112208bf597ca9a234a"
+      }
+    ],
+    "expected": "refused",
+    "observed": "refused",
+    "detail": "Legacy V1 handshake. Requests: ['GET https://enclave.trymaple.ai/attestation/429c0a00-90e9-4c9f-83d3-805d6d1b3ead', 'GET https://raw.githubusercontent.com/MaplePrivacyLabs/Maple/master/services/opensecret/pcrProdHistory.json']. Requests after attestation: 0. Error: Pcr0ValidationError PCR0_UNTRUSTED Attestation PCR0 is not in the configured trust roots.",
+    "code_ref": "sdk/src/lib/getAttestation.ts:311-316 -> sdk/src/lib/pcr.ts:253-266 (requireTrustedPcr0, PCR0_UNTRUSTED)",
+    "command": "bun send_v1.ts cases/altered-measurement-genuine-dev-enclave.json 429c0a00-90e9-4c9f-83d3-805d6d1b3ead evidence/pcrProdHistory.json",
+    "ran_at_utc": "2026-11-04T14:28:45.171Z",
+    "network": "none (globalThis.fetch replaced by a counting mock)",
+    "requests_after_attestation": 0
+  },
+  {
+    "verifier": "Maple SDK (@mapleai/sdk 4.3.0, sdk/ in MaplePrivacyLabs/Maple)",
+    "version": "Maple v3.4.6+21 (SDK package 4.3.0)",
+    "commit": "22163fde9a0d49efc045ffe3a6b97ac5040a7c6e",
+    "case": "stale",
+    "variant": "v1:stale:fresh_doc_real_clock_after_leaf_expiry",
+    "level": "send",
+    "inputs": [
+      {
+        "path": "maple/evidence/maple-attestation.json",
+        "sha256": "ee5d1f5ec7daa02b4cfbc1ed9a0fee0c4a4e173f8251ae5031d76e1c7ec2ec35"
+      },
+      {
+        "path": "maple/evidence/nonce.txt",
+        "sha256": "47c7858d5fbdd5043f41313d21a1cabec3e8f51a8476ef5206e3bbbb48575289"
+      },
+      {
+        "path": "maple/evidence/pcrProdHistory.json",
+        "sha256": "e027e3c41da27e5a4ac17f471120ce54e34ace30cd120112208bf597ca9a234a"
+      }
+    ],
+    "expected": "refused",
+    "observed": "refused",
+    "detail": "Legacy V1 handshake. Requests: ['GET https://enclave.trymaple.ai/attestation/74618ffc-b440-4503-b3a0-f360989da6e4']. Requests after attestation: 0. Error: AttestationClockSkewError This device's clock is about 46 minutes ahead of the secure enclave (device: 2026-11-04T15:06:34.447Z, enclave: 2026-11-04T14:20:57.310Z), so the enclave's certificate looks expired. Check the device's date, time and time zone settings, then try again.",
+    "code_ref": "sdk/src/lib/getAttestation.ts:297-300 -> sdk/src/lib/attestation.ts:284 -> sdk/src/lib/attestation.ts:142-165 -> sdk/src/lib/attestationClock.ts:94-99",
+    "command": "bun send_v1.ts evidence/maple-attestation.json 74618ffc-b440-4503-b3a0-f360989da6e4 evidence/pcrProdHistory.json",
+    "ran_at_utc": "2026-11-04T15:06:34.425Z",
+    "network": "none (globalThis.fetch replaced by a counting mock)",
+    "requests_after_attestation": 0
+  },
+  {
+    "verifier": "Maple SDK (@mapleai/sdk 4.3.0, sdk/ in MaplePrivacyLabs/Maple)",
+    "version": "Maple v3.4.6+21 (SDK package 4.3.0)",
+    "commit": "22163fde9a0d49efc045ffe3a6b97ac5040a7c6e",
+    "case": "replayed",
+    "variant": "v2:replayed:v1_document_served_as_v2_session_evidence",
+    "level": "send",
+    "inputs": [
+      {
+        "path": "maple/evidence/maple-attestation.json",
+        "sha256": "ee5d1f5ec7daa02b4cfbc1ed9a0fee0c4a4e173f8251ae5031d76e1c7ec2ec35"
+      }
+    ],
+    "expected": "refused",
+    "observed": "refused",
+    "detail": "Transport V2, the path every encrypted SDK call takes at this commit (api.requestPasswordReset with dummy values). The client sent POST /v2/session (challenge and ephemeral public key only); the mock answered with the genuine V1 document, which is not bound to the client's challenge. Requests after attestation: 0. Error: Attestation document's nonce does not match the provided nonce.",
+    "code_ref": "sdk/src/lib/transportV2/client.ts:275 (POST /v2/session), :305-311 (verifyDocument before any key) -> :127 (authenticateBytes) -> sdk/src/lib/attestation.ts:216-223",
+    "command": "bun send_v2.ts evidence/maple-attestation.json",
+    "ran_at_utc": "2026-11-04T14:30:18.508Z",
+    "network": "none (globalThis.fetch replaced by a counting mock)",
+    "requests_after_attestation": 0
+  },
+  {
+    "verifier": "Maple SDK (@mapleai/sdk 4.3.0, sdk/ in MaplePrivacyLabs/Maple)",
+    "version": "Maple v3.4.6+21 (SDK package 4.3.0)",
+    "commit": "22163fde9a0d49efc045ffe3a6b97ac5040a7c6e",
+    "case": "baseline",
+    "variant": "v2:baseline",
+    "level": "send",
+    "inputs": [],
+    "expected": "accepted",
+    "observed": "could_not_run",
+    "detail": "A genuine Transport V2 document carries the client's 32-byte challenge as its nonce and the client's ephemeral key in user_data. Only the live enclave can make one, in answer to a POST /v2/session. The brief allows only GETs, so no V2 baseline exists. The V1 GET document has user_data = null.",
+    "code_ref": "sdk/src/lib/transportV2/client.ts:116-143,275-311; sdk/src/lib/transportV2/crypto.ts:164-167",
+    "command": "",
+    "ran_at_utc": "",
+    "network": "none"
+  },
+  {
+    "verifier": "Maple SDK (@mapleai/sdk 4.3.0, sdk/ in MaplePrivacyLabs/Maple)",
+    "version": "Maple v3.4.6+21 (SDK package 4.3.0)",
+    "commit": "22163fde9a0d49efc045ffe3a6b97ac5040a7c6e",
+    "case": "stale",
+    "variant": "v2:stale, v2:altered",
+    "level": "send",
+    "inputs": [],
+    "expected": "refused",
+    "observed": "could_not_run",
+    "detail": "Needs a genuine V2 document (see v2:baseline). The V2 path calls the same authenticateBytes, then checks user_data and PCR0 before deriving keys.",
+    "code_ref": "sdk/src/lib/transportV2/client.ts:116-143",
+    "command": "",
+    "ran_at_utc": "",
+    "network": "none"
+  },
+  {
+    "verifier": "Maple SDK (@mapleai/sdk 4.3.0, sdk/ in MaplePrivacyLabs/Maple)",
+    "version": "Maple v3.4.6+21 (SDK package 4.3.0)",
+    "commit": "22163fde9a0d49efc045ffe3a6b97ac5040a7c6e",
+    "case": "relay",
+    "variant": "relay",
+    "level": "send",
+    "inputs": [],
+    "expected": "not_applicable",
+    "observed": "not_applicable",
+    "detail": "AWS Nitro, no GPU.",
+    "code_ref": "",
+    "command": "",
+    "ran_at_utc": "",
+    "network": "none"
+  },
+  {
+    "verifier": "OpenSecret-SDK (@opensecret/react 3.5.2), comparison only",
+    "version": "v3.2.0+60 (package 3.5.2)",
+    "commit": "904fcc7917564e1c95e52150fa2da3085e69d746",
+    "case": "baseline",
+    "variant": "opensecret:baseline",
+    "level": "verdict",
+    "inputs": [
+      {
+        "path": "maple/evidence/maple-attestation.json",
+        "sha256": "ee5d1f5ec7daa02b4cfbc1ed9a0fee0c4a4e173f8251ae5031d76e1c7ec2ec35"
+      },
+      {
+        "path": "maple/evidence/nonce.txt",
+        "sha256": "47c7858d5fbdd5043f41313d21a1cabec3e8f51a8476ef5206e3bbbb48575289"
+      }
+    ],
+    "expected": "accepted",
+    "observed": "accepted",
+    "detail": "Accepted. Clock real (2026-11-04T14:29:32.670Z).",
+    "code_ref": "src/lib/attestation.ts:135-240",
+    "command": "bun verdict.ts authenticate evidence/maple-attestation.json 74618ffc-b440-4503-b3a0-f360989da6e4 real   [MAPLE_SDK=opensecret-sdk]",
+    "ran_at_utc": "2026-11-04T14:29:32.670Z",
+    "network": "none"
+  },
+  {
+    "verifier": "OpenSecret-SDK (@opensecret/react 3.5.2), comparison only",
+    "version": "v3.2.0+60 (package 3.5.2)",
+    "commit": "904fcc7917564e1c95e52150fa2da3085e69d746",
+    "case": "stale",
+    "variant": "opensecret:stale:shipped_2024_fixture@real",
+    "level": "verdict",
+    "inputs": [
+      {
+        "path": "maple/cases/stale-2024-fixture.json",
+        "sha256": "54765b97b9901da6468939636e69ad80c8bd36faa9c59c6962c2cd6c50fdb16e"
+      },
+      {
+        "path": "maple/cases/stale-2024-fixture.nonce.txt",
+        "sha256": "c261d36f5f4323828eb3cd21625cdc41ec2dc59322b0a896e2f7e41c5b8c40cc"
+      }
+    ],
+    "expected": "refused",
+    "observed": "refused",
+    "detail": "Error: Certificate is expired. Clock real (2026-11-04T14:29:32.769Z).",
+    "code_ref": "src/lib/attestation.ts:196-208",
+    "command": "bun verdict.ts authenticate cases/stale-2024-fixture.json cc6b95ef-a0d7-477d-90f2-36cc088d2449 real   [MAPLE_SDK=opensecret-sdk]",
+    "ran_at_utc": "2026-11-04T14:29:32.769Z",
+    "network": "none"
+  },
+  {
+    "verifier": "OpenSecret-SDK (@opensecret/react 3.5.2), comparison only",
+    "version": "v3.2.0+60 (package 3.5.2)",
+    "commit": "904fcc7917564e1c95e52150fa2da3085e69d746",
+    "case": "stale",
+    "variant": "opensecret:stale:leaf_not_after_plus_1s",
+    "level": "verdict",
+    "inputs": [
+      {
+        "path": "maple/evidence/maple-attestation.json",
+        "sha256": "ee5d1f5ec7daa02b4cfbc1ed9a0fee0c4a4e173f8251ae5031d76e1c7ec2ec35"
+      },
+      {
+        "path": "maple/evidence/nonce.txt",
+        "sha256": "47c7858d5fbdd5043f41313d21a1cabec3e8f51a8476ef5206e3bbbb48575289"
+      }
+    ],
+    "expected": "refused",
+    "observed": "refused",
+    "detail": "Error: Certificate is expired. Clock fixed 2026-11-04T15:06:22.000Z.",
+    "code_ref": "src/lib/attestation.ts:196-208",
+    "command": "bun verdict.ts authenticate evidence/maple-attestation.json 74618ffc-b440-4503-b3a0-f360989da6e4 2026-11-04T15:06:22Z   [MAPLE_SDK=opensecret-sdk]",
+    "ran_at_utc": "2026-11-04T14:29:32.865Z",
+    "network": "none"
+  },
+  {
+    "verifier": "OpenSecret-SDK (@opensecret/react 3.5.2), comparison only",
+    "version": "v3.2.0+60 (package 3.5.2)",
+    "commit": "904fcc7917564e1c95e52150fa2da3085e69d746",
+    "case": "replayed",
+    "variant": "opensecret:replayed:different_nonce",
+    "level": "verdict",
+    "inputs": [
+      {
+        "path": "maple/evidence/maple-attestation.json",
+        "sha256": "ee5d1f5ec7daa02b4cfbc1ed9a0fee0c4a4e173f8251ae5031d76e1c7ec2ec35"
+      },
+      {
+        "path": "maple/cases/replayed-different-nonce.nonce.txt",
+        "sha256": "40e12b640f9729363ca2124d502401a151bd1c3ecac343ac001304cc5ae3d664"
+      }
+    ],
+    "expected": "refused",
+    "observed": "refused",
+    "detail": "Error: Attestation document's nonce does not match the provided nonce. Clock real (2026-11-04T14:29:32.973Z).",
+    "code_ref": "src/lib/attestation.ts:148-160",
+    "command": "bun verdict.ts authenticate evidence/maple-attestation.json 0010d7f3-6918-422c-a073-eca33b11f5b2 real   [MAPLE_SDK=opensecret-sdk]",
+    "ran_at_utc": "2026-11-04T14:29:32.973Z",
+    "network": "none"
+  },
+  {
+    "verifier": "OpenSecret-SDK (@opensecret/react 3.5.2), comparison only",
+    "version": "v3.2.0+60 (package 3.5.2)",
+    "commit": "904fcc7917564e1c95e52150fa2da3085e69d746",
+    "case": "altered",
+    "variant": "opensecret:altered:pcr0_byte",
+    "level": "verdict",
+    "inputs": [
+      {
+        "path": "maple/cases/altered-pcr0-byte.json",
+        "sha256": "b4fecb3fc541aadab324eb351fc8bcfa1dbb6a133a977d59409f51c225a754bc"
+      },
+      {
+        "path": "maple/evidence/nonce.txt",
+        "sha256": "47c7858d5fbdd5043f41313d21a1cabec3e8f51a8476ef5206e3bbbb48575289"
+      }
+    ],
+    "expected": "refused",
+    "observed": "refused",
+    "detail": "Error: Signature verification failed. Clock real (2026-11-04T14:29:33.063Z).",
+    "code_ref": "src/lib/attestation.ts:232",
+    "command": "bun verdict.ts authenticate cases/altered-pcr0-byte.json 74618ffc-b440-4503-b3a0-f360989da6e4 real   [MAPLE_SDK=opensecret-sdk]",
+    "ran_at_utc": "2026-11-04T14:29:33.063Z",
+    "network": "none"
+  },
+  {
+    "verifier": "OpenSecret-SDK (@opensecret/react 3.5.2), comparison only",
+    "version": "v3.2.0+60 (package 3.5.2)",
+    "commit": "904fcc7917564e1c95e52150fa2da3085e69d746",
+    "case": "altered",
+    "variant": "opensecret:altered:cabundle_cert_byte",
+    "level": "verdict",
+    "inputs": [
+      {
+        "path": "maple/cases/altered-cabundle-cert-byte.json",
+        "sha256": "432270a2cd0c6251fc30c9a12705ff111bd2f202f203ee9e9018db482237c538"
+      },
+      {
+        "path": "maple/evidence/nonce.txt",
+        "sha256": "47c7858d5fbdd5043f41313d21a1cabec3e8f51a8476ef5206e3bbbb48575289"
+      }
+    ],
+    "expected": "refused",
+    "observed": "refused",
+    "detail": "Error: Certificate chain length does not match length of cabundle. Clock real (2026-11-04T14:29:33.169Z).",
+    "code_ref": "src/lib/attestation.ts:215",
+    "command": "bun verdict.ts authenticate cases/altered-cabundle-cert-byte.json 74618ffc-b440-4503-b3a0-f360989da6e4 real   [MAPLE_SDK=opensecret-sdk]",
+    "ran_at_utc": "2026-11-04T14:29:33.169Z",
+    "network": "none"
+  },
+  {
+    "verifier": "OpenSecret-SDK (@opensecret/react 3.5.2), comparison only",
+    "version": "v3.2.0+60 (package 3.5.2)",
+    "commit": "904fcc7917564e1c95e52150fa2da3085e69d746",
+    "case": "altered",
+    "variant": "opensecret:altered:cose_signature_byte",
+    "level": "verdict",
+    "inputs": [
+      {
+        "path": "maple/cases/altered-cose-signature-byte.json",
+        "sha256": "b8b251af2b0bedbf941fc28849eef9517391f85da6172dc24e3dd4af9d57ff30"
+      },
+      {
+        "path": "maple/evidence/nonce.txt",
+        "sha256": "47c7858d5fbdd5043f41313d21a1cabec3e8f51a8476ef5206e3bbbb48575289"
+      }
+    ],
+    "expected": "refused",
+    "observed": "refused",
+    "detail": "Error: Signature verification failed. Clock real (2026-11-04T14:29:33.264Z).",
+    "code_ref": "src/lib/attestation.ts:232",
+    "command": "bun verdict.ts authenticate cases/altered-cose-signature-byte.json 74618ffc-b440-4503-b3a0-f360989da6e4 real   [MAPLE_SDK=opensecret-sdk]",
+    "ran_at_utc": "2026-11-04T14:29:33.264Z",
+    "network": "none"
+  },
+  {
+    "verifier": "OpenSecret-SDK (@opensecret/react 3.5.2), comparison only",
+    "version": "v3.2.0+60 (package 3.5.2)",
+    "commit": "904fcc7917564e1c95e52150fa2da3085e69d746",
+    "case": "altered",
+    "variant": "opensecret:altered:payload_public_key_byte",
+    "level": "verdict",
+    "inputs": [
+      {
+        "path": "maple/cases/altered-payload-public-key-byte.json",
+        "sha256": "d337d8a530279faaf37020bef38feed648074b7afd3b5671f7a1b331008bcf3a"
+      },
+      {
+        "path": "maple/evidence/nonce.txt",
+        "sha256": "47c7858d5fbdd5043f41313d21a1cabec3e8f51a8476ef5206e3bbbb48575289"
+      }
+    ],
+    "expected": "refused",
+    "observed": "refused",
+    "detail": "Error: Signature verification failed. Clock real (2026-11-04T14:29:33.370Z).",
+    "code_ref": "src/lib/attestation.ts:232",
+    "command": "bun verdict.ts authenticate cases/altered-payload-public-key-byte.json 74618ffc-b440-4503-b3a0-f360989da6e4 real   [MAPLE_SDK=opensecret-sdk]",
+    "ran_at_utc": "2026-11-04T14:29:33.370Z",
+    "network": "none"
+  },
+  {
+    "verifier": "OpenSecret-SDK (@opensecret/react 3.5.2), comparison only",
+    "version": "v3.2.0+60 (package 3.5.2)",
+    "commit": "904fcc7917564e1c95e52150fa2da3085e69d746",
+    "case": "altered",
+    "variant": "opensecret:altered:payload_module_id_byte",
+    "level": "verdict",
+    "inputs": [
+      {
+        "path": "maple/cases/altered-payload-module-id-byte.json",
+        "sha256": "1e224fd5b28f4c5019c6e6533a54e57e34008b82409629f6add0d5ec5185cb7a"
+      },
+      {
+        "path": "maple/evidence/nonce.txt",
+        "sha256": "47c7858d5fbdd5043f41313d21a1cabec3e8f51a8476ef5206e3bbbb48575289"
+      }
+    ],
+    "expected": "refused",
+    "observed": "refused",
+    "detail": "Error: Signature verification failed. Clock real (2026-11-04T14:29:33.466Z).",
+    "code_ref": "src/lib/attestation.ts:232",
+    "command": "bun verdict.ts authenticate cases/altered-payload-module-id-byte.json 74618ffc-b440-4503-b3a0-f360989da6e4 real   [MAPLE_SDK=opensecret-sdk]",
+    "ran_at_utc": "2026-11-04T14:29:33.466Z",
+    "network": "none"
+  },
+  {
+    "verifier": "OpenSecret-SDK (@opensecret/react 3.5.2), comparison only",
+    "version": "v3.2.0+60 (package 3.5.2)",
+    "commit": "904fcc7917564e1c95e52150fa2da3085e69d746",
+    "case": "stale",
+    "variant": "opensecret:stale:fresh_doc_real_clock_after_leaf_expiry",
+    "level": "verdict",
+    "inputs": [
+      {
+        "path": "maple/evidence/maple-attestation.json",
+        "sha256": "ee5d1f5ec7daa02b4cfbc1ed9a0fee0c4a4e173f8251ae5031d76e1c7ec2ec35"
+      },
+      {
+        "path": "maple/evidence/nonce.txt",
+        "sha256": "47c7858d5fbdd5043f41313d21a1cabec3e8f51a8476ef5206e3bbbb48575289"
+      }
+    ],
+    "expected": "refused",
+    "observed": "refused",
+    "detail": "Error: Certificate is expired. Clock real (2026-11-04T15:06:34.558Z).",
+    "code_ref": "src/lib/attestation.ts:196-208",
+    "command": "bun verdict.ts authenticate evidence/maple-attestation.json 74618ffc-b440-4503-b3a0-f360989da6e4 real   [MAPLE_SDK=opensecret-sdk]",
+    "ran_at_utc": "2026-11-04T15:06:34.558Z",
+    "network": "none"
+  }
+]

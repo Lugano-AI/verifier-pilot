@@ -1,0 +1,12 @@
+{
+  "@noble/ciphers": "2.4.0",
+  "@noble/hashes": "2.4.0",
+  "bn.js": "4.12.5",
+  "brorand": "1.1.0",
+  "elliptic": "6.6.1",
+  "hash.js": "1.1.7",
+  "hmac-drbg": "1.0.1",
+  "inherits": "2.0.4",
+  "minimalistic-assert": "1.0.1",
+  "minimalistic-crypto-utils": "1.0.1"
+}

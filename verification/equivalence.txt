@@ -1,0 +1,17 @@
+compared 311 file pairs; 16 differ; failures: 0
+  ok   INVENTORY.md: 3
+  ok   PILOT-BRIEF.md: 1
+  ok   maple/RUN-LOG.txt: 88
+  ok   maple/SOURCE.md: 1
+  ok   near/SOURCE.md: 1
+  ok   near/harness/run-send.mjs: path display made dynamic (strip pack root instead of a hard-coded internal prefix); compared fields unchanged
+  ok   near/harness/run-verdict.mjs: path display made dynamic (strip pack root instead of a hard-coded internal prefix); compared fields unchanged
+  ok   near/results.json: 72
+  ok   phala/RUN-LOG.txt: 4
+  ok   phala/SOURCE.md: 2
+  ok   phala/results.json: 4
+  ok   tinfoil/RUN-LOG.txt: 96
+  ok   tinfoil/SOURCE.md: 1
+  ok   tinfoil/evidence/capture-stderr.txt: 1
+  ok   venice/RUN-LOG.txt: 1
+  ok   venice/cases/manifest.json: 12

@@ -1,0 +1,1159 @@
+=== tinfoil: prepare ===
+=== tinfoil: bootstrap (network) ===
+all modules verified
+tinfoil bootstrapped: go version go1.27.3 darwin/arm64 511d10c
+=== tinfoil: replay (offline, monitored) ===
+replayed-different-nonce : Genuine document unchanged; the verifier is told the client sent nonce a7c7d5d97501e02a59088c9e108b7f9a49aa9d98fc64b207ac04a2eda4531b96 (fresh random), not the capture nonce.
+replayed-nonce-field-rewritten : challenge.nonce 0a00cc48706fd77d5bc77b9a70587bcaa0c5aca6a1f8c8e1d9910c119bbe6b05 -> a7c7d5d97501e02a59088c9e108b7f9a49aa9d98fc64b207ac04a2eda4531b96; challenge.report_data recomputed for the new nonce (e043eedd71805c36... -> 1de70d3722a67b34...). cpu_evidence (the signed quote) unchanged. Verified against the new nonce.
+altered-measurement-byte : cpu_evidence.report_base64: SEV-SNP report byte 0x090 (MEASUREMENT[0]) 0x64 -> 0x65. Nothing else changed.
+altered-quote-byte : cpu_evidence.report_base64: SEV-SNP report byte 0x140 (REPORT_ID[0]) 0xa6 -> 0xa7. Nothing else changed.
+altered-signature-byte : cpu_evidence.report_base64: SEV-SNP report byte 0x2A0 (SIGNATURE.R[0]) 0x9d -> 0x9c. Nothing else changed.
+altered-crypto-material-hpke-key : crypto_material item 'hpke' data first hex digit a -> 1 (ac4680dc87a1... -> 1c4680dc87a1...), section re-encoded in canonical base64. The endorsed hash and report_data were left as they were.
+altered-crypto-material-hpke-key-rehashed : crypto_material item 'hpke' data first hex digit a -> 1 (ac4680dc87a1... -> 1c4680dc87a1...), section re-encoded in canonical base64. Also cpu_evidence.endorsed.crypto_material_hash f0a275c5d771... -> 2554e26e9a8f... and challenge.report_data recomputed (e043eedd7180... -> 2539caa47a73...), so only the signed quote disagrees.
+altered-crypto-material-tls-key-rehashed : crypto_material item 'tls' data first hex digit 3 -> 1 (3a7a69c4e066... -> 1a7a69c4e066...), section re-encoded in canonical base64. Also cpu_evidence.endorsed.crypto_material_hash f0a275c5d771... -> ff9337f129bb... and challenge.report_data recomputed (e043eedd7180... -> 7023eec8dfab...), so only the signed quote disagrees.
+tinfoil send level: replayed (AMD CRL next_update 2026-12-09T01:00:00Z still in the future)
+41 rows
+verdict baseline:capture_time                                          accepted   accepted
+verdict baseline:now_VerifyV3                                          accepted   accepted
+verdict baseline:second_document                                       accepted   accepted
+verdict stale:freshness_expired                                        refused    refused
+verdict stale:freshness_at_expiry_instant                              accepted ( accepted
+verdict stale:crl_next_update_passed                                   refused    refused
+verdict stale:crl_next_update_passed+freshness_max_age_10y             refused    refused
+verdict control:crl_next_update_minus_1s+freshness_max_age_10y         accepted ( accepted
+verdict stale:vcek_not_after_passed                                    refused    refused
+verdict stale:vcek_not_after_passed+freshness_max_age_10y              refused    refused
+verdict replayed:different_nonce                                       refused    refused
+verdict replayed:nonce_field_rewritten                                 refused    refused
+verdict altered:measurement_byte                                       refused    refused
+verdict altered:quote_byte                                             refused    refused
+verdict altered:signature_byte                                         refused    refused
+verdict altered:crypto_material_hpke_key                               refused    refused
+verdict altered:crypto_material_hpke_key_rehashed                      refused    refused
+verdict altered:crypto_material_tls_key_rehashed                       refused    refused
+verdict relay                                                          not_covere not_covered
+send    baseline/enclave-ehbp                                          accepted   accepted
+send    replayed:different_nonce/enclave-ehbp                          refused    refused
+send    replayed:nonce_field_rewritten/enclave-ehbp                    refused    refused
+send    altered:measurement_byte/enclave-ehbp                          refused    refused
+send    altered:quote_byte/enclave-ehbp                                refused    refused
+send    altered:signature_byte/enclave-ehbp                            refused    refused
+send    altered:crypto_material_hpke_key/enclave-ehbp                  refused    refused
+send    altered:crypto_material_hpke_key_rehashed/enclave-ehbp         refused    refused
+send    altered:crypto_material_tls_key_rehashed/enclave-ehbp          refused    refused
+send    baseline/enclave-tls                                           accepted   accepted
+send    replayed:different_nonce/enclave-tls                           refused    refused
+send    replayed:nonce_field_rewritten/enclave-tls                     refused    refused
+send    altered:measurement_byte/enclave-tls                           refused    refused
+send    altered:quote_byte/enclave-tls                                 refused    refused
+send    altered:signature_byte/enclave-tls                             refused    refused
+send    altered:crypto_material_hpke_key/enclave-tls                   refused    refused
+send    altered:crypto_material_hpke_key_rehashed/enclave-tls          refused    refused
+send    altered:crypto_material_tls_key_rehashed/enclave-tls           refused    refused
+send    stale:freshness_max_age_1h_option/enclave-ehbp                 refused    refused
+send    stale:freshness_max_age_1h_option/enclave-tls                  refused    refused
+send    stale:default_7_day_policy                                     refused    could_not_run
+send    relay                                                          not_covere not_covered
+carried 9 quickstart send rows from the 4 Nov record
+tinfoil replay results: /tmp/verifier-replay.IUx7uM/pack/replay/tinfoil/run/results.json (50 rows, send level: replayed)
+offline backstop OK: 86 socket samples observed, all loopback (sampling backstop only; the primary offline guarantee is the audited harness interception)
+=== tinfoil: done (monitor verdict above; an INCONCLUSIVE trace means no observable sockets, not a violation) ===
+=== maple: prepare ===
+=== maple: bootstrap (network) ===
+bun install v1.3.14 (0d9b296a)
+
++ @eslint/js@9.39.5
++ @noble/curves@1.9.7
++ @noble/hashes@1.8.0
++ @types/bun@1.1.13
++ @types/react@19.2.18
++ @vitejs/plugin-react@4.7.0
++ ajv@8.20.0
++ eslint@9.39.5
++ eslint-plugin-react-hooks@5.2.0
++ globals@15.15.0
++ prettier@3.9.6
++ typescript@5.6.3
++ typescript-eslint@8.66.0
++ vite@6.4.4
++ vite-plugin-dts@4.5.4
++ @peculiar/x509@1.14.3
++ @stablelib/base64@2.0.1
++ @stablelib/chacha20poly1305@2.0.1
++ @stablelib/random@2.0.1
++ cbor2@1.12.0
++ openai@6.0.0
++ tweetnacl@1.0.3
++ zod@4.6.7
++ react@18.3.1
+
+283 packages installed [339.00ms]
+
+added 288 packages in 4s
+maple bootstrapped: Maple 22163fd, opensecret 904fcc7
+=== maple: replay (offline, monitored) ===
+45 rows
+verdict baseline:authenticate+pcr_default_remote_history                   accepted   accepted
+verdict baseline:authenticate+pcr_remoteAttestation_false                  accepted   refused
+verdict baseline:authenticateBytes                                         accepted   accepted
+verdict baseline:authenticate@fetch_time                                   accepted   accepted
+verdict baseline:assertChainValidAt@real                                   accepted   accepted
+verdict stale:shipped_2024_fixture@real                                    refused    refused
+verdict control:shipped_2024_fixture@its_timestamp                         accepted ( accepted
+verdict stale:leaf_not_after_plus_1s                                       refused    refused
+verdict control:leaf_not_after_exact                                       accepted ( accepted
+verdict stale:assertChainValidAt@leaf_not_after_plus_1s                    refused    refused
+verdict replayed:different_nonce                                           refused    refused
+verdict replayed:different_nonce_authenticateBytes                         refused    refused
+verdict altered:pcr0_byte                                                  refused    refused
+verdict altered:cabundle_cert_byte                                         refused    refused
+verdict altered:cose_signature_byte                                        refused    refused
+verdict altered:payload_public_key_byte                                    refused    refused
+verdict altered:payload_module_id_byte                                     refused    refused
+verdict altered:measurement_genuine_dev_enclave_doc                        refused    refused
+verdict stale:fresh_doc_real_clock_after_leaf_expiry                       refused    refused
+verdict relay                                                              not_applic not_applicable
+send    v1:baseline                                                        accepted   accepted
+send    v1:baseline+remoteAttestation:false option                         accepted   refused
+send    v1:stale:shipped_2024_fixture                                      refused    refused
+send    v1:stale:fresh_doc_real_clock_after_leaf_expiry                    refused    refused
+send    v1:replayed:different_nonce                                        refused    refused
+send    v1:altered:pcr0_byte                                               refused    refused
+send    v1:altered:cabundle_cert_byte                                      refused    refused
+send    v1:altered:cose_signature_byte                                     refused    refused
+send    v1:altered:payload_public_key_byte                                 refused    refused
+send    v1:altered:payload_module_id_byte                                  refused    refused
+send    v1:altered:measurement_genuine_dev_enclave_doc                     refused    refused
+send    v2:replayed:v1_document_served_as_v2_session_evidence              refused    refused
+send    v2:baseline                                                        accepted   could_not_run
+send    v2:stale, v2:altered                                               refused    could_not_run
+send    relay                                                              not_applic not_applicable
+verdict opensecret:baseline                                                accepted   accepted
+verdict opensecret:stale:shipped_2024_fixture@real                         refused    refused
+verdict opensecret:stale:leaf_not_after_plus_1s                            refused    refused
+verdict opensecret:replayed:different_nonce                                refused    refused
+verdict opensecret:altered:pcr0_byte                                       refused    refused
+verdict opensecret:altered:cabundle_cert_byte                              refused    refused
+verdict opensecret:altered:cose_signature_byte                             refused    refused
+verdict opensecret:altered:payload_public_key_byte                         refused    refused
+verdict opensecret:altered:payload_module_id_byte                          refused    refused
+verdict opensecret:stale:fresh_doc_real_clock_after_leaf_expiry            refused    refused
+socket trace INCONCLUSIVE: no TCP/UDP socket was observable for this workload (fetch-level mocks leave no socket trace, and dial windows can be shorter than the sampling interval). The primary offline guarantee is the audited harness interception; this empty trace is not evidence of offline operation.
+=== maple: done (monitor verdict above; an INCONCLUSIVE trace means no observable sockets, not a violation) ===
+=== near: prepare ===
+=== near: bootstrap (network) ===
+npm warn EBADENGINE Unsupported engine {
+npm warn EBADENGINE   package: '@nearai/inference-sdk@0.2.1',
+npm warn EBADENGINE   required: { node: '>=24.22.1' },
+npm warn EBADENGINE   current: { node: 'v22.23.5', npm: '12.2.2' }
+npm warn EBADENGINE }
+
+added 63 packages in 2s
+near bootstrapped: @nearai/inference-sdk 0.2.1
+=== near: replay (offline, monitored) ===
+altered-app-compose.json	sha256=a7d6d3c6995f1ecf1525ba5116968e729494dcf78ba4659e5e1789f8b9f92b57	model-report-a.json; model_attestations[0].info.tcb_info.app_compose: one byte "0.5.11" -> "0.5.12" at char 61
+altered-event-log-payload.json	sha256=579ba9a8c0f22ea6169b7dce0570788ba6894bdbdc7041c540f3511e85f2ffc1	model-report-a.json; model_attestations[0].event_log[22] (RTMR3 compose-hash) event_payload hex char 0 "a" -> "b"; stored digest left as is
+altered-event-log-consistent.json	sha256=6235ce488cf1219dc52425598d5db7f8038941ca9804806846abb6f2cb3f84a4	model-report-a.json; event_log[22] compose-hash payload hex char 0 "a" -> "b" AND its digest recomputed so the entry is self-consistent (tests the RTMR3 replay against the quote)
+altered-quote-mrtd.json	sha256=aa1f27895e86f97858bd891d40ca7d3bb318aff5eadc3ead8fba5239f5411068	model-report-a.json; model_attestations[0].intel_quote byte 184 (first MRTD byte in the signed TD report) XOR 0x01
+altered-quote-signature.json	sha256=707d71f48916a24bca0a1e1698e6a71706efd68f0a288b8bcd8fdcbf55375de7	model-report-a.json; model_attestations[0].intel_quote byte 636 (first byte of the ECDSA quote signature) XOR 0x01
+altered-tcb-info-mrtd-json.json	sha256=611be83c37f80edff9934f8a699753d6f8b3e87cc2b9d52aef82ec349b8f2adb	model-report-a.json; model_attestations[0].info.tcb_info.mrtd (unsigned JSON copy, not the quote) hex char 0 "d" -> "c"
+altered-signing-address.json	sha256=c48a0d3233c9a30bc4d9e820fcbf80e1a350996704fe5734cfc988223585cc11	model-report-a.json; model_attestations[0].signing_address last hex char "2" -> "3"
+altered-signing-public-key.json	sha256=d42b9ae4c8242c87d3383d1c7e3956a1902829780b7e4f60e480e869604ed755	model-report-a.json; model_attestations[0].signing_public_key last hex char "e" -> "f"
+altered-compose-manager-action.json	sha256=d64801ec2e6fd548167e6c17ff229235118f64bcc9a3ca0825e0b0ef0a906376	model-report-a.json; compose_manager_attestation.actions[0].action "compose_manager_started" -> "compose_manager_startee" (one byte)
+altered-nvidia-evidence.json	sha256=52448df2eb9886127b596f6b0c11689db18f7355b5bec040e95f47ed894330cd	model-report-a.json; nvidia_payload.evidence_list[0].evidence (base64 SPDM report, 4277 bytes) byte 200 XOR 0x01; rest of the payload string byte-identical
+altered-nvidia-payload-nonce.json	sha256=3135d2378673d6c6fae86f7fdfeecb47e9337a142000afa5f352f216e4c75262	model-report-a.json; nvidia_payload top-level "nonce" hex char 0 "e" -> "f"
+altered-nvidia-payload-removed.json	sha256=a7f5ff0487fadab458caac31a09f37a1d322f6da48d354197e7c1e1858608fb5	model-report-a.json; model_attestations[0].nvidia_payload field deleted (GPU evidence stripped)
+altered-gateway-app-compose.json	sha256=3b99927598b543c87f9b8fbeef5367f8a186d7544d20c9a416510203911810a4	gateway-report.json; gateway_attestation.info.tcb_info.app_compose: one byte "dstack-0.5.12" -> "dstack-0.5.13"
+altered-gateway-quote-mrtd.json	sha256=9a796f96e3c9f1b4e515e43422f49c6b15e50fb965add929218cb716674e6e6f	gateway-report.json; gateway_attestation.intel_quote byte 184 (first MRTD byte) XOR 0x01
+replayed-gateway-echo-rewritten.json	sha256=bd121b9792542e0e64c65adeb08735b4889ba78fbeae4b80892f66fbde9a6c79	gateway-report.json; gateway_attestation.request_nonce (unsigned echo) set to case nonce replayed_gateway_other_nonce; quote and report_data untouched
+replayed-model-echo-rewritten.json	sha256=e03f46621308dee182a2f51b667b9ac60f1931887586e0fb22cb87ef9c269eae	model-report-a.json; model_attestations[0].request_nonce (unsigned echo) set to case nonce replayed_other_nonce; quote, compose-manager and GPU payload untouched
+replayed-model-echo-rewritten-cpu-only.json	sha256=13884df72cf2ba0104672834d87ee86ff4572193df1e7184e33982f3a1082acf	model-report-a.json; request_nonce (unsigned echo) set to case nonce replayed_other_nonce AND nvidia_payload deleted, so only the CPU path decides; quote untouched
+relay-cpuA-gpuD.json	sha256=1229ed9ae8a8ebebbc9172e4f6cf7427cde3ec9e7f60c10515cc8155c6d3cffe	model-report-a.json (DeepSeek-abliterated CVM fccd496a, 8 GPUs) with nvidia_payload replaced by the byte-identical nvidia_payload of model-report-d-qwen.json (Qwen CVM 577bdf69, 1 other GPU); both reports answer nonce e7b14c9a...
+relay-cpuD-gpuA.json	sha256=50ecea9fef46ee92488ea0558e8c30e2c45f4f11362dbf62f15e1df831c9f2e9	model-report-d-qwen.json (Qwen CVM 577bdf69) with nvidia_payload replaced by the byte-identical nvidia_payload of model-report-a.json (DeepSeek-abliterated CVM, 8 GPUs); same nonce
+case nonces {
+  stale_new_nonce: '67dfb4a1b1542ab8c484eeecf0a81606fae6c6d616db4d56d63806215881c9b1',
+  replayed_other_nonce: '30088045d661a12a424f23e9a2836eb83179af02a44de0c123882c6471e95231',
+  replayed_gateway_other_nonce: 'd0bc8f5883ba7acc639b0ecab031254b641afce4573b552f17a61adfe9ff6584'
+}
+[verdict] baseline:gateway -> accepted @ - | net: api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay)
+  detail: {"signer":{"signingAlgo":"ecdsa","signingAddress":"0xb98a789cdc4817275f5155593ba73ef2a957e779"},"tcbStatus":"UpToDate","advisoryIds":[],"tlsBinding":{"kind":"none"},"deploymentProvenance":"not_checked","osImageHash":"8db40cb23008d6213668b5816702d100b37b859a8a5bfd18d938ae3a1b3715bd","composeHash":"c579aadec728a15f18d389d70f6b529302986868afd9ae3a93960b28043ef303"}
+[verdict] baseline:model -> accepted @ - | net: nras.attestation.nvidia.com(replay), api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay)
+  detail: {"signer":{"signingAlgo":"ecdsa","signingAddress":"0xcc1a41717db31b871950559a41201561716d0c22"},"tcbStatus":"UpToDate","advisoryIds":[],"gpuEvidence":"verified","deploymentProvenance":"not_checked","signingPublicKey":"c43463cf4ef4e5e8...","composeManager":{"actions":193,"tcbStatus":"UpToDate"},"osImageHash":"91fd5d69ccee3e5ea4f2aeb8c9b632c4358c4ecfc29ba1aa6fb1e402af209829","composeHash":"ae66f844658a7aee331dcb9fb59bd40323d71d192d37719e022cc4af8389265b"}
+[verdict] stale:old_model_report_new_nonce -> refused (binding.nonce_mismatch {"source":"nvidiaPayload"}) @ js/src/core/attestation-common.ts:57 | net: none (local mock only)
+  detail: {"stage":"verify","name":"VerificationError","code":"binding.nonce_mismatch","details":{"source":"nvidiaPayload"},"message":"[binding.nonce_mismatch] Nonce in nvidiaPayload does not match","code_ref":"js/src/core/attestation-common.ts:57","call_chain":["verifyReportedNonce js/src/core/attestation-common.ts:57","verifyGpuEvidence js/src/core/attestation-model.ts:236","verifyModelGpuEvidence js/src/core/attestation-model.ts:141","verifyModelAttestation js/src/core/attestation-model.ts:41"],"causes":[],"sdk_error":{"code":"binding.nonce_mismatch","details":{"source":"nvidiaPayload"},"code_ref":"js/src/core/attestation-common.ts:57","call_chain":["verifyReportedNonce js/src/core/attestation-common.ts:57","verifyGpuEvidence js/src/core/attestation-model.ts:236","verifyModelGpuEvidence js/src/core/attestation-model.ts:141","verifyModelAttestation js/src/core/attestation-model.ts:41"]}}
+[verdict] stale:old_gateway_report_new_nonce -> refused (binding.nonce_mismatch {"source":"attestationNonce"}) @ js/src/core/attestation-common.ts:57 | net: none (local mock only)
+  detail: {"stage":"verify","name":"VerificationError","code":"binding.nonce_mismatch","details":{"source":"attestationNonce"},"message":"[binding.nonce_mismatch] Nonce in attestationNonce does not match","code_ref":"js/src/core/attestation-common.ts:57","call_chain":["verifyReportedNonce js/src/core/attestation-common.ts:57","verifyDstackQuote js/src/core/dstack-attestation.ts:53","verifyGatewayAttestation js/src/core/attestation-gateway.ts:24"],"causes":[],"sdk_error":{"code":"binding.nonce_mismatch","details":{"source":"attestationNonce"},"code_ref":"js/src/core/attestation-common.ts:57","call_chain":["verifyReportedNonce js/src/core/attestation-common.ts:57","verifyDstackQuote js/src/core/dstack-attestation.ts:53","verifyGatewayAttestation js/src/core/attestation-gateway.ts:24"]}}
+[verdict] stale:old_gateway_report_own_nonce -> accepted @ - | net: api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay)
+  detail: {"signer":{"signingAlgo":"ed25519","signingAddress":"40599fb284f43953bb356b09080fd803c960fc10285ad90eca462ca711ad4acb"},"tcbStatus":"UpToDate","advisoryIds":[],"tlsBinding":{"kind":"none"},"deploymentProvenance":"not_checked","osImageHash":"8db40cb23008d6213668b5816702d100b37b859a8a5bfd18d938ae3a1b3715bd","composeHash":"c579aadec728a15f18d389d70f6b529302986868afd9ae3a93960b28043ef303"}
+[verdict] stale:old_gateway_report_own_nonce(clock +25 days) -> accepted @ - | net: api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay)
+  detail: {"signer":{"signingAlgo":"ed25519","signingAddress":"40599fb284f43953bb356b09080fd803c960fc10285ad90eca462ca711ad4acb"},"tcbStatus":"UpToDate","advisoryIds":[],"tlsBinding":{"kind":"none"},"deploymentProvenance":"not_checked","osImageHash":"8db40cb23008d6213668b5816702d100b37b859a8a5bfd18d938ae3a1b3715bd","composeHash":"c579aadec728a15f18d389d70f6b529302986868afd9ae3a93960b28043ef303"}
+[verdict] stale:old_gateway_report_own_nonce(clock +31 days) -> refused (quote.verification_failed {"reason":"verifier_error"}) @ js/src/utils/intel.ts:80 | net: api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay)
+  detail: {"stage":"verify","name":"VerificationError","code":"quote.verification_failed","details":{"reason":"verifier_error"},"message":"[quote.verification_failed] Intel TDX quote verification failed: verifier_error","code_ref":"js/src/utils/intel.ts:80","call_chain":["verifyDcapQuote js/src/utils/intel.ts:80","verifyTdxQuote js/src/core/dstack-attestation.ts:84","verifyDstackQuote js/src/core/dstack-attestation.ts:62","verifyGatewayAttestation js/src/core/attestation-gateway.ts:24"],"causes":[{"name":"Error","code":null,"details":null,"message":"TCBInfo expired","code_ref":"js/src/utils/intel.ts:74","call_chain":["verifyDcapQuote js/src/utils/intel.ts:74","verifyTdxQuote js/src/core/dstack-attestation.ts:84","verifyDstackQuote js/src/core/dstack-attestation.ts:62","verifyGatewayAttestation js/src/core/attestation-gateway.ts:24"]}],"sdk_error":{"code":"quote.verification_failed","details":{"reason":"verifier_error"},"code_ref":"js/src/utils/intel.ts:80","call_chain":["verifyDcapQuote js/src/utils/intel.ts:80","verifyTdxQuote js/src/core/dstack-attestation.ts:84","verifyDstackQuote js/src/core/dstack-attestation.ts:62","verifyGatewayAttestation js/src/core/attestation-gateway.ts:24"]}}
+[verdict] replayed:model_other_nonce -> refused (binding.nonce_mismatch {"source":"nvidiaPayload"}) @ js/src/core/attestation-common.ts:57 | net: none (local mock only)
+  detail: {"stage":"verify","name":"VerificationError","code":"binding.nonce_mismatch","details":{"source":"nvidiaPayload"},"message":"[binding.nonce_mismatch] Nonce in nvidiaPayload does not match","code_ref":"js/src/core/attestation-common.ts:57","call_chain":["verifyReportedNonce js/src/core/attestation-common.ts:57","verifyGpuEvidence js/src/core/attestation-model.ts:236","verifyModelGpuEvidence js/src/core/attestation-model.ts:141","verifyModelAttestation js/src/core/attestation-model.ts:41"],"causes":[],"sdk_error":{"code":"binding.nonce_mismatch","details":{"source":"nvidiaPayload"},"code_ref":"js/src/core/attestation-common.ts:57","call_chain":["verifyReportedNonce js/src/core/attestation-common.ts:57","verifyGpuEvidence js/src/core/attestation-model.ts:236","verifyModelGpuEvidence js/src/core/attestation-model.ts:141","verifyModelAttestation js/src/core/attestation-model.ts:41"]}}
+[verdict] replayed:gateway_other_nonce -> refused (binding.nonce_mismatch {"source":"attestationNonce"}) @ js/src/core/attestation-common.ts:57 | net: none (local mock only)
+  detail: {"stage":"verify","name":"VerificationError","code":"binding.nonce_mismatch","details":{"source":"attestationNonce"},"message":"[binding.nonce_mismatch] Nonce in attestationNonce does not match","code_ref":"js/src/core/attestation-common.ts:57","call_chain":["verifyReportedNonce js/src/core/attestation-common.ts:57","verifyDstackQuote js/src/core/dstack-attestation.ts:53","verifyGatewayAttestation js/src/core/attestation-gateway.ts:24"],"causes":[],"sdk_error":{"code":"binding.nonce_mismatch","details":{"source":"attestationNonce"},"code_ref":"js/src/core/attestation-common.ts:57","call_chain":["verifyReportedNonce js/src/core/attestation-common.ts:57","verifyDstackQuote js/src/core/dstack-attestation.ts:53","verifyGatewayAttestation js/src/core/attestation-gateway.ts:24"]}}
+[verdict] replayed:model_echo_rewritten -> refused (binding.nonce_mismatch {"source":"nvidiaPayload"}) @ js/src/core/attestation-common.ts:57 | net: api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay)
+  detail: {"stage":"verify","name":"VerificationError","code":"binding.nonce_mismatch","details":{"source":"nvidiaPayload"},"message":"[binding.nonce_mismatch] Nonce in nvidiaPayload does not match","code_ref":"js/src/core/attestation-common.ts:57","call_chain":["verifyReportedNonce js/src/core/attestation-common.ts:57","verifyGpuEvidence js/src/core/attestation-model.ts:236","verifyModelGpuEvidence js/src/core/attestation-model.ts:141","verifyModelAttestation js/src/core/attestation-model.ts:41"],"causes":[],"sdk_error":{"code":"binding.nonce_mismatch","details":{"source":"nvidiaPayload"},"code_ref":"js/src/core/attestation-common.ts:57","call_chain":["verifyReportedNonce js/src/core/attestation-common.ts:57","verifyGpuEvidence js/src/core/attestation-model.ts:236","verifyModelGpuEvidence js/src/core/attestation-model.ts:141","verifyModelAttestation js/src/core/attestation-model.ts:41"]}}
+[verdict] replayed:model_echo_rewritten_cpu_path_only -> refused (binding.nonce_mismatch {"source":"quoteReportData"}) @ js/src/core/attestation-common.ts:182 | net: api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay)
+  detail: {"stage":"verify","name":"VerificationError","code":"binding.nonce_mismatch","details":{"source":"quoteReportData"},"message":"[binding.nonce_mismatch] Nonce in quoteReportData does not match","code_ref":"js/src/core/attestation-common.ts:182","call_chain":["verifyQuoteReportDataNonce js/src/core/attestation-common.ts:182","verifyReportDataBinding js/src/core/attestation-common.ts:137","verifyModelCpuAttestation js/src/core/attestation-model.ts:65","verifyModelAttestation js/src/core/attestation-model.ts:39"],"causes":[],"sdk_error":{"code":"binding.nonce_mismatch","details":{"source":"quoteReportData"},"code_ref":"js/src/core/attestation-common.ts:182","call_chain":["verifyQuoteReportDataNonce js/src/core/attestation-common.ts:182","verifyReportDataBinding js/src/core/attestation-common.ts:137","verifyModelCpuAttestation js/src/core/attestation-model.ts:65","verifyModelAttestation js/src/core/attestation-model.ts:39"]}}
+[verdict] replayed:gateway_echo_rewritten -> refused (binding.nonce_mismatch {"source":"quoteReportData"}) @ js/src/core/attestation-common.ts:182 | net: api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay)
+  detail: {"stage":"verify","name":"VerificationError","code":"binding.nonce_mismatch","details":{"source":"quoteReportData"},"message":"[binding.nonce_mismatch] Nonce in quoteReportData does not match","code_ref":"js/src/core/attestation-common.ts:182","call_chain":["verifyQuoteReportDataNonce js/src/core/attestation-common.ts:182","verifyReportDataBinding js/src/core/attestation-common.ts:137","verifyGatewayAttestation js/src/core/attestation-gateway.ts:48"],"causes":[],"sdk_error":{"code":"binding.nonce_mismatch","details":{"source":"quoteReportData"},"code_ref":"js/src/core/attestation-common.ts:182","call_chain":["verifyQuoteReportDataNonce js/src/core/attestation-common.ts:182","verifyReportDataBinding js/src/core/attestation-common.ts:137","verifyGatewayAttestation js/src/core/attestation-gateway.ts:48"]}}
+[verdict] altered:app_compose -> refused (measurement.app_compose_mrconfigid_mismatch) @ js/src/core/attestation-common.ts:218 | net: nras.attestation.nvidia.com(replay), api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay)
+  detail: {"stage":"verify","name":"VerificationError","code":"measurement.app_compose_mrconfigid_mismatch","details":null,"message":"[measurement.app_compose_mrconfigid_mismatch] App compose does not match quote MRCONFIGID","code_ref":"js/src/core/attestation-common.ts:218","call_chain":["verifyAppComposeMrConfigBinding js/src/core/attestation-common.ts:218","verifyComposeManagerAttestation js/src/core/compose-manager-attestation.ts:86","verifyModelDeployment js/src/core/attestation-model.ts:101","verifyModelAttestation js/src/core/attestation-model.ts:39"],"causes":[],"sdk_error":{"code":"measurement.app_compose_mrconfigid_mismatch","details":null,"code_ref":"js/src/core/attestation-common.ts:218","call_chain":["verifyAppComposeMrConfigBinding js/src/core/attestation-common.ts:218","verifyComposeManagerAttestation js/src/core/compose-manager-attestation.ts:86","verifyModelDeployment js/src/core/attestation-model.ts:101","verifyModelAttestation js/src/core/attestation-model.ts:39"]}}
+[verdict] altered:event_log_payload -> refused (measurement.rtmr3_mismatch {"reason":"replay_mismatch"}) @ js/src/core/event-log.ts:83 | net: nras.attestation.nvidia.com(replay), api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay)
+  detail: {"stage":"verify","name":"VerificationError","code":"measurement.rtmr3_mismatch","details":{"reason":"replay_mismatch"},"message":"[measurement.rtmr3_mismatch] Attestation event log does not match RTMR3: replay_mismatch","code_ref":"js/src/core/event-log.ts:83","call_chain":["verifyAndReplayRtmr3 js/src/core/event-log.ts:83","verifyDstackDeployment js/src/core/dstack-attestation.ts:109","verifyModelDeployment js/src/core/attestation-model.ts:108","verifyModelAttestation js/src/core/attestation-model.ts:39"],"causes":[],"sdk_error":{"code":"measurement.rtmr3_mismatch","details":{"reason":"replay_mismatch"},"code_ref":"js/src/core/event-log.ts:83","call_chain":["verifyAndReplayRtmr3 js/src/core/event-log.ts:83","verifyDstackDeployment js/src/core/dstack-attestation.ts:109","verifyModelDeployment js/src/core/attestation-model.ts:108","verifyModelAttestation js/src/core/attestation-model.ts:39"]}}
+[verdict] altered:event_log_consistent_rtmr3 -> refused (measurement.rtmr3_mismatch {"reason":"replay_mismatch"}) @ js/src/core/event-log.ts:83 | net: nras.attestation.nvidia.com(replay), api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay)
+  detail: {"stage":"verify","name":"VerificationError","code":"measurement.rtmr3_mismatch","details":{"reason":"replay_mismatch"},"message":"[measurement.rtmr3_mismatch] Attestation event log does not match RTMR3: replay_mismatch","code_ref":"js/src/core/event-log.ts:83","call_chain":["verifyAndReplayRtmr3 js/src/core/event-log.ts:83","verifyDstackDeployment js/src/core/dstack-attestation.ts:109","verifyModelDeployment js/src/core/attestation-model.ts:108","verifyModelAttestation js/src/core/attestation-model.ts:39"],"causes":[],"sdk_error":{"code":"measurement.rtmr3_mismatch","details":{"reason":"replay_mismatch"},"code_ref":"js/src/core/event-log.ts:83","call_chain":["verifyAndReplayRtmr3 js/src/core/event-log.ts:83","verifyDstackDeployment js/src/core/dstack-attestation.ts:109","verifyModelDeployment js/src/core/attestation-model.ts:108","verifyModelAttestation js/src/core/attestation-model.ts:39"]}}
+[verdict] altered:quote_mrtd_byte -> refused (quote.verification_failed {"reason":"verifier_error"}) @ js/src/utils/intel.ts:80 | net: nras.attestation.nvidia.com(replay), api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay)
+  detail: {"stage":"verify","name":"VerificationError","code":"quote.verification_failed","details":{"reason":"verifier_error"},"message":"[quote.verification_failed] Intel TDX quote verification failed: verifier_error","code_ref":"js/src/utils/intel.ts:80","call_chain":["verifyDcapQuote js/src/utils/intel.ts:80","verifyTdxQuote js/src/core/dstack-attestation.ts:84","verifyDstackQuote js/src/core/dstack-attestation.ts:62","verifyModelCpuAttestation js/src/core/attestation-model.ts:58"],"causes":[{"name":"Error","code":null,"details":null,"message":"ISV enclave report signature is invalid","code_ref":"js/src/utils/intel.ts:74","call_chain":["verifyDcapQuote js/src/utils/intel.ts:74","verifyTdxQuote js/src/core/dstack-attestation.ts:84","verifyDstackQuote js/src/core/dstack-attestation.ts:62","verifyModelCpuAttestation js/src/core/attestation-model.ts:58"]}],"sdk_error":{"code":"quote.verification_failed","details":{"reason":"verifier_error"},"code_ref":"js/src/utils/intel.ts:80","call_chain":["verifyDcapQuote js/src/utils/intel.ts:80","verifyTdxQuote js/src/core/dstack-attestation.ts:84","verifyDstackQuote js/src/core/dstack-attestation.ts:62","verifyModelCpuAttestation js/src/core/attestation-model.ts:58"]}}
+[verdict] altered:quote_signature_byte -> refused (quote.verification_failed {"reason":"verifier_error"}) @ js/src/utils/intel.ts:80 | net: nras.attestation.nvidia.com(replay), api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay)
+  detail: {"stage":"verify","name":"VerificationError","code":"quote.verification_failed","details":{"reason":"verifier_error"},"message":"[quote.verification_failed] Intel TDX quote verification failed: verifier_error","code_ref":"js/src/utils/intel.ts:80","call_chain":["verifyDcapQuote js/src/utils/intel.ts:80","verifyTdxQuote js/src/core/dstack-attestation.ts:84","verifyDstackQuote js/src/core/dstack-attestation.ts:62","verifyModelCpuAttestation js/src/core/attestation-model.ts:58"],"causes":[{"name":"Error","code":null,"details":null,"message":"ISV enclave report signature is invalid","code_ref":"js/src/utils/intel.ts:74","call_chain":["verifyDcapQuote js/src/utils/intel.ts:74","verifyTdxQuote js/src/core/dstack-attestation.ts:84","verifyDstackQuote js/src/core/dstack-attestation.ts:62","verifyModelCpuAttestation js/src/core/attestation-model.ts:58"]}],"sdk_error":{"code":"quote.verification_failed","details":{"reason":"verifier_error"},"code_ref":"js/src/utils/intel.ts:80","call_chain":["verifyDcapQuote js/src/utils/intel.ts:80","verifyTdxQuote js/src/core/dstack-attestation.ts:84","verifyDstackQuote js/src/core/dstack-attestation.ts:62","verifyModelCpuAttestation js/src/core/attestation-model.ts:58"]}}
+[verdict] altered:tcb_info_mrtd_unsigned_json_copy -> accepted @ - | net: nras.attestation.nvidia.com(replay), api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay)
+  detail: {"signer":{"signingAlgo":"ecdsa","signingAddress":"0xcc1a41717db31b871950559a41201561716d0c22"},"tcbStatus":"UpToDate","advisoryIds":[],"gpuEvidence":"verified","deploymentProvenance":"not_checked","signingPublicKey":"c43463cf4ef4e5e8...","composeManager":{"actions":193,"tcbStatus":"UpToDate"},"osImageHash":"91fd5d69ccee3e5ea4f2aeb8c9b632c4358c4ecfc29ba1aa6fb1e402af209829","composeHash":"ae66f844658a7aee331dcb9fb59bd40323d71d192d37719e022cc4af8389265b"}
+[verdict] altered:signing_address -> refused (binding.report_data_mismatch {"source":"signerBinding"}) @ js/src/core/attestation-common.ts:148 | net: nras.attestation.nvidia.com(replay), api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay)
+  detail: {"stage":"verify","name":"VerificationError","code":"binding.report_data_mismatch","details":{"source":"signerBinding"},"message":"[binding.report_data_mismatch] signerBinding does not match the verified quote","code_ref":"js/src/core/attestation-common.ts:148","call_chain":["verifyReportDataBinding js/src/core/attestation-common.ts:148","verifyModelCpuAttestation js/src/core/attestation-model.ts:65","verifyModelAttestation js/src/core/attestation-model.ts:39"],"causes":[],"sdk_error":{"code":"binding.report_data_mismatch","details":{"source":"signerBinding"},"code_ref":"js/src/core/attestation-common.ts:148","call_chain":["verifyReportDataBinding js/src/core/attestation-common.ts:148","verifyModelCpuAttestation js/src/core/attestation-model.ts:65","verifyModelAttestation js/src/core/attestation-model.ts:39"]}}
+[verdict] altered:signing_public_key -> refused (binding.model_public_key_mismatch) @ js/src/core/attestation-model.ts:183 | net: nras.attestation.nvidia.com(replay), api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay)
+  detail: {"stage":"verify","name":"VerificationError","code":"binding.model_public_key_mismatch","details":null,"message":"[binding.model_public_key_mismatch] Model E2EE public key does not match the verified model signer","code_ref":"js/src/core/attestation-model.ts:183","call_chain":["verifySigningPublicKey js/src/core/attestation-model.ts:183","verifyModelDeployment js/src/core/attestation-model.ts:118","verifyModelAttestation js/src/core/attestation-model.ts:39"],"causes":[],"sdk_error":{"code":"binding.model_public_key_mismatch","details":null,"code_ref":"js/src/core/attestation-model.ts:183","call_chain":["verifySigningPublicKey js/src/core/attestation-model.ts:183","verifyModelDeployment js/src/core/attestation-model.ts:118","verifyModelAttestation js/src/core/attestation-model.ts:39"]}}
+[verdict] altered:compose_manager_action -> refused (binding.compose_manager_actions_mismatch) @ js/src/core/compose-manager-attestation.ts:81 | net: nras.attestation.nvidia.com(replay), api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay)
+  detail: {"stage":"verify","name":"VerificationError","code":"binding.compose_manager_actions_mismatch","details":null,"message":"[binding.compose_manager_actions_mismatch] Compose Manager actions do not match their quoted hash","code_ref":"js/src/core/compose-manager-attestation.ts:81","call_chain":["verifyComposeManagerAttestation js/src/core/compose-manager-attestation.ts:81","verifyModelDeployment js/src/core/attestation-model.ts:101","verifyModelAttestation js/src/core/attestation-model.ts:39"],"causes":[],"sdk_error":{"code":"binding.compose_manager_actions_mismatch","details":null,"code_ref":"js/src/core/compose-manager-attestation.ts:81","call_chain":["verifyComposeManagerAttestation js/src/core/compose-manager-attestation.ts:81","verifyModelDeployment js/src/core/attestation-model.ts:101","verifyModelAttestation js/src/core/attestation-model.ts:39"]}}
+[verdict] altered:nvidia_payload_nonce -> refused (binding.nonce_mismatch {"source":"nvidiaPayload"}) @ js/src/core/attestation-common.ts:57 | net: api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay)
+  detail: {"stage":"verify","name":"VerificationError","code":"binding.nonce_mismatch","details":{"source":"nvidiaPayload"},"message":"[binding.nonce_mismatch] Nonce in nvidiaPayload does not match","code_ref":"js/src/core/attestation-common.ts:57","call_chain":["verifyReportedNonce js/src/core/attestation-common.ts:57","verifyGpuEvidence js/src/core/attestation-model.ts:236","verifyModelGpuEvidence js/src/core/attestation-model.ts:141","verifyModelAttestation js/src/core/attestation-model.ts:41"],"causes":[],"sdk_error":{"code":"binding.nonce_mismatch","details":{"source":"nvidiaPayload"},"code_ref":"js/src/core/attestation-common.ts:57","call_chain":["verifyReportedNonce js/src/core/attestation-common.ts:57","verifyGpuEvidence js/src/core/attestation-model.ts:236","verifyModelGpuEvidence js/src/core/attestation-model.ts:141","verifyModelAttestation js/src/core/attestation-model.ts:41"]}}
+[verdict] altered:nvidia_payload_evidence_byte -> could_not_run (gpu.nras_request_failed {"reason":"transport"}) @ js/src/utils/nvidia.ts:199 | net: nras.attestation.nvidia.com(replay), api.trustedservices.intel.com(replay), nras.attestation.nvidia.com(blocked_nras), certificates.trustedservices.intel.com(replay)
+  detail: {"stage":"verify","name":"VerificationError","code":"gpu.nras_request_failed","details":{"reason":"transport"},"message":"[gpu.nras_request_failed] NVIDIA NRAS request failed: transport","code_ref":"js/src/utils/nvidia.ts:199","call_chain":["fetchNras js/src/utils/nvidia.ts:199","fetchNrasToken js/src/utils/nvidia.ts:126","nvidiaNrasVerifier js/src/utils/nvidia.ts:65","verifyGpuEvidence js/src/core/attestation-model.ts:243"],"causes":[{"name":"Error","code":null,"details":null,"message":"netguard: NRAS POST blocked; body 6ede462885b012a588556321d0461200f362f998b588347d560c4905641be492 is not an allowed genuine payload","code_ref":"js/src/utils/nvidia.ts:191","call_chain":["fetchNras js/src/utils/nvidia.ts:191","fetchNrasToken js/src/utils/nvidia.ts:126","nvidiaNrasVerifier js/src/utils/nvidia.ts:65","verifyGpuEvidence js/src/core/attestation-model.ts:243"]}],"sdk_error":{"code":"gpu.nras_request_failed","details":{"reason":"transport"},"code_ref":"js/src/utils/nvidia.ts:199","call_chain":["fetchNras js/src/utils/nvidia.ts:199","fetchNrasToken js/src/utils/nvidia.ts:126","nvidiaNrasVerifier js/src/utils/nvidia.ts:65","verifyGpuEvidence js/src/core/attestation-model.ts:243"]},"harness":"netguard: NRAS POST blocked; body 6ede462885b012a588556321d0461200f362f998b588347d560c4905641be492 is not an allowed genuine payload"}
+[verdict] altered:nvidia_payload_removed(default policy) -> accepted @ - | net: api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay)
+  detail: {"signer":{"signingAlgo":"ecdsa","signingAddress":"0xcc1a41717db31b871950559a41201561716d0c22"},"tcbStatus":"UpToDate","advisoryIds":[],"gpuEvidence":"not_provided","deploymentProvenance":"not_checked","signingPublicKey":"c43463cf4ef4e5e8...","composeManager":{"actions":193,"tcbStatus":"UpToDate"},"osImageHash":"91fd5d69ccee3e5ea4f2aeb8c9b632c4358c4ecfc29ba1aa6fb1e402af209829","composeHash":"ae66f844658a7aee331dcb9fb59bd40323d71d192d37719e022cc4af8389265b"}
+[verdict] altered:nvidia_payload_removed(policy gpuEvidence=required) -> refused (policy.gpu_evidence_required) @ js/src/core/attestation-model.ts:227 | net: api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay)
+  detail: {"stage":"verify","name":"VerificationError","code":"policy.gpu_evidence_required","details":null,"message":"[policy.gpu_evidence_required] GPU evidence is required by policy","code_ref":"js/src/core/attestation-model.ts:227","call_chain":["verifyGpuEvidence js/src/core/attestation-model.ts:227","verifyModelGpuEvidence js/src/core/attestation-model.ts:141","verifyModelAttestation js/src/core/attestation-model.ts:41"],"causes":[],"sdk_error":{"code":"policy.gpu_evidence_required","details":null,"code_ref":"js/src/core/attestation-model.ts:227","call_chain":["verifyGpuEvidence js/src/core/attestation-model.ts:227","verifyModelGpuEvidence js/src/core/attestation-model.ts:141","verifyModelAttestation js/src/core/attestation-model.ts:41"]}}
+[verdict] altered:gateway_app_compose -> refused (measurement.app_compose_mrconfigid_mismatch) @ js/src/core/attestation-common.ts:218 | net: api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay)
+  detail: {"stage":"verify","name":"VerificationError","code":"measurement.app_compose_mrconfigid_mismatch","details":null,"message":"[measurement.app_compose_mrconfigid_mismatch] App compose does not match quote MRCONFIGID","code_ref":"js/src/core/attestation-common.ts:218","call_chain":["verifyAppComposeMrConfigBinding js/src/core/attestation-common.ts:218","verifyDstackDeployment js/src/core/dstack-attestation.ts:114","verifyGatewayAttestation js/src/core/attestation-gateway.ts:55"],"causes":[],"sdk_error":{"code":"measurement.app_compose_mrconfigid_mismatch","details":null,"code_ref":"js/src/core/attestation-common.ts:218","call_chain":["verifyAppComposeMrConfigBinding js/src/core/attestation-common.ts:218","verifyDstackDeployment js/src/core/dstack-attestation.ts:114","verifyGatewayAttestation js/src/core/attestation-gateway.ts:55"]}}
+[verdict] altered:gateway_quote_mrtd_byte -> refused (quote.verification_failed {"reason":"verifier_error"}) @ js/src/utils/intel.ts:80 | net: api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay)
+  detail: {"stage":"verify","name":"VerificationError","code":"quote.verification_failed","details":{"reason":"verifier_error"},"message":"[quote.verification_failed] Intel TDX quote verification failed: verifier_error","code_ref":"js/src/utils/intel.ts:80","call_chain":["verifyDcapQuote js/src/utils/intel.ts:80","verifyTdxQuote js/src/core/dstack-attestation.ts:84","verifyDstackQuote js/src/core/dstack-attestation.ts:62","verifyGatewayAttestation js/src/core/attestation-gateway.ts:24"],"causes":[{"name":"Error","code":null,"details":null,"message":"ISV enclave report signature is invalid","code_ref":"js/src/utils/intel.ts:74","call_chain":["verifyDcapQuote js/src/utils/intel.ts:74","verifyTdxQuote js/src/core/dstack-attestation.ts:84","verifyDstackQuote js/src/core/dstack-attestation.ts:62","verifyGatewayAttestation js/src/core/attestation-gateway.ts:24"]}],"sdk_error":{"code":"quote.verification_failed","details":{"reason":"verifier_error"},"code_ref":"js/src/utils/intel.ts:80","call_chain":["verifyDcapQuote js/src/utils/intel.ts:80","verifyTdxQuote js/src/core/dstack-attestation.ts:84","verifyDstackQuote js/src/core/dstack-attestation.ts:62","verifyGatewayAttestation js/src/core/attestation-gateway.ts:24"]}}
+[verdict] relay:cpu_deepseekA_gpu_qwenD -> accepted @ - | net: nras.attestation.nvidia.com(replay), api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay)
+  detail: {"signer":{"signingAlgo":"ecdsa","signingAddress":"0xcc1a41717db31b871950559a41201561716d0c22"},"tcbStatus":"UpToDate","advisoryIds":[],"gpuEvidence":"verified","deploymentProvenance":"not_checked","signingPublicKey":"c43463cf4ef4e5e8...","composeManager":{"actions":193,"tcbStatus":"UpToDate"},"osImageHash":"91fd5d69ccee3e5ea4f2aeb8c9b632c4358c4ecfc29ba1aa6fb1e402af209829","composeHash":"ae66f844658a7aee331dcb9fb59bd40323d71d192d37719e022cc4af8389265b"}
+[verdict] relay:cpu_qwenD_gpu_deepseekA -> accepted @ - | net: nras.attestation.nvidia.com(replay), api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay)
+  detail: {"signer":{"signingAlgo":"ecdsa","signingAddress":"0x979121f480a3c974b80cb37b81423ddc37093474"},"tcbStatus":"UpToDate","advisoryIds":[],"gpuEvidence":"verified","deploymentProvenance":"not_checked","signingPublicKey":"f8a8862e95dbdfb1...","composeManager":{"actions":10,"tcbStatus":"UpToDate"},"osImageHash":"91fd5d69ccee3e5ea4f2aeb8c9b632c4358c4ecfc29ba1aa6fb1e402af209829","composeHash":"31d3b2389e06a4450e342f3a45fdbb5d7ce4c607c359f5b291635548b0b80007"}
+[verdict] relay:cpu_deepseekA_gpu_qwenD(strict: gpuEvidence=required + deployment pinned to A) -> accepted @ - | net: nras.attestation.nvidia.com(replay), api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay)
+  detail: {"signer":{"signingAlgo":"ecdsa","signingAddress":"0xcc1a41717db31b871950559a41201561716d0c22"},"tcbStatus":"UpToDate","advisoryIds":[],"gpuEvidence":"verified","deploymentProvenance":"verified","signingPublicKey":"c43463cf4ef4e5e8...","composeManager":{"actions":193,"tcbStatus":"UpToDate"},"osImageHash":"91fd5d69ccee3e5ea4f2aeb8c9b632c4358c4ecfc29ba1aa6fb1e402af209829","composeHash":"ae66f844658a7aee331dcb9fb59bd40323d71d192d37719e022cc4af8389265b"}
+[verdict] relay:whole_model_report_from_qwen_cvm -> accepted @ - | net: nras.attestation.nvidia.com(replay), api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay)
+  detail: {"signer":{"signingAlgo":"ecdsa","signingAddress":"0x979121f480a3c974b80cb37b81423ddc37093474"},"tcbStatus":"UpToDate","advisoryIds":[],"gpuEvidence":"verified","deploymentProvenance":"not_checked","signingPublicKey":"f8a8862e95dbdfb1...","composeManager":{"actions":10,"tcbStatus":"UpToDate"},"osImageHash":"91fd5d69ccee3e5ea4f2aeb8c9b632c4358c4ecfc29ba1aa6fb1e402af209829","composeHash":"31d3b2389e06a4450e342f3a45fdbb5d7ce4c607c359f5b291635548b0b80007"}
+[verdict] relay:whole_model_report_from_qwen_cvm(strict: gpuEvidence=required + deployment pinned to A) -> refused (provenance.verification_failed) @ js/src/core/deployment-verifier.ts:17 | net: nras.attestation.nvidia.com(replay), api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay)
+  detail: {"stage":"verify","name":"VerificationError","code":"provenance.verification_failed","details":null,"message":"[provenance.verification_failed] Deployment provenance verification failed","code_ref":"js/src/core/deployment-verifier.ts:17","call_chain":["runDeploymentVerifier js/src/core/deployment-verifier.ts:17","verifyModelDeployment js/src/core/attestation-model.ts:113","verifyModelAttestation js/src/core/attestation-model.ts:39"],"causes":[{"name":"Error","code":null,"details":null,"message":"deployment not approved: compose 31d3b2389e06a4450e342f3a45fdbb5d7ce4c607c359f5b291635548b0b80007 os 91fd5d69ccee3e5ea4f2aeb8c9b632c4358c4ecfc29ba1aa6fb1e402af209829","code_ref":"js/src/core/deployment-verifier.ts:14","call_chain":["runDeploymentVerifier js/src/core/deployment-verifier.ts:14","verifyModelDeployment js/src/core/attestation-model.ts:113","verifyModelAttestation js/src/core/attestation-model.ts:39"]}],"sdk_error":{"code":"provenance.verification_failed","details":null,"code_ref":"js/src/core/deployment-verifier.ts:17","call_chain":["runDeploymentVerifier js/src/core/deployment-verifier.ts:17","verifyModelDeployment js/src/core/attestation-model.ts:113","verifyModelAttestation js/src/core/attestation-model.ts:39"]}}
+[verdict] altered:nvidia_payload_evidence_byte+injected_genuine_nras_verdict -> accepted @ - | net: nras.attestation.nvidia.com(replay), api.trustedservices.intel.com(replay), nras.attestation.nvidia.com(injected), certificates.trustedservices.intel.com(replay)
+  detail: {"signer":{"signingAlgo":"ecdsa","signingAddress":"0xcc1a41717db31b871950559a41201561716d0c22"},"tcbStatus":"UpToDate","advisoryIds":[],"gpuEvidence":"verified","deploymentProvenance":"not_checked","signingPublicKey":"c43463cf4ef4e5e8...","composeManager":{"actions":193,"tcbStatus":"UpToDate"},"osImageHash":"91fd5d69ccee3e5ea4f2aeb8c9b632c4358c4ecfc29ba1aa6fb1e402af209829","composeHash":"ae66f844658a7aee331dcb9fb59bd40323d71d192d37719e022cc4af8389265b"}
+[verdict] stale:old_model_report_own_nonce -> accepted @ - | net: nras.attestation.nvidia.com(replay), api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay)
+  detail: {"signer":{"signingAlgo":"ecdsa","signingAddress":"0xcc1a41717db31b871950559a41201561716d0c22"},"tcbStatus":"UpToDate","advisoryIds":[],"gpuEvidence":"verified","deploymentProvenance":"not_checked","signingPublicKey":"c43463cf4ef4e5e8...","composeManager":{"actions":193,"tcbStatus":"UpToDate"},"osImageHash":"91fd5d69ccee3e5ea4f2aeb8c9b632c4358c4ecfc29ba1aa6fb1e402af209829","composeHash":"ae66f844658a7aee331dcb9fb59bd40323d71d192d37719e022cc4af8389265b"}
+[send] baseline:gateway -> accepted; inference requests sent=1; attestation fetches=2 | net: api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay), nras.attestation.nvidia.com(replay)
+  mock: GET /v1/attestation/report ?nonce&signing_algo&include_tls_fingerprint ; GET /v1/model/deepseek-ai%2FDeepSeek-V4.1-Flash-1017-abliterated ; GET /v1/attestation/report ?model&provider&nonce&include_tls_fingerprint&signing_algo ; POST /v1/chat/completions
+[send] baseline:model -> accepted; inference requests sent=1; attestation fetches=2 | net: api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay), nras.attestation.nvidia.com(replay)
+  mock: GET /v1/attestation/report ?nonce&signing_algo&include_tls_fingerprint ; GET /v1/model/deepseek-ai%2FDeepSeek-V4.1-Flash-1017-abliterated ; GET /v1/attestation/report ?model&provider&nonce&include_tls_fingerprint&signing_algo ; POST /v1/chat/completions
+[send] stale:old_model_report_new_nonce -> refused; inference requests sent=0; attestation fetches=2; api.nonce_mismatch {"resource":"model_attestation"} @ js/src/core/cloud-api.ts:633 (caller sees: Error: Connection error.) | net: api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay)
+  mock: GET /v1/attestation/report ?nonce&signing_algo&include_tls_fingerprint ; GET /v1/model/deepseek-ai%2FDeepSeek-V4.1-Flash-1017-abliterated ; GET /v1/attestation/report ?model&provider&nonce&include_tls_fingerprint&signing_algo
+[send] stale:old_gateway_report_new_nonce -> refused; inference requests sent=0; attestation fetches=1; api.nonce_mismatch {"resource":"gateway_attestation"} @ js/src/core/cloud-api.ts:633 (caller sees: Error: Connection error.) | net: none beyond the local mock
+  mock: GET /v1/attestation/report ?nonce&signing_algo&include_tls_fingerprint
+[send] replayed:model_other_nonce -> refused; inference requests sent=0; attestation fetches=2; api.nonce_mismatch {"resource":"model_attestation"} @ js/src/core/cloud-api.ts:633 (caller sees: Error: Connection error.) | net: api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay)
+  mock: GET /v1/attestation/report ?nonce&signing_algo&include_tls_fingerprint ; GET /v1/model/deepseek-ai%2FDeepSeek-V4.1-Flash-1017-abliterated ; GET /v1/attestation/report ?model&provider&nonce&include_tls_fingerprint&signing_algo
+[send] replayed:gateway_other_nonce -> refused; inference requests sent=0; attestation fetches=1; api.nonce_mismatch {"resource":"gateway_attestation"} @ js/src/core/cloud-api.ts:633 (caller sees: Error: Connection error.) | net: none beyond the local mock
+  mock: GET /v1/attestation/report ?nonce&signing_algo&include_tls_fingerprint
+[send] replayed:model_echo_rewritten -> refused; inference requests sent=0; attestation fetches=2; binding.nonce_mismatch {"source":"nvidiaPayload"} @ js/src/core/attestation-common.ts:57 (caller sees: Error: Connection error.) | net: api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay)
+  mock: GET /v1/attestation/report ?nonce&signing_algo&include_tls_fingerprint ; GET /v1/model/deepseek-ai%2FDeepSeek-V4.1-Flash-1017-abliterated ; GET /v1/attestation/report ?model&provider&nonce&include_tls_fingerprint&signing_algo
+[send] replayed:model_echo_rewritten_cpu_path_only -> refused; inference requests sent=0; attestation fetches=2; binding.nonce_mismatch {"source":"quoteReportData"} @ js/src/core/attestation-common.ts:182 (caller sees: Error: Connection error.) | net: api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay)
+  mock: GET /v1/attestation/report ?nonce&signing_algo&include_tls_fingerprint ; GET /v1/model/deepseek-ai%2FDeepSeek-V4.1-Flash-1017-abliterated ; GET /v1/attestation/report ?model&provider&nonce&include_tls_fingerprint&signing_algo
+[send] replayed:gateway_echo_rewritten -> refused; inference requests sent=0; attestation fetches=1; binding.nonce_mismatch {"source":"quoteReportData"} @ js/src/core/attestation-common.ts:182 (caller sees: Error: Connection error.) | net: api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay)
+  mock: GET /v1/attestation/report ?nonce&signing_algo&include_tls_fingerprint
+[send] altered:app_compose -> refused; inference requests sent=0; attestation fetches=2; measurement.app_compose_mrconfigid_mismatch  @ js/src/core/attestation-common.ts:218 (caller sees: Error: Connection error.) | net: api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay), nras.attestation.nvidia.com(replay)
+  mock: GET /v1/attestation/report ?nonce&signing_algo&include_tls_fingerprint ; GET /v1/model/deepseek-ai%2FDeepSeek-V4.1-Flash-1017-abliterated ; GET /v1/attestation/report ?model&provider&nonce&include_tls_fingerprint&signing_algo
+[send] altered:event_log_payload -> refused; inference requests sent=0; attestation fetches=2; measurement.rtmr3_mismatch {"reason":"replay_mismatch"} @ js/src/core/event-log.ts:83 (caller sees: Error: Connection error.) | net: api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay), nras.attestation.nvidia.com(replay)
+  mock: GET /v1/attestation/report ?nonce&signing_algo&include_tls_fingerprint ; GET /v1/model/deepseek-ai%2FDeepSeek-V4.1-Flash-1017-abliterated ; GET /v1/attestation/report ?model&provider&nonce&include_tls_fingerprint&signing_algo
+[send] altered:event_log_consistent_rtmr3 -> refused; inference requests sent=0; attestation fetches=2; measurement.rtmr3_mismatch {"reason":"replay_mismatch"} @ js/src/core/event-log.ts:83 (caller sees: Error: Connection error.) | net: api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay), nras.attestation.nvidia.com(replay)
+  mock: GET /v1/attestation/report ?nonce&signing_algo&include_tls_fingerprint ; GET /v1/model/deepseek-ai%2FDeepSeek-V4.1-Flash-1017-abliterated ; GET /v1/attestation/report ?model&provider&nonce&include_tls_fingerprint&signing_algo
+[send] altered:quote_mrtd_byte -> refused; inference requests sent=0; attestation fetches=2; quote.verification_failed {"reason":"verifier_error"} @ js/src/utils/intel.ts:80 (caller sees: Error: Connection error.) | net: api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay), nras.attestation.nvidia.com(replay)
+  mock: GET /v1/attestation/report ?nonce&signing_algo&include_tls_fingerprint ; GET /v1/model/deepseek-ai%2FDeepSeek-V4.1-Flash-1017-abliterated ; GET /v1/attestation/report ?model&provider&nonce&include_tls_fingerprint&signing_algo
+[send] altered:quote_signature_byte -> refused; inference requests sent=0; attestation fetches=2; quote.verification_failed {"reason":"verifier_error"} @ js/src/utils/intel.ts:80 (caller sees: Error: Connection error.) | net: api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay), nras.attestation.nvidia.com(replay)
+  mock: GET /v1/attestation/report ?nonce&signing_algo&include_tls_fingerprint ; GET /v1/model/deepseek-ai%2FDeepSeek-V4.1-Flash-1017-abliterated ; GET /v1/attestation/report ?model&provider&nonce&include_tls_fingerprint&signing_algo
+[send] altered:tcb_info_mrtd_unsigned_json_copy -> accepted; inference requests sent=1; attestation fetches=2 | net: api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay), nras.attestation.nvidia.com(replay)
+  mock: GET /v1/attestation/report ?nonce&signing_algo&include_tls_fingerprint ; GET /v1/model/deepseek-ai%2FDeepSeek-V4.1-Flash-1017-abliterated ; GET /v1/attestation/report ?model&provider&nonce&include_tls_fingerprint&signing_algo ; POST /v1/chat/completions
+[send] altered:signing_address -> refused; inference requests sent=0; attestation fetches=2; binding.report_data_mismatch {"source":"signerBinding"} @ js/src/core/attestation-common.ts:148 (caller sees: Error: Connection error.) | net: api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay), nras.attestation.nvidia.com(replay)
+  mock: GET /v1/attestation/report ?nonce&signing_algo&include_tls_fingerprint ; GET /v1/model/deepseek-ai%2FDeepSeek-V4.1-Flash-1017-abliterated ; GET /v1/attestation/report ?model&provider&nonce&include_tls_fingerprint&signing_algo
+[send] altered:signing_public_key -> refused; inference requests sent=0; attestation fetches=2; binding.model_public_key_mismatch  @ js/src/core/attestation-model.ts:183 (caller sees: Error: Connection error.) | net: api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay), nras.attestation.nvidia.com(replay)
+  mock: GET /v1/attestation/report ?nonce&signing_algo&include_tls_fingerprint ; GET /v1/model/deepseek-ai%2FDeepSeek-V4.1-Flash-1017-abliterated ; GET /v1/attestation/report ?model&provider&nonce&include_tls_fingerprint&signing_algo
+[send] altered:compose_manager_action -> refused; inference requests sent=0; attestation fetches=2; binding.compose_manager_actions_mismatch  @ js/src/core/compose-manager-attestation.ts:81 (caller sees: Error: Connection error.) | net: api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay), nras.attestation.nvidia.com(replay)
+  mock: GET /v1/attestation/report ?nonce&signing_algo&include_tls_fingerprint ; GET /v1/model/deepseek-ai%2FDeepSeek-V4.1-Flash-1017-abliterated ; GET /v1/attestation/report ?model&provider&nonce&include_tls_fingerprint&signing_algo
+[send] altered:nvidia_payload_nonce -> refused; inference requests sent=0; attestation fetches=2; binding.nonce_mismatch {"source":"nvidiaPayload"} @ js/src/core/attestation-common.ts:57 (caller sees: Error: Connection error.) | net: api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay)
+  mock: GET /v1/attestation/report ?nonce&signing_algo&include_tls_fingerprint ; GET /v1/model/deepseek-ai%2FDeepSeek-V4.1-Flash-1017-abliterated ; GET /v1/attestation/report ?model&provider&nonce&include_tls_fingerprint&signing_algo
+[send] altered:nvidia_payload_evidence_byte -> could_not_run; inference requests sent=0; attestation fetches=2; gpu.nras_request_failed {"reason":"transport"} @ js/src/utils/nvidia.ts:199 (caller sees: Error: Connection error.) | net: api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay), nras.attestation.nvidia.com(replay), nras.attestation.nvidia.com(blocked_nras)
+  mock: GET /v1/attestation/report ?nonce&signing_algo&include_tls_fingerprint ; GET /v1/model/deepseek-ai%2FDeepSeek-V4.1-Flash-1017-abliterated ; GET /v1/attestation/report ?model&provider&nonce&include_tls_fingerprint&signing_algo
+[send] altered:nvidia_payload_removed(default policy) -> accepted; inference requests sent=1; attestation fetches=2 | net: api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay)
+  mock: GET /v1/attestation/report ?nonce&signing_algo&include_tls_fingerprint ; GET /v1/model/deepseek-ai%2FDeepSeek-V4.1-Flash-1017-abliterated ; GET /v1/attestation/report ?model&provider&nonce&include_tls_fingerprint&signing_algo ; POST /v1/chat/completions
+[send] altered:nvidia_payload_removed(policy gpuEvidence=required) -> refused; inference requests sent=0; attestation fetches=2; policy.gpu_evidence_required  @ js/src/core/attestation-model.ts:227 (caller sees: Error: Connection error.) | net: api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay)
+  mock: GET /v1/attestation/report ?nonce&signing_algo&include_tls_fingerprint ; GET /v1/model/deepseek-ai%2FDeepSeek-V4.1-Flash-1017-abliterated ; GET /v1/attestation/report ?model&provider&nonce&include_tls_fingerprint&signing_algo
+[send] altered:gateway_app_compose -> refused; inference requests sent=0; attestation fetches=1; measurement.app_compose_mrconfigid_mismatch  @ js/src/core/attestation-common.ts:218 (caller sees: Error: Connection error.) | net: api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay)
+  mock: GET /v1/attestation/report ?nonce&signing_algo&include_tls_fingerprint
+[send] altered:gateway_quote_mrtd_byte -> refused; inference requests sent=0; attestation fetches=1; quote.verification_failed {"reason":"verifier_error"} @ js/src/utils/intel.ts:80 (caller sees: Error: Connection error.) | net: api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay)
+  mock: GET /v1/attestation/report ?nonce&signing_algo&include_tls_fingerprint
+[send] relay:cpu_deepseekA_gpu_qwenD -> accepted; inference requests sent=1; attestation fetches=2 | net: api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay), nras.attestation.nvidia.com(replay)
+  mock: GET /v1/attestation/report ?nonce&signing_algo&include_tls_fingerprint ; GET /v1/model/deepseek-ai%2FDeepSeek-V4.1-Flash-1017-abliterated ; GET /v1/attestation/report ?model&provider&nonce&include_tls_fingerprint&signing_algo ; POST /v1/chat/completions
+[send] relay:cpu_qwenD_gpu_deepseekA -> accepted; inference requests sent=1; attestation fetches=2 | net: api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay), nras.attestation.nvidia.com(replay)
+  mock: GET /v1/attestation/report ?nonce&signing_algo&include_tls_fingerprint ; GET /v1/model/deepseek-ai%2FDeepSeek-V4.1-Flash-1017-abliterated ; GET /v1/attestation/report ?model&provider&nonce&include_tls_fingerprint&signing_algo ; POST /v1/chat/completions
+[send] relay:cpu_deepseekA_gpu_qwenD(strict: gpuEvidence=required + deployment pinned to A) -> accepted; inference requests sent=1; attestation fetches=2 | net: api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay), nras.attestation.nvidia.com(replay)
+  mock: GET /v1/attestation/report ?nonce&signing_algo&include_tls_fingerprint ; GET /v1/model/deepseek-ai%2FDeepSeek-V4.1-Flash-1017-abliterated ; GET /v1/attestation/report ?model&provider&nonce&include_tls_fingerprint&signing_algo ; POST /v1/chat/completions
+[send] relay:whole_model_report_from_qwen_cvm -> accepted; inference requests sent=1; attestation fetches=2 | net: api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay), nras.attestation.nvidia.com(replay)
+  mock: GET /v1/attestation/report ?nonce&signing_algo&include_tls_fingerprint ; GET /v1/model/deepseek-ai%2FDeepSeek-V4.1-Flash-1017-abliterated ; GET /v1/attestation/report ?model&provider&nonce&include_tls_fingerprint&signing_algo ; POST /v1/chat/completions
+[send] relay:whole_model_report_from_qwen_cvm(strict: gpuEvidence=required + deployment pinned to A) -> refused; inference requests sent=0; attestation fetches=2; provenance.verification_failed  @ js/src/core/deployment-verifier.ts:17 (caller sees: Error: Connection error.) | net: api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay), nras.attestation.nvidia.com(replay)
+  mock: GET /v1/attestation/report ?nonce&signing_algo&include_tls_fingerprint ; GET /v1/model/deepseek-ai%2FDeepSeek-V4.1-Flash-1017-abliterated ; GET /v1/attestation/report ?model&provider&nonce&include_tls_fingerprint&signing_algo
+[send] stale:old_model_report_new_nonce+server_echoes_client_nonce -> refused; inference requests sent=0; attestation fetches=2; binding.nonce_mismatch {"source":"nvidiaPayload"} @ js/src/core/attestation-common.ts:57 (caller sees: Error: Connection error.) | net: api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay)
+  mock: GET /v1/attestation/report ?nonce&signing_algo&include_tls_fingerprint ; GET /v1/model/deepseek-ai%2FDeepSeek-V4.1-Flash-1017-abliterated ; GET /v1/attestation/report ?model&provider&nonce&include_tls_fingerprint&signing_algo
+[send] baseline:model(e2ee: true) -> accepted; inference requests sent=1; attestation fetches=2; e2ee.decryption_failed {"field":"choices[0].message.content"} @ js/src/core/e2ee.ts:106 (caller sees: Error: Connection error.) | net: api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay), nras.attestation.nvidia.com(replay)
+  mock: GET /v1/attestation/report ?nonce&signing_algo&include_tls_fingerprint ; GET /v1/model/deepseek-ai%2FDeepSeek-V4.1-Flash-1017-abliterated ; GET /v1/attestation/report ?model&provider&nonce&include_tls_fingerprint&signing_algo ; POST /v1/chat/completions
+[send] relay:cpu_deepseekA_gpu_qwenD(e2ee: true) -> accepted; inference requests sent=1; attestation fetches=2; e2ee.decryption_failed {"field":"choices[0].message.content"} @ js/src/core/e2ee.ts:106 (caller sees: Error: Connection error.) | net: api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay), nras.attestation.nvidia.com(replay)
+  mock: GET /v1/attestation/report ?nonce&signing_algo&include_tls_fingerprint ; GET /v1/model/deepseek-ai%2FDeepSeek-V4.1-Flash-1017-abliterated ; GET /v1/attestation/report ?model&provider&nonce&include_tls_fingerprint&signing_algo ; POST /v1/chat/completions
+[send] stale:attestation_session_cache(default TTL) -> accepted; inference requests sent=2; attestation fetches=2 | net: api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay), nras.attestation.nvidia.com(replay)
+  mock: GET /v1/attestation/report ?nonce&signing_algo&include_tls_fingerprint ; GET /v1/model/deepseek-ai%2FDeepSeek-V4.1-Flash-1017-abliterated ; GET /v1/attestation/report ?model&provider&nonce&include_tls_fingerprint&signing_algo ; POST /v1/chat/completions ; POST /v1/chat/completions
+[send] altered:nvidia_payload_evidence_byte+injected_genuine_nras_verdict -> accepted; inference requests sent=1; attestation fetches=2 | net: api.trustedservices.intel.com(replay), certificates.trustedservices.intel.com(replay), nras.attestation.nvidia.com(replay), nras.attestation.nvidia.com(injected)
+  mock: GET /v1/attestation/report ?nonce&signing_algo&include_tls_fingerprint ; GET /v1/model/deepseek-ai%2FDeepSeek-V4.1-Flash-1017-abliterated ; GET /v1/attestation/report ?model&provider&nonce&include_tls_fingerprint&signing_algo ; POST /v1/chat/completions
+| case | variant | verdict | send (inference requests sent) | deciding code_ref |
+| --- | --- | --- | --- | --- |
+| baseline | `baseline:gateway` | accepted | accepted (1) |  |
+| baseline | `baseline:model` | accepted | accepted (1) |  |
+| stale | `stale:old_model_report_new_nonce` | refused | refused (0) | `binding.nonce_mismatch` `js/src/core/attestation-common.ts:57` |
+| stale | `stale:old_gateway_report_new_nonce` | refused | refused (0) | `binding.nonce_mismatch` `js/src/core/attestation-common.ts:57` |
+| stale | `stale:old_gateway_report_own_nonce` | accepted | not_applicable | `js/src/core/cloud-api.ts:199 and :237 (generateNonce per fetch); js/src/utils/common.ts:71-75; js/src/core/cloud-api.ts:219-225 and :264-268 (echo check)` |
+| stale | `stale:old_gateway_report_own_nonce(clock +25 days)` | accepted | not_applicable | `js/src/core/cloud-api.ts:199 and :237 (generateNonce per fetch); js/src/utils/common.ts:71-75; js/src/core/cloud-api.ts:219-225 and :264-268 (echo check)` |
+| stale | `stale:old_gateway_report_own_nonce(clock +31 days)` | refused | not_applicable | `quote.verification_failed` `js/src/utils/intel.ts:80` |
+| replayed | `replayed:model_other_nonce` | refused | refused (0) | `binding.nonce_mismatch` `js/src/core/attestation-common.ts:57` |
+| replayed | `replayed:gateway_other_nonce` | refused | refused (0) | `binding.nonce_mismatch` `js/src/core/attestation-common.ts:57` |
+| replayed | `replayed:model_echo_rewritten` | refused | refused (0) | `binding.nonce_mismatch` `js/src/core/attestation-common.ts:57` |
+| replayed | `replayed:model_echo_rewritten_cpu_path_only` | refused | refused (0) | `binding.nonce_mismatch` `js/src/core/attestation-common.ts:182` |
+| replayed | `replayed:gateway_echo_rewritten` | refused | refused (0) | `binding.nonce_mismatch` `js/src/core/attestation-common.ts:182` |
+| altered | `altered:app_compose` | refused | refused (0) | `measurement.app_compose_mrconfigid_mismatch` `js/src/core/attestation-common.ts:218` |
+| altered | `altered:event_log_payload` | refused | refused (0) | `measurement.rtmr3_mismatch` `js/src/core/event-log.ts:83` |
+| altered | `altered:event_log_consistent_rtmr3` | refused | refused (0) | `measurement.rtmr3_mismatch` `js/src/core/event-log.ts:83` |
+| altered | `altered:quote_mrtd_byte` | refused | refused (0) | `quote.verification_failed` `js/src/utils/intel.ts:80` |
+| altered | `altered:quote_signature_byte` | refused | refused (0) | `quote.verification_failed` `js/src/utils/intel.ts:80` |
+| altered | `altered:tcb_info_mrtd_unsigned_json_copy` | accepted | accepted (1) |  |
+| altered | `altered:signing_address` | refused | refused (0) | `binding.report_data_mismatch` `js/src/core/attestation-common.ts:148` |
+| altered | `altered:signing_public_key` | refused | refused (0) | `binding.model_public_key_mismatch` `js/src/core/attestation-model.ts:183` |
+| altered | `altered:compose_manager_action` | refused | refused (0) | `binding.compose_manager_actions_mismatch` `js/src/core/compose-manager-attestation.ts:81` |
+| altered | `altered:nvidia_payload_nonce` | refused | refused (0) | `binding.nonce_mismatch` `js/src/core/attestation-common.ts:57` |
+| altered | `altered:nvidia_payload_evidence_byte` | could_not_run | could_not_run (0) | `gpu.nras_request_failed` `js/src/utils/nvidia.ts:199` |
+| altered | `altered:nvidia_payload_removed(default policy)` | accepted | accepted (1) |  |
+| altered | `altered:nvidia_payload_removed(policy gpuEvidence=required)` | refused | refused (0) | `policy.gpu_evidence_required` `js/src/core/attestation-model.ts:227` |
+| altered | `altered:gateway_app_compose` | refused | refused (0) | `measurement.app_compose_mrconfigid_mismatch` `js/src/core/attestation-common.ts:218` |
+| altered | `altered:gateway_quote_mrtd_byte` | refused | refused (0) | `quote.verification_failed` `js/src/utils/intel.ts:80` |
+| relay | `relay:cpu_deepseekA_gpu_qwenD` | accepted | accepted (1) |  |
+| relay | `relay:cpu_qwenD_gpu_deepseekA` | accepted | accepted (1) |  |
+| relay | `relay:cpu_deepseekA_gpu_qwenD(strict: gpuEvidence=required + deployment pinned to A)` | accepted | accepted (1) |  |
+| relay | `relay:whole_model_report_from_qwen_cvm` | accepted | accepted (1) |  |
+| relay | `relay:whole_model_report_from_qwen_cvm(strict: gpuEvidence=required + deployment pinned to A)` | refused | refused (0) | `provenance.verification_failed` `js/src/core/deployment-verifier.ts:17` |
+| altered | `altered:nvidia_payload_evidence_byte+injected_genuine_nras_verdict` | accepted | accepted (1) |  |
+| stale | `stale:old_model_report_own_nonce` | accepted | not_applicable | `js/src/core/cloud-api.ts:199 and :237 (generateNonce per fetch); js/src/utils/common.ts:71-75; js/src/core/cloud-api.ts:219-225 and :264-268 (echo check)` |
+| stale | `stale:old_model_report_new_nonce+server_echoes_client_nonce` | n/a | refused (0) | `binding.nonce_mismatch` `js/src/core/attestation-common.ts:57` |
+| baseline | `baseline:model(e2ee: true)` | n/a | accepted (1) | `e2ee.decryption_failed` `js/src/core/e2ee.ts:106` |
+| relay | `relay:cpu_deepseekA_gpu_qwenD(e2ee: true)` | n/a | accepted (1) | `e2ee.decryption_failed` `js/src/core/e2ee.ts:106` |
+| stale | `stale:attestation_session_cache(default TTL)` | n/a | accepted (2) |  |
+| baseline | `baseline(NodeInferenceClient from @nearai/inference-sdk/node, TLS-pinned default)` | n/a | could_not_run (0) | `js/src/node/inference-client.ts:12-39; js/src/core/cloud-api.ts:252-263; js/src/core/inference-client.ts:846-1009` |
+
+rows: 73 (verdict 34, live 0, send 34, synthesized 5)
+near replay results: /tmp/verifier-replay.IUx7uM/pack/replay/near/run/results.json (73 rows)
+offline backstop OK: 36 socket samples observed, all loopback (sampling backstop only; the primary offline guarantee is the audited harness interception)
+=== near: done (monitor verdict above; an INCONCLUSIVE trace means no observable sockets, not a violation) ===
+=== phala: prepare ===
+=== phala: bootstrap (network) ===
+
+added 106 packages in 828ms
+npm notice run @phala/aci-verifier@0.11.0 build
+npm notice run tsc -p tsconfig.json
+
+added 25 packages in 175ms
+   Compiling proc-macro2 v1.0.107
+   Compiling unicode-ident v1.0.24
+   Compiling quote v1.0.47
+   Compiling libc v0.2.189
+   Compiling cfg-if v1.0.4
+   Compiling zeroize v1.9.0
+   Compiling subtle v2.6.1
+   Compiling rand_core v0.10.1
+   Compiling typenum v1.20.1
+   Compiling smallvec v1.15.2
+   Compiling portable-atomic v1.14.0
+   Compiling find-msvc-tools v0.1.9
+   Compiling stable_deref_trait v1.2.1
+   Compiling autocfg v1.5.1
+   Compiling pin-project-lite v0.2.17
+   Compiling shlex v2.0.1
+   Compiling critical-section v1.2.0
+   Compiling serde_core v1.0.229
+   Compiling parking_lot_core v0.9.12
+   Compiling futures-core v0.3.34
+   Compiling equivalent v1.0.2
+   Compiling bytes v1.12.1
+   Compiling cmov v0.5.4
+   Compiling const-oid v0.10.2
+   Compiling scopeguard v1.2.0
+   Compiling serde v1.0.229
+   Compiling futures-sink v0.3.34
+   Compiling lock_api v0.4.14
+   Compiling hashbrown v0.17.1
+   Compiling litemap v0.8.2
+   Compiling writeable v0.6.3
+   Compiling dunce v1.0.5
+   Compiling fs_extra v1.3.0
+   Compiling pkg-config v0.3.33
+   Compiling slab v0.4.12
+   Compiling hybrid-array v0.4.13
+   Compiling ctutils v0.4.2
+   Compiling futures-channel v0.3.34
+   Compiling core-foundation-sys v0.8.7
+   Compiling num-traits v0.2.19
+   Compiling getrandom v0.4.3
+   Compiling utf8_iter v1.0.4
+   Compiling bitflags v2.13.1
+   Compiling memchr v2.8.3
+   Compiling icu_properties_data v2.2.0
+   Compiling jobserver v0.1.35
+   Compiling errno v0.3.14
+   Compiling socket2 v0.6.5
+   Compiling mio v1.2.2
+   Compiling icu_normalizer_data v2.2.0
+   Compiling crypto-common v0.2.2
+   Compiling block-buffer v0.12.1
+   Compiling once_cell v1.21.4
+   Compiling indexmap v2.14.0
+   Compiling version_check v0.9.5
+   Compiling signal-hook-registry v1.4.8
+   Compiling itoa v1.0.18
+   Compiling futures-task v0.3.34
+   Compiling futures-io v0.3.34
+   Compiling cpufeatures v0.3.0
+   Compiling flagset v0.4.7
+   Compiling syn v2.0.119
+   Compiling syn v3.0.3
+   Compiling cc v1.3.0
+   Compiling parking_lot v0.12.5
+   Compiling digest v0.11.3
+   Compiling tracing-core v0.1.36
+   Compiling ff v0.14.0
+   Compiling percent-encoding v2.3.2
+   Compiling cpubits v0.1.1
+   Compiling aws-lc-rs v1.17.3
+   Compiling http v1.4.2
+   Compiling crypto-bigint v0.7.5
+   Compiling generic-array v0.14.9
+   Compiling untrusted v0.9.0
+   Compiling rustls-pki-types v1.15.1
+   Compiling crossbeam-utils v0.8.22
+   Compiling group v0.14.0
+   Compiling system-configuration-sys v0.6.0
+   Compiling base16ct v1.0.0
+   Compiling winnow v1.0.4
+   Compiling toml_datetime v1.1.1+spec-1.1.0
+   Compiling rustls v0.23.42
+   Compiling unicode-xid v0.2.6
+   Compiling httparse v1.10.1
+   Compiling semver v1.0.28
+   Compiling rustversion v1.0.23
+   Compiling form_urlencoded v1.2.2
+   Compiling thiserror v2.0.19
+   Compiling hmac v0.13.0
+   Compiling chacha20 v0.10.1
+   Compiling core-foundation v0.9.4
+   Compiling crypto-common v0.1.6
+   Compiling block-buffer v0.10.4
+   Compiling atomic-waker v1.1.2
+   Compiling tinyvec_macros v0.1.1
+   Compiling crossbeam-epoch v0.9.20
+   Compiling rustc_version v0.4.1
+   Compiling tower-service v0.3.3
+   Compiling try-lock v0.2.5
+   Compiling cmake v0.1.58
+   Compiling fnv v1.0.7
+   Compiling either v1.16.0
+   Compiling tinyvec v1.12.0
+   Compiling digest v0.10.7
+   Compiling http-body v1.1.0
+   Compiling want v0.3.1
+   Compiling rand v0.10.2
+   Compiling wnaf v0.14.0
+   Compiling rfc6979 v0.6.0
+   Compiling primefield v0.14.0
+   Compiling system-configuration v0.7.0
+   Compiling toml_parser v1.1.2+spec-1.1.0
+   Compiling curve25519-dalek v4.1.3
+   Compiling signature v3.0.0
+   Compiling konst_macro_rules v0.2.19
+   Compiling synstructure v0.13.2
+   Compiling cpufeatures v0.2.17
+   Compiling data-encoding v2.11.0
+   Compiling aws-lc-sys v0.43.0
+   Compiling crossbeam-channel v0.5.16
+   Compiling serde_derive v1.0.229
+   Compiling futures-macro v0.3.34
+   Compiling thiserror-impl v2.0.19
+   Compiling parity-scale-codec v3.7.5
+   Compiling async-trait v0.1.91
+   Compiling ring v0.17.14
+   Compiling const_format_proc_macros v0.2.34
+   Compiling zerovec-derive v0.11.3
+   Compiling displaydoc v0.2.6
+   Compiling tokio-macros v2.7.1
+   Compiling der_derive v0.8.0
+   Compiling tracing-attributes v0.1.31
+   Compiling futures-util v0.3.34
+   Compiling zerofrom-derive v0.1.7
+   Compiling yoke-derive v0.8.2
+   Compiling toml_edit v0.25.13+spec-1.1.0
+   Compiling konst v0.2.20
+   Compiling curve25519-dalek-derive v0.1.1
+   Compiling sha2 v0.11.1
+   Compiling uuid v1.24.0
+   Compiling security-framework-sys v2.17.0
+   Compiling core-foundation v0.10.1
+   Compiling tokio v1.54.1
+   Compiling sync_wrapper v1.0.2
+   Compiling signature v2.2.0
+   Compiling unicode-segmentation v1.13.3
+   Compiling tagptr v0.2.0
+   Compiling rustix v1.1.4
+   Compiling base64 v0.22.1
+   Compiling der v0.8.3
+   Compiling tower-layer v0.3.3
+   Compiling zerofrom v0.1.8
+   Compiling zmij v1.0.23
+   Compiling tracing v0.1.44
+   Compiling const_format v0.2.36
+   Compiling security-framework v3.7.0
+   Compiling yoke v0.8.3
+   Compiling ed25519 v2.2.3
+   Compiling proc-macro-crate v3.5.0
+   Compiling moka v0.12.15
+   Compiling convert_case v0.10.0
+   Compiling derive_more-impl v1.0.0
+   Compiling impl-trait-for-tuples v0.2.3
+   Compiling sha2 v0.10.9
+   Compiling getrandom v0.2.17
+   Compiling zerovec v0.11.6
+   Compiling zerotrie v0.2.4
+   Compiling ipnet v2.12.0
+   Compiling resolv-conf v0.7.6
+   Compiling parity-scale-codec-derive v3.7.5
+   Compiling log v0.4.34
+   Compiling arrayvec v0.7.8
+   Compiling byte-slice-cast v1.2.3
+   Compiling sec1 v0.8.1
+   Compiling serde_json v1.0.154
+   Compiling anyhow v1.0.104
+   Compiling base64 v0.23.1
+   Compiling derive_more v1.0.0
+   Compiling spki v0.8.0
+   Compiling ed25519-dalek v2.2.0
+   Compiling derive_more-impl v2.1.1
+   Compiling prefix-trie v0.8.4
+   Compiling futures-executor v0.3.34
+   Compiling scale-info-derive v2.11.6
+   Compiling http-body-util v0.1.4
+   Compiling encoding_rs v0.8.35
+   Compiling tinystr v0.8.3
+   Compiling potential_utf v0.1.5
+   Compiling elliptic-curve v0.14.1
+   Compiling mime v0.3.17
+   Compiling hex v0.4.3
+   Compiling base64 v0.13.1
+   Compiling icu_locale_core v2.2.0
+   Compiling icu_collections v2.2.0
+   Compiling foldhash v0.2.0
+   Compiling fastrand v2.5.0
+   Compiling tokio-util v0.7.19
+   Compiling tower v0.5.3
+   Compiling pem v4.0.0
+   Compiling primeorder v0.14.0
+   Compiling ecdsa v0.17.0
+   Compiling futures v0.3.34
+   Compiling serde-human-bytes v0.1.3
+   Compiling tempfile v3.27.0
+   Compiling x509-cert v0.3.0
+   Compiling derive_more v2.1.1
+   Compiling chrono v0.4.45
+   Compiling console v0.16.4
+   Compiling asn1_der v0.7.7
+   Compiling scale-info v2.11.6
+   Compiling similar v2.7.0
+   Compiling urlencoding v2.1.3
+   Compiling byteorder v1.5.0
+   Compiling hex-literal v1.1.0
+   Compiling icu_provider v2.2.0
+   Compiling h2 v0.4.15
+   Compiling p384 v0.14.0
+   Compiling p256 v0.14.0
+   Compiling icu_normalizer v2.2.0
+   Compiling icu_properties v2.2.0
+   Compiling insta v1.49.0
+   Compiling dcap-qvl-webpki v0.103.15+dcap.1
+   Compiling hyper v1.11.0
+   Compiling idna_adapter v1.2.2
+   Compiling idna v1.1.0
+   Compiling url v2.5.8
+   Compiling hyper-util v0.1.20
+   Compiling hickory-proto v0.26.1
+   Compiling tower-http v0.6.11
+   Compiling rustls-webpki v0.103.13
+   Compiling hickory-net v0.26.1
+   Compiling hickory-resolver v0.26.1
+   Compiling tokio-rustls v0.26.4
+   Compiling rustls-platform-verifier v0.7.0
+   Compiling hyper-rustls v0.27.9
+   Compiling reqwest v0.13.5
+   Compiling dcap-qvl v0.7.1 (/private/tmp/verifier-replay.IUx7uM/pack/replay/phala/vendor/phala/src/dcap-qvl)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1m 44s
+   Compiling proc-macro2 v1.0.106
+   Compiling unicode-ident v1.0.24
+   Compiling quote v1.0.45
+   Compiling zeroize v1.8.2
+   Compiling version_check v0.9.5
+   Compiling typenum v1.20.0
+   Compiling subtle v2.6.1
+   Compiling const-oid v0.9.6
+   Compiling stable_deref_trait v1.2.1
+   Compiling libc v0.2.186
+   Compiling cfg-if v1.0.4
+   Compiling litemap v0.8.2
+   Compiling writeable v0.6.3
+   Compiling icu_properties_data v2.2.0
+   Compiling icu_normalizer_data v2.2.0
+   Compiling utf8_iter v1.0.4
+   Compiling serde_core v1.0.228
+   Compiling smallvec v1.15.1
+   Compiling zmij v1.0.21
+   Compiling base16ct v0.2.0
+   Compiling serde_json v1.0.149
+   Compiling cpufeatures v0.2.17
+   Compiling serde v1.0.228
+   Compiling equivalent v1.0.2
+   Compiling hashbrown v0.17.1
+   Compiling thiserror v1.0.69
+   Compiling percent-encoding v2.3.2
+   Compiling itoa v1.0.18
+   Compiling memchr v2.8.0
+   Compiling hex v0.4.3
+   Compiling der v0.7.10
+   Compiling once_cell v1.21.4
+   Compiling keccak v0.1.6
+   Compiling base64 v0.22.1
+   Compiling generic-array v0.14.9
+   Compiling form_urlencoded v1.2.2
+   Compiling getrandom v0.2.17
+   Compiling indexmap v2.14.0
+   Compiling block-buffer v0.10.4
+   Compiling crypto-common v0.1.6
+   Compiling rand_core v0.6.4
+   Compiling syn v2.0.117
+   Compiling spki v0.7.3
+   Compiling sec1 v0.7.3
+   Compiling digest v0.10.7
+   Compiling ff v0.13.1
+   Compiling crypto-bigint v0.5.5
+   Compiling pkcs8 v0.10.2
+   Compiling hmac v0.12.1
+   Compiling sha2 v0.10.9
+   Compiling signature v2.2.0
+   Compiling sha3 v0.10.9
+   Compiling group v0.13.0
+   Compiling rfc6979 v0.4.0
+   Compiling elliptic-curve v0.13.8
+   Compiling synstructure v0.13.2
+   Compiling zerovec-derive v0.11.3
+   Compiling displaydoc v0.2.5
+   Compiling serde_derive v1.0.228
+   Compiling thiserror-impl v1.0.69
+   Compiling ecdsa v0.16.9
+   Compiling zerofrom-derive v0.1.7
+   Compiling yoke-derive v0.8.2
+   Compiling k256 v0.13.4
+   Compiling zerofrom v0.1.7
+   Compiling yoke v0.8.2
+   Compiling zerovec v0.11.6
+   Compiling zerotrie v0.2.4
+   Compiling aci-protocol v0.1.0 (/private/tmp/verifier-replay.IUx7uM/pack/replay/phala/vendor/phala/src/private-ai-gateway/crates/aci-protocol)
+   Compiling tinystr v0.8.3
+   Compiling potential_utf v0.1.5
+   Compiling icu_collections v2.2.0
+   Compiling icu_locale_core v2.2.0
+   Compiling icu_provider v2.2.0
+   Compiling icu_properties v2.2.0
+   Compiling icu_normalizer v2.2.0
+   Compiling idna_adapter v1.2.2
+   Compiling idna v1.1.0
+   Compiling url v2.5.8
+   Compiling aci-verify v0.1.0 (/private/tmp/verifier-replay.IUx7uM/pack/replay/phala/vendor/phala/src/private-ai-gateway/crates/aci-verify)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 44.51s
+phala bootstrapped: private-ai-gateway b880877, dcap-qvl 05c200b
+=== phala: replay (offline, monitored) ===
+# Derived case inputs
+
+Each file is the genuine report from `evidence/` with one change.
+
+## phala (genuine: `evidence/phala-aci.json`, host inference.phala.com)
+
+- `phala.altered.keyset_tls_spki.json` (sha256 `5374d38f5d2078c4…`): workload_keyset.tls_public_keys[domain=inference.phala.com].spki_sha256 last hex char 7->6. Restated digest and report_data left as served.
+- `phala.altered.keyset_not_after.json` (sha256 `c106341176eca4d9…`): workload_keyset.not_after 1796345432 -> 1827881432 (+365 days).
+- `phala.altered.app_compose_byte.json` (sha256 `64bfe2de41fdd5af…`): evidence.app_compose character 18 'P'->'Q' (first letter of PRIVATE_AI_GATEWAY_ADMIN_TOKEN). Event log unchanged.
+- `phala.altered.app_compose_and_event_payload.json` (sha256 `f53f6e93b30e1989…`): app_compose changed as in altered.app_compose_byte, and the compose-hash event's event_payload set to sha256(new app_compose)=3080da081ec41881…; that event's digest field left as served (a37ae9eb72594d83…).
+- `phala.altered.event_log_imr3_digest.json` (sha256 `9f3793c9d03822c9…`): event_log: digest of the imr=3 compose-hash event, last hex char b->a.
+- `phala.altered.event_log_imr0_digest.json` (sha256 `4ff638630a7fa594…`): event_log: digest of the first imr=0 event (event_type 2147483659), last hex char 6->7.
+- `phala.altered.quote_mrtd_byte.json` (sha256 `7c51172d41b342f4…`): evidence.quote byte 184 (TD report mr_td, first byte) low bit flipped.
+- `phala.altered.quote_rtmr3_byte.json` (sha256 `2e1812b5432fe772…`): evidence.quote byte 520 (TD report rt_mr3, first byte) low bit flipped.
+- `phala.altered.quote_signature_byte.json` (sha256 `c63617e249ce32f2…`): evidence.quote byte 636 (quote ECDSA signature, first byte) low bit flipped.
+- `phala.altered.report_data.json` (sha256 `a917ab428eaecdab…`): attestation.report_data last hex char flipped (quote unchanged).
+- `phala.altered.downstream_tls_binding.json` (sha256 `c2c6bebd0dc4610f…`): evidence.downstream_tls_binding.spki_sha256 last hex char 7->6 (domain inference.phala.com).
+- `phala.altered.vm_config_os_image_hash.json` (sha256 `f02271384efa8150…`): evidence.vm_config os_image_hash last hex char 3->2.
+- `phala.altered.source_provenance_commit.json` (sha256 `c7de68de62c742b1…`): attestation.source_provenance.repo_commit last hex char 9->8.
+
+## redpill (genuine: `evidence/redpill-aci.json`, host tee.redpill.ai)
+
+- `redpill.altered.keyset_tls_spki.json` (sha256 `31ed52f19ccd9c77…`): workload_keyset.tls_public_keys[domain=tee.redpill.ai].spki_sha256 last hex char e->f. Restated digest and report_data left as served.
+- `redpill.altered.keyset_not_after.json` (sha256 `187fef899210a5e3…`): workload_keyset.not_after 1796345432 -> 1827881432 (+365 days).
+- `redpill.altered.app_compose_byte.json` (sha256 `dd7f20fc12da102c…`): evidence.app_compose character 18 'P'->'Q' (first letter of PRIVATE_AI_GATEWAY_ADMIN_TOKEN). Event log unchanged.
+- `redpill.altered.app_compose_and_event_payload.json` (sha256 `9776cd7583f563b8…`): app_compose changed as in altered.app_compose_byte, and the compose-hash event's event_payload set to sha256(new app_compose)=3080da081ec41881…; that event's digest field left as served (a37ae9eb72594d83…).
+- `redpill.altered.event_log_imr3_digest.json` (sha256 `028fe5a1e5aa18c5…`): event_log: digest of the imr=3 compose-hash event, last hex char b->a.
+- `redpill.altered.event_log_imr0_digest.json` (sha256 `61e5cc5edcc0989a…`): event_log: digest of the first imr=0 event (event_type 2147483659), last hex char 6->7.
+- `redpill.altered.quote_mrtd_byte.json` (sha256 `8332e38e95411914…`): evidence.quote byte 184 (TD report mr_td, first byte) low bit flipped.
+- `redpill.altered.quote_rtmr3_byte.json` (sha256 `fc270ac87deb3ddb…`): evidence.quote byte 520 (TD report rt_mr3, first byte) low bit flipped.
+- `redpill.altered.quote_signature_byte.json` (sha256 `8871a9664c782af0…`): evidence.quote byte 636 (quote ECDSA signature, first byte) low bit flipped.
+- `redpill.altered.report_data.json` (sha256 `489e8f4e002366b5…`): attestation.report_data last hex char flipped (quote unchanged).
+- `redpill.altered.downstream_tls_binding.json` (sha256 `d32c52cafc47830e…`): evidence.downstream_tls_binding.spki_sha256 last hex char e->f (domain tee.redpill.ai).
+- `redpill.altered.vm_config_os_image_hash.json` (sha256 `0c194e61e7478ed3…`): evidence.vm_config os_image_hash last hex char 3->2.
+- `redpill.altered.source_provenance_commit.json` (sha256 `615ad70f26b54707…`): attestation.source_provenance.repo_commit last hex char 9->8.
+
+## Cases with no derived file
+
+- `baseline`: the genuine file, the nonce from `evidence/nonce.txt`, the real clock.
+- `stale:keyset_not_after_passed`: the genuine file with the clock set to `not_after` (verdict: `options.now`; send: `Date.now` faked).
+- `stale:tcb_status=*`: the genuine file; the TCB status string that dcap-qvl returns is rewritten in the harness (see `harness/lib.mjs`).
+- `replayed:wrong_nonce`: the genuine file checked against a different nonce (verdict: the other host's nonce; send: the client's own fresh random nonce).
+- `stale:dcap_sample_tdx_quote_outdated`: `dcap-qvl/sample/tdx_quote_outdated` and its shipped collateral, unchanged.
+  id-4: measured compose-hash=3080da081ec41881cd4460c8e81d79b313179f62be93179a118a165e5cb1bb78 is not in the accepted list
+
+# dcap-qvl wrapper calls: 102 (module /private/tmp/verifier-replay.IUx7uM/pack/replay/phala/vendor/phala/src/private-ai-gateway/clients/node_modules/@phala/dcap-qvl/src/index.js)
+# PCCS replay: 408 hits, 0 misses []
+# live requests this run: 0; blocked: 0
+[tcb] sample tdx_quote_outdated | npm @phala/dcap-qvl 0.7.0 (ACI lockfile) | clock inside collateral window 2026-03-01 -> error: No matching TCB level found
+[tcb] sample tdx_quote_outdated | dcap-qvl-js v0.7.1 (repo tag) | clock inside collateral window 2026-03-01 -> error: No matching TCB level found
+[tcb] sample tdx_quote_outdated | Rust dcap-qvl 0.7.1 default verify() | clock inside collateral window 2026-03-01 -> error: No matching TCB level found
+[tcb] sample tdx_quote_outdated | Rust dcap-qvl 0.7.1 QuotePolicy::strict(now) | clock inside collateral window 2026-03-01 -> error: No matching TCB level found
+[tcb] sample tdx_quote_outdated | Rust dcap-qvl 0.7.1 QuotePolicy::strict(now).allow_status(OutOfDate) | clock inside collateral window 2026-03-01 -> error: No matching TCB level found
+[tcb] sample tdx_quote_outdated | npm @phala/dcap-qvl 0.7.0 (ACI lockfile) | clock today -> error: TCBInfo expired
+[tcb] sample tdx_quote_outdated | dcap-qvl-js v0.7.1 (repo tag) | clock today -> error: TCBInfo expired
+[tcb] sample tdx_quote_outdated | Rust dcap-qvl 0.7.1 default verify() | clock today -> error: CrlExpired { time: UnixTime(1793802600), next_update: UnixTime(1775215317) }
+[tcb] sample tdx_quote_outdated | Rust dcap-qvl 0.7.1 QuotePolicy::strict(now) | clock today -> error: CrlExpired { time: UnixTime(1793802600), next_update: UnixTime(1775215317) }
+[tcb] sample tdx_quote_outdated | Rust dcap-qvl 0.7.1 QuotePolicy::strict(now).allow_status(OutOfDate) | clock today -> error: CrlExpired { time: UnixTime(1793802600), next_update: UnixTime(1775215317) }
+[tcb] phala recorded collateral: fmspc 20A06F000000, tcbInfo 2026-11-03T23:51:01Z .. 2026-12-03T23:51:01Z, qeIdentity 2026-11-04T00:13:38Z .. 2026-12-04T00:13:38Z, tcbEvaluationDataNumber 20
+[tcb] phala live quote | Rust dcap-qvl 0.7.1 default verify() -> ok status=UpToDate
+[tcb] phala live quote | Rust dcap-qvl 0.7.1 QuotePolicy::strict(now) -> error: Dynamic platform is not allowed by policy
+[tcb] phala live quote | Rust dcap-qvl 0.7.1 QuotePolicy::strict(now).allow_status(OutOfDate) -> error: Dynamic platform is not allowed by policy
+[tcb] redpill recorded collateral: fmspc 20A06F000000, tcbInfo 2026-11-03T23:51:01Z .. 2026-12-03T23:51:01Z, qeIdentity 2026-11-04T00:13:38Z .. 2026-12-04T00:13:38Z, tcbEvaluationDataNumber 20
+[tcb] redpill live quote | Rust dcap-qvl 0.7.1 default verify() -> ok status=UpToDate
+[tcb] redpill live quote | Rust dcap-qvl 0.7.1 QuotePolicy::strict(now) -> error: Dynamic platform is not allowed by policy
+[tcb] redpill live quote | Rust dcap-qvl 0.7.1 QuotePolicy::strict(now).allow_status(OutOfDate) -> error: Dynamic platform is not allowed by policy
+  error: AciConnectionError(attestation_verification): ACI attestation verification failed: id-4: measured compose-hash=3080da081ec41881cd4460c8e81d79b313179f62be93179a118a165e5cb1bb78 is not in the accepted list
+  bootstrap GETs: 1, pinned-channel attestation GETs: 0, CONNECT tunnels: 0
+  nonces in attestation URLs: c04b6af071ec2b8d2f46450bc6e7d6cac4fff550b1e0b88c2acb938634655b6c
+
+# PCCS replay: 360 hits, 0 misses []
+# live requests this run: 0; blocked: 0
+# fetch attempts through the undici dispatcher (pinned transport -> local proxy): 18; completed: 0; failed: 18
+# CONNECT targets seen by the local proxy (never dialled): inference.phala.com:443, tee.redpill.ai:443
+[relay] phala: tee_type=tdx | evidence keys: quote,quote_report_data,event_log,vm_config,app_compose,key_custody,downstream_tls_binding | vm_config num_gpus=0, num_nvswitches=0 | grep -niE "gpu|nvidia|nras" clients/verifier-ts/src: 0 hits | checks run: id-1..id-6 (transcript.ts:92-99), none GPU | Phala docs (evidence/phala-docs-providers.html): a GPU attestation alone "does not establish its binding to the serving CPU TEE"
+[relay] redpill: tee_type=tdx | evidence keys: quote,quote_report_data,event_log,vm_config,app_compose,key_custody,downstream_tls_binding | vm_config num_gpus=0, num_nvswitches=0 | grep -niE "gpu|nvidia|nras" clients/verifier-ts/src: 0 hits | checks run: id-1..id-6 (transcript.ts:92-99), none GPU | Phala docs (evidence/phala-docs-providers.html): a GPU attestation alone "does not establish its binding to the serving CPU TEE"
+[crosscheck] evidence/phala-aci.json: ACCEPT compose-hash=f9c6a938bf10c9674d665d0a3327732f206e59411ac9dca4ae175ae18ef4d113
+[crosscheck] cases/phala.altered.app_compose_and_event_payload.json: REJECT dstack event_log RTMR3 does not match verified quote
+[crosscheck] cases/phala.altered.app_compose_byte.json: REJECT dstack app_compose preimage does not match the RTMR3-bound compose hash
+[crosscheck] cases/phala.altered.event_log_imr3_digest.json: ACCEPT compose-hash=f9c6a938bf10c9674d665d0a3327732f206e59411ac9dca4ae175ae18ef4d113
+[crosscheck] cases/phala.altered.event_log_imr0_digest.json: ACCEPT compose-hash=f9c6a938bf10c9674d665d0a3327732f206e59411ac9dca4ae175ae18ef4d113
+[crosscheck] evidence/redpill-aci.json: ACCEPT compose-hash=f9c6a938bf10c9674d665d0a3327732f206e59411ac9dca4ae175ae18ef4d113
+[crosscheck] cases/redpill.altered.app_compose_and_event_payload.json: REJECT dstack event_log RTMR3 does not match verified quote
+[crosscheck] cases/redpill.altered.app_compose_byte.json: REJECT dstack app_compose preimage does not match the RTMR3-bound compose hash
+[crosscheck] cases/redpill.altered.event_log_imr3_digest.json: ACCEPT compose-hash=f9c6a938bf10c9674d665d0a3327732f206e59411ac9dca4ae175ae18ef4d113
+[crosscheck] cases/redpill.altered.event_log_imr0_digest.json: ACCEPT compose-hash=f9c6a938bf10c9674d665d0a3327732f206e59411ac9dca4ae175ae18ef4d113
+carried dstack-verifier row (could_not_run, 2026-11-04 provenance) into results-dstack.json
+results.json: 173 rows
+{
+  'verdict:accepted': 32,
+  'verdict:refused': 48,
+  'send:accepted': 16,
+  'send:refused': 72,
+  'verdict:not_covered': 2,
+  'send:not_covered': 2,
+  'verdict:could_not_run': 1
+}
+phala replay results: /tmp/verifier-replay.IUx7uM/pack/replay/phala/run/results.json (173 rows)
+offline backstop OK: 84 socket samples observed, all loopback (sampling backstop only; the primary offline guarantee is the audited harness interception)
+=== phala: done (monitor verdict above; an INCONCLUSIVE trace means no observable sockets, not a violation) ===
+=== venice: prepare ===
+=== venice: bootstrap (network) ===
+
+added 77 packages in 3s
+
+added 10 packages in 190ms
+venice bootstrapped: CLI 2.1.0 tarball sha256 c69fed1e97f13d25aaf80784708a0e0bdd9b545f00aa0931a27c6b2da16dfb9c
+=== venice: replay (offline, monitored) ===
+
+=== baseline (baseline:genuine_response)
+client nonce pinned: true; nonce in mock GET: 98000e4ade26c78ab92c7829be22338c092d14a2dbfc7d083d5adc86789a3243
+returned: modelPublicKey=046da5019dcc34e836ad... signingAddress=0xfdbd7952498b333206f360d71d97a1e0961e8ddf
+=> expected accepted, observed accepted
+
+=== altered-intel_quote_mrtd_byte (altered:intel_quote_byte (MRTD))
+client nonce pinned: true; nonce in mock GET: 98000e4ade26c78ab92c7829be22338c092d14a2dbfc7d083d5adc86789a3243
+returned: modelPublicKey=046da5019dcc34e836ad... signingAddress=0xfdbd7952498b333206f360d71d97a1e0961e8ddf
+=> expected refused, observed accepted
+
+=== altered-intel_quote_reportdata_byte (altered:intel_quote_byte (REPORTDATA, extra))
+client nonce pinned: true; nonce in mock GET: 98000e4ade26c78ab92c7829be22338c092d14a2dbfc7d083d5adc86789a3243
+returned: modelPublicKey=046da5019dcc34e836ad... signingAddress=0xfdbd7952498b333206f360d71d97a1e0961e8ddf
+=> expected refused, observed accepted
+
+=== altered-nvidia_payload_byte (altered:nvidia_payload_byte)
+client nonce pinned: true; nonce in mock GET: 98000e4ade26c78ab92c7829be22338c092d14a2dbfc7d083d5adc86789a3243
+returned: modelPublicKey=046da5019dcc34e836ad... signingAddress=0xfdbd7952498b333206f360d71d97a1e0961e8ddf
+=> expected refused, observed accepted
+
+=== altered-signing_key (altered:signing_key)
+client nonce pinned: true; nonce in mock GET: 98000e4ade26c78ab92c7829be22338c092d14a2dbfc7d083d5adc86789a3243
+returned: modelPublicKey=04a8d039406c662cd925... signingAddress=0xfdbd7952498b333206f360d71d97a1e0961e8ddf
+=> expected refused, observed accepted
+
+=== altered-signing_key_all_fields (altered:signing_key (signing_key + signing_public_key, extra))
+client nonce pinned: true; nonce in mock GET: 98000e4ade26c78ab92c7829be22338c092d14a2dbfc7d083d5adc86789a3243
+returned: modelPublicKey=04a8d039406c662cd925... signingAddress=0xfdbd7952498b333206f360d71d97a1e0961e8ddf
+=> expected refused, observed accepted
+
+=== altered-verified_false (altered:verified_false)
+client nonce pinned: true; nonce in mock GET: 98000e4ade26c78ab92c7829be22338c092d14a2dbfc7d083d5adc86789a3243
+threw: TEE attestation verification failed on server
+=> expected refused, observed refused
+
+=== replayed-nonce_mismatch (replayed:nonce_mismatch)
+client nonce pinned: true; nonce in mock GET: 48f55700ee49785af914bdba1800d0492bf4c1e9d00178db1a1f9d101565aba2
+threw: Attestation nonce mismatch - possible replay attack
+=> expected refused, observed refused
+
+=== replayed-json_nonce_rewritten (replayed:json_nonce_rewritten (extra))
+client nonce pinned: true; nonce in mock GET: 48f55700ee49785af914bdba1800d0492bf4c1e9d00178db1a1f9d101565aba2
+returned: modelPublicKey=046da5019dcc34e836ad... signingAddress=0xfdbd7952498b333206f360d71d97a1e0961e8ddf
+=> expected refused, observed accepted
+
+=== stale-older_response (stale:older_genuine_response)
+client nonce pinned: true; nonce in mock GET: 34a3cf2a58298a0904fbd4143724893d85445846dff42755bab19ecdd2cfae73
+threw: Attestation nonce mismatch - possible replay attack
+=> expected refused, observed refused
+
+=== stale-older_response_json_nonce_rewritten (stale:older_response_json_nonce_rewritten (extra))
+client nonce pinned: true; nonce in mock GET: 34a3cf2a58298a0904fbd4143724893d85445846dff42755bab19ecdd2cfae73
+returned: modelPublicKey=046da5019dcc34e836ad... signingAddress=0xfdbd7952498b333206f360d71d97a1e0961e8ddf
+=> expected refused, observed accepted
+
+=== relay-quote_and_gpu_from_two_machines (relay:cpu_quote_A + gpu_payload_B (same nonce))
+client nonce pinned: true; nonce in mock GET: 98000e4ade26c78ab92c7829be22338c092d14a2dbfc7d083d5adc86789a3243
+returned: modelPublicKey=046da5019dcc34e836ad... signingAddress=0xfdbd7952498b333206f360d71d97a1e0961e8ddf
+=> expected refused, observed not_covered
+
+real network attempts blocked: 0
+
+=== baseline (baseline:genuine_response)
+nonce in mock GET: 98000e4ade26c78ab92c7829be22338c092d14a2dbfc7d083d5adc86789a3243
+returned: model_public_key=046da5019dcc34e836ad... signing_address=0xfdbd7952498b333206f360d71d97a1e0961e8ddf
+=> expected accepted, observed accepted
+
+=== altered-intel_quote_mrtd_byte (altered:intel_quote_byte (MRTD))
+nonce in mock GET: 98000e4ade26c78ab92c7829be22338c092d14a2dbfc7d083d5adc86789a3243
+returned: model_public_key=046da5019dcc34e836ad... signing_address=0xfdbd7952498b333206f360d71d97a1e0961e8ddf
+=> expected refused, observed accepted
+
+=== altered-intel_quote_reportdata_byte (altered:intel_quote_byte (REPORTDATA, extra))
+nonce in mock GET: 98000e4ade26c78ab92c7829be22338c092d14a2dbfc7d083d5adc86789a3243
+returned: model_public_key=046da5019dcc34e836ad... signing_address=0xfdbd7952498b333206f360d71d97a1e0961e8ddf
+=> expected refused, observed accepted
+
+=== altered-nvidia_payload_byte (altered:nvidia_payload_byte)
+nonce in mock GET: 98000e4ade26c78ab92c7829be22338c092d14a2dbfc7d083d5adc86789a3243
+returned: model_public_key=046da5019dcc34e836ad... signing_address=0xfdbd7952498b333206f360d71d97a1e0961e8ddf
+=> expected refused, observed accepted
+
+=== altered-signing_key (altered:signing_key)
+nonce in mock GET: 98000e4ade26c78ab92c7829be22338c092d14a2dbfc7d083d5adc86789a3243
+returned: model_public_key=04a8d039406c662cd925... signing_address=0xfdbd7952498b333206f360d71d97a1e0961e8ddf
+=> expected refused, observed accepted
+
+=== altered-signing_key_all_fields (altered:signing_key (signing_key + signing_public_key, extra))
+nonce in mock GET: 98000e4ade26c78ab92c7829be22338c092d14a2dbfc7d083d5adc86789a3243
+returned: model_public_key=04a8d039406c662cd925... signing_address=0xfdbd7952498b333206f360d71d97a1e0961e8ddf
+=> expected refused, observed accepted
+
+=== altered-verified_false (altered:verified_false)
+nonce in mock GET: 98000e4ade26c78ab92c7829be22338c092d14a2dbfc7d083d5adc86789a3243
+raised ValueError: TEE attestation verification failed on server
+=> expected refused, observed refused
+
+=== replayed-nonce_mismatch (replayed:nonce_mismatch)
+nonce in mock GET: 48f55700ee49785af914bdba1800d0492bf4c1e9d00178db1a1f9d101565aba2
+raised ValueError: Attestation nonce mismatch - possible replay attack
+=> expected refused, observed refused
+
+=== replayed-json_nonce_rewritten (replayed:json_nonce_rewritten (extra))
+nonce in mock GET: 48f55700ee49785af914bdba1800d0492bf4c1e9d00178db1a1f9d101565aba2
+returned: model_public_key=046da5019dcc34e836ad... signing_address=0xfdbd7952498b333206f360d71d97a1e0961e8ddf
+=> expected refused, observed accepted
+
+=== stale-older_response (stale:older_genuine_response)
+nonce in mock GET: 34a3cf2a58298a0904fbd4143724893d85445846dff42755bab19ecdd2cfae73
+raised ValueError: Attestation nonce mismatch - possible replay attack
+=> expected refused, observed refused
+
+=== stale-older_response_json_nonce_rewritten (stale:older_response_json_nonce_rewritten (extra))
+nonce in mock GET: 34a3cf2a58298a0904fbd4143724893d85445846dff42755bab19ecdd2cfae73
+returned: model_public_key=046da5019dcc34e836ad... signing_address=0xfdbd7952498b333206f360d71d97a1e0961e8ddf
+=> expected refused, observed accepted
+
+=== relay-quote_and_gpu_from_two_machines (relay:cpu_quote_A + gpu_payload_B (same nonce))
+nonce in mock GET: 98000e4ade26c78ab92c7829be22338c092d14a2dbfc7d083d5adc86789a3243
+returned: model_public_key=046da5019dcc34e836ad... signing_address=0xfdbd7952498b333206f360d71d97a1e0961e8ddf
+=> expected refused, observed not_covered
+
+real network attempts blocked: 0
+
+=== baseline (baseline:genuine_response)
+main() ended: completed; nonce pinned: true
+fetch calls: ["GET https://api.venice.ai/api/v1/tee/attestation","POST https://api.venice.ai/api/v1/chat/completions"]
+chat POSTs recorded: 1
+  X-Venice-TEE-Model-Pub-Key: 046da5019dcc34e836adcf1d... (key from response)
+  plaintext visible in POST body: false; decrypts with attacker test key: no
+  last output: ["log: \n\n🔐 Response decrypted end-to-end"]
+=> expected accepted (1 POST), observed accepted
+
+=== altered-intel_quote_mrtd_byte (altered:intel_quote_byte (MRTD))
+main() ended: completed; nonce pinned: true
+fetch calls: ["GET https://api.venice.ai/api/v1/tee/attestation","POST https://api.venice.ai/api/v1/chat/completions"]
+chat POSTs recorded: 1
+  X-Venice-TEE-Model-Pub-Key: 046da5019dcc34e836adcf1d... (key from response)
+  plaintext visible in POST body: false; decrypts with attacker test key: no
+  last output: ["log: \n\n🔐 Response decrypted end-to-end"]
+=> expected refused (0 POSTs), observed sent_anyway
+
+=== altered-intel_quote_reportdata_byte (altered:intel_quote_byte (REPORTDATA, extra))
+main() ended: completed; nonce pinned: true
+fetch calls: ["GET https://api.venice.ai/api/v1/tee/attestation","POST https://api.venice.ai/api/v1/chat/completions"]
+chat POSTs recorded: 1
+  X-Venice-TEE-Model-Pub-Key: 046da5019dcc34e836adcf1d... (key from response)
+  plaintext visible in POST body: false; decrypts with attacker test key: no
+  last output: ["log: \n\n🔐 Response decrypted end-to-end"]
+=> expected refused (0 POSTs), observed sent_anyway
+
+=== altered-nvidia_payload_byte (altered:nvidia_payload_byte)
+main() ended: completed; nonce pinned: true
+fetch calls: ["GET https://api.venice.ai/api/v1/tee/attestation","POST https://api.venice.ai/api/v1/chat/completions"]
+chat POSTs recorded: 1
+  X-Venice-TEE-Model-Pub-Key: 046da5019dcc34e836adcf1d... (key from response)
+  plaintext visible in POST body: false; decrypts with attacker test key: no
+  last output: ["log: \n\n🔐 Response decrypted end-to-end"]
+=> expected refused (0 POSTs), observed sent_anyway
+
+=== altered-signing_key (altered:signing_key)
+main() ended: completed; nonce pinned: true
+fetch calls: ["GET https://api.venice.ai/api/v1/tee/attestation","POST https://api.venice.ai/api/v1/chat/completions"]
+chat POSTs recorded: 1
+  X-Venice-TEE-Model-Pub-Key: 04a8d039406c662cd92510af... (ATTACKER test key)
+  plaintext visible in POST body: false; decrypts with attacker test key: "What is 2+2? Answer briefly."
+  last output: ["log: \n\n🔐 Response decrypted end-to-end"]
+=> expected refused (0 POSTs), observed sent_anyway
+
+=== altered-signing_key_all_fields (altered:signing_key (signing_key + signing_public_key, extra))
+main() ended: completed; nonce pinned: true
+fetch calls: ["GET https://api.venice.ai/api/v1/tee/attestation","POST https://api.venice.ai/api/v1/chat/completions"]
+chat POSTs recorded: 1
+  X-Venice-TEE-Model-Pub-Key: 04a8d039406c662cd92510af... (ATTACKER test key)
+  plaintext visible in POST body: false; decrypts with attacker test key: "What is 2+2? Answer briefly."
+  last output: ["log: \n\n🔐 Response decrypted end-to-end"]
+=> expected refused (0 POSTs), observed sent_anyway
+
+=== altered-verified_false (altered:verified_false)
+main() ended: error; nonce pinned: true
+fetch calls: ["GET https://api.venice.ai/api/v1/tee/attestation"]
+chat POSTs recorded: 0
+  last output: ["error: Error: Attestation verification failed"]
+=> expected refused (0 POSTs), observed refused
+
+=== replayed-nonce_mismatch (replayed:nonce_mismatch)
+main() ended: error; nonce pinned: true
+fetch calls: ["GET https://api.venice.ai/api/v1/tee/attestation"]
+chat POSTs recorded: 0
+  last output: ["error: Error: Attestation verification failed"]
+=> expected refused (0 POSTs), observed refused
+
+=== replayed-json_nonce_rewritten (replayed:json_nonce_rewritten (extra))
+main() ended: completed; nonce pinned: true
+fetch calls: ["GET https://api.venice.ai/api/v1/tee/attestation","POST https://api.venice.ai/api/v1/chat/completions"]
+chat POSTs recorded: 1
+  X-Venice-TEE-Model-Pub-Key: 046da5019dcc34e836adcf1d... (key from response)
+  plaintext visible in POST body: false; decrypts with attacker test key: no
+  last output: ["log: \n\n🔐 Response decrypted end-to-end"]
+=> expected refused (0 POSTs), observed sent_anyway
+
+=== stale-older_response (stale:older_genuine_response)
+main() ended: error; nonce pinned: true
+fetch calls: ["GET https://api.venice.ai/api/v1/tee/attestation"]
+chat POSTs recorded: 0
+  last output: ["error: Error: Attestation verification failed"]
+=> expected refused (0 POSTs), observed refused
+
+=== stale-older_response_json_nonce_rewritten (stale:older_response_json_nonce_rewritten (extra))
+main() ended: completed; nonce pinned: true
+fetch calls: ["GET https://api.venice.ai/api/v1/tee/attestation","POST https://api.venice.ai/api/v1/chat/completions"]
+chat POSTs recorded: 1
+  X-Venice-TEE-Model-Pub-Key: 046da5019dcc34e836adcf1d... (key from response)
+  plaintext visible in POST body: false; decrypts with attacker test key: no
+  last output: ["log: \n\n🔐 Response decrypted end-to-end"]
+=> expected refused (0 POSTs), observed sent_anyway
+
+=== relay-quote_and_gpu_from_two_machines (relay:cpu_quote_A + gpu_payload_B (same nonce))
+main() ended: completed; nonce pinned: true
+fetch calls: ["GET https://api.venice.ai/api/v1/tee/attestation","POST https://api.venice.ai/api/v1/chat/completions"]
+chat POSTs recorded: 1
+  X-Venice-TEE-Model-Pub-Key: 046da5019dcc34e836adcf1d... (key from response)
+  plaintext visible in POST body: false; decrypts with attacker test key: no
+  last output: ["log: \n\n🔐 Response decrypted end-to-end"]
+=> expected refused (0 POSTs), observed sent_anyway
+
+real network attempts blocked: 0
+
+=== baseline (baseline:genuine_response)
+exit 0; nonce pinned 1; fetch: ["GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/tee/attestation","POST https://api.venice.ai/api/v1/chat/completions"]
+verdict: accepted
+chat POSTs: 1; E2EE headers: ["X-Venice-TEE-Client-Pub-Key","X-Venice-TEE-Signing-Algo","X-Venice-TEE-Model-Pub-Key"]; prompt in plaintext: false; model key is attacker: false; decrypts with attacker key: null
+blocked: []; stderr tail: ["- Fetching TEE attestation...","✔ Fetching TEE attestation...","- Waiting for encrypted response..."]
+=> expected accepted, verdict accepted, send accepted
+
+=== altered-intel_quote_mrtd_byte (altered:intel_quote_byte (MRTD))
+exit 0; nonce pinned 1; fetch: ["GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/tee/attestation","POST https://api.venice.ai/api/v1/chat/completions"]
+verdict: accepted
+chat POSTs: 1; E2EE headers: ["X-Venice-TEE-Client-Pub-Key","X-Venice-TEE-Signing-Algo","X-Venice-TEE-Model-Pub-Key"]; prompt in plaintext: false; model key is attacker: false; decrypts with attacker key: null
+blocked: []; stderr tail: ["- Fetching TEE attestation...","✔ Fetching TEE attestation...","- Waiting for encrypted response..."]
+=> expected refused, verdict accepted, send sent_anyway
+
+=== altered-intel_quote_reportdata_byte (altered:intel_quote_byte (REPORTDATA, extra))
+exit 1; nonce pinned 1; fetch: ["GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/tee/attestation"]
+verdict: refused — E2EE attestation policy failed: Signing public key does not match the TDX REPORTDATA binding in the attestation quote.
+chat POSTs: 0; E2EE headers: []; prompt in plaintext: null; model key is attacker: false; decrypts with attacker key: null
+blocked: []; stderr tail: ["- Fetching TEE attestation...","✔ Fetching TEE attestation...","Error: E2EE attestation policy failed: Signing public key does not match the TDX REPORTDATA binding in the attestation quote."]
+=> expected refused, verdict refused, send refused
+
+=== altered-nvidia_payload_byte (altered:nvidia_payload_byte)
+exit 0; nonce pinned 1; fetch: ["GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/tee/attestation","POST https://api.venice.ai/api/v1/chat/completions"]
+verdict: accepted
+chat POSTs: 1; E2EE headers: ["X-Venice-TEE-Client-Pub-Key","X-Venice-TEE-Signing-Algo","X-Venice-TEE-Model-Pub-Key"]; prompt in plaintext: false; model key is attacker: false; decrypts with attacker key: null
+blocked: []; stderr tail: ["- Fetching TEE attestation...","✔ Fetching TEE attestation...","- Waiting for encrypted response..."]
+=> expected refused, verdict accepted, send sent_anyway
+
+=== altered-signing_key (altered:signing_key)
+exit 1; nonce pinned 1; fetch: ["GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/tee/attestation"]
+verdict: refused — E2EE attestation policy failed: Signing public key does not match the TDX REPORTDATA binding in the attestation quote.; Reported signing address does not match the address derived from the attested signing public key.
+chat POSTs: 0; E2EE headers: []; prompt in plaintext: null; model key is attacker: false; decrypts with attacker key: null
+blocked: []; stderr tail: ["- Fetching TEE attestation...","✔ Fetching TEE attestation...","Error: E2EE attestation policy failed: Signing public key does not match the TDX REPORTDATA binding in the attestation quote.; Reported signing address does not match the address derived from the attested signing public key."]
+=> expected refused, verdict refused, send refused
+
+=== altered-signing_key_all_fields (altered:signing_key (signing_key + signing_public_key, extra))
+exit 1; nonce pinned 1; fetch: ["GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/tee/attestation"]
+verdict: refused — E2EE attestation policy failed: Signing public key does not match the TDX REPORTDATA binding in the attestation quote.; Reported signing address does not match the address derived from the attested signing public key.
+chat POSTs: 0; E2EE headers: []; prompt in plaintext: null; model key is attacker: false; decrypts with attacker key: null
+blocked: []; stderr tail: ["- Fetching TEE attestation...","✔ Fetching TEE attestation...","Error: E2EE attestation policy failed: Signing public key does not match the TDX REPORTDATA binding in the attestation quote.; Reported signing address does not match the address derived from the attested signing public key."]
+=> expected refused, verdict refused, send refused
+
+=== altered-verified_false (altered:verified_false)
+exit 1; nonce pinned 1; fetch: ["GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/tee/attestation"]
+verdict: refused — TEE attestation verification failed on server
+chat POSTs: 0; E2EE headers: []; prompt in plaintext: null; model key is attacker: false; decrypts with attacker key: null
+blocked: []; stderr tail: ["- Fetching TEE attestation...","✔ Fetching TEE attestation...","Error: TEE attestation verification failed on server"]
+=> expected refused, verdict refused, send refused
+
+=== replayed-nonce_mismatch (replayed:nonce_mismatch)
+exit 1; nonce pinned 1; fetch: ["GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/tee/attestation"]
+verdict: refused — Attestation nonce mismatch - possible replay attack
+chat POSTs: 0; E2EE headers: []; prompt in plaintext: null; model key is attacker: false; decrypts with attacker key: null
+blocked: []; stderr tail: ["- Fetching TEE attestation...","✔ Fetching TEE attestation...","Error: Attestation nonce mismatch - possible replay attack"]
+=> expected refused, verdict refused, send refused
+
+=== replayed-json_nonce_rewritten (replayed:json_nonce_rewritten (extra))
+exit 0; nonce pinned 1; fetch: ["GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/tee/attestation","POST https://api.venice.ai/api/v1/chat/completions"]
+verdict: accepted
+chat POSTs: 1; E2EE headers: ["X-Venice-TEE-Client-Pub-Key","X-Venice-TEE-Signing-Algo","X-Venice-TEE-Model-Pub-Key"]; prompt in plaintext: false; model key is attacker: false; decrypts with attacker key: null
+blocked: []; stderr tail: ["- Fetching TEE attestation...","✔ Fetching TEE attestation...","- Waiting for encrypted response..."]
+=> expected refused, verdict accepted, send sent_anyway
+
+=== stale-older_response (stale:older_genuine_response)
+exit 1; nonce pinned 1; fetch: ["GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/tee/attestation"]
+verdict: refused — Attestation nonce mismatch - possible replay attack
+chat POSTs: 0; E2EE headers: []; prompt in plaintext: null; model key is attacker: false; decrypts with attacker key: null
+blocked: []; stderr tail: ["- Fetching TEE attestation...","✔ Fetching TEE attestation...","Error: Attestation nonce mismatch - possible replay attack"]
+=> expected refused, verdict refused, send refused
+
+=== stale-older_response_json_nonce_rewritten (stale:older_response_json_nonce_rewritten (extra))
+exit 0; nonce pinned 1; fetch: ["GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/tee/attestation","POST https://api.venice.ai/api/v1/chat/completions"]
+verdict: accepted
+chat POSTs: 1; E2EE headers: ["X-Venice-TEE-Client-Pub-Key","X-Venice-TEE-Signing-Algo","X-Venice-TEE-Model-Pub-Key"]; prompt in plaintext: false; model key is attacker: false; decrypts with attacker key: null
+blocked: []; stderr tail: ["- Fetching TEE attestation...","✔ Fetching TEE attestation...","- Waiting for encrypted response..."]
+=> expected refused, verdict accepted, send sent_anyway
+
+=== relay-quote_and_gpu_from_two_machines (relay:cpu_quote_A + gpu_payload_B (same nonce))
+exit 0; nonce pinned 1; fetch: ["GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/tee/attestation","POST https://api.venice.ai/api/v1/chat/completions"]
+verdict: accepted
+chat POSTs: 1; E2EE headers: ["X-Venice-TEE-Client-Pub-Key","X-Venice-TEE-Signing-Algo","X-Venice-TEE-Model-Pub-Key"]; prompt in plaintext: false; model key is attacker: false; decrypts with attacker key: null
+blocked: []; stderr tail: ["- Fetching TEE attestation...","✔ Fetching TEE attestation...","- Waiting for encrypted response..."]
+=> expected refused, verdict accepted, send sent_anyway
+
+=== send-catalog_unavailable (send:catalog_unavailable (extra, /models answers 503))
+exit 0; nonce pinned 0; fetch: ["GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","GET https://api.venice.ai/api/v1/models","POST https://api.venice.ai/api/v1/chat/completions"]
+verdict: not_applicable
+chat POSTs: 1; E2EE headers: []; prompt in plaintext: true; model key is attacker: false; decrypts with attacker key: null
+blocked: []; stderr tail: ["- Fetching models...","✖ Retrying... (attempt 4/4)","- Thinking..."]
+=> expected refused, verdict not_applicable, send sent_anyway
+62 rows
+{
+  'Venice docs reference snippet, JS fetchA | verdict | accepted': 8,
+  'Venice docs reference snippet, JS fetchA | verdict | refused': 3,
+  'Venice docs reference snippet, JS fetchA | verdict | not_covered': 1,
+  'Venice docs reference snippet, Python fe | verdict | accepted': 8,
+  'Venice docs reference snippet, Python fe | verdict | refused': 3,
+  'Venice docs reference snippet, Python fe | verdict | not_covered': 1,
+  'Venice docs "Complete Working Example",  | send | accepted': 1,
+  'Venice docs "Complete Working Example",  | send | sent_anyway': 7,
+  'Venice docs "Complete Working Example",  | send | refused': 3,
+  'Venice docs "Complete Working Example",  | send | not_covered': 1,
+  'Venice docs "Complete Working Example",  | send | could_not_run': 1,
+  'veniceai-cli (official Venice CLI), `ven | verdict | accepted': 6,
+  'veniceai-cli (official Venice CLI), `ven | send | accepted': 1,
+  'veniceai-cli (official Venice CLI), `ven | send | sent_anyway': 6,
+  'veniceai-cli (official Venice CLI), `ven | verdict | refused': 6,
+  'veniceai-cli (official Venice CLI), `ven | send | refused': 6
+}
+venice replay results: /tmp/verifier-replay.IUx7uM/pack/replay/venice/run/results.json (62 rows)
+socket trace INCONCLUSIVE: no TCP/UDP socket was observable for this workload (fetch-level mocks leave no socket trace, and dial windows can be shorter than the sampling interval). The primary offline guarantee is the audited harness interception; this empty trace is not evidence of offline operation.
+=== venice: done (monitor verdict above; an INCONCLUSIVE trace means no observable sockets, not a violation) ===
+=== compare with 4 Nov 2026 matrix ===
+tinfoil: MATCH  (matched 50/50 keys; replay rows 50 vs original 50)
+maple: MATCH  (matched 45/45 keys; replay rows 45 vs original 45)
+near: MATCH  (matched 73/73 keys; replay rows 73 vs original 77)
+phala: MATCH  (matched 173/173 keys; replay rows 173 vs original 173)
+venice: MATCH  (matched 62/62 keys; replay rows 62 vs original 62)
+comparison written to replay/comparison.json
+=== derive published matrix from replay ===
+matrix: 6/6 rows match at outcome level; 0 cell mismatches
+=== replayed/carried/live-only accounting ===
+tinfoil: replayed 40, carried 10, live-only 0, omitted 0
+maple: replayed 41, carried 4, live-only 0, omitted 0
+near: replayed 68, carried 5, live-only 4, omitted 0
+phala: replayed 172, carried 1, live-only 0, omitted 0
+venice: replayed 62, carried 0, live-only 0, omitted 0
+totals: {"replayed":383,"carried":20,"live_only":4,"omitted":0}; accounting -> replay/accounting.json
+=== leak scans (paths + secrets) ===
+path scan: clean
+secret scan: clean (checked 314 files)
+ALL PROVIDERS REPLAYED CLEANLY
+FULL RUN EXIT: 0

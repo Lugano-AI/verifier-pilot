@@ -1,0 +1,27 @@
+block-00.txt	321 chars	from openai import OpenAI
+block-01.txt	359 chars	import OpenAI from 'openai';
+block-02.txt	265 chars	curl https://api.venice.ai/api/v1/chat/completions \
+block-03.txt	250 chars	# Generate a random 32-byte nonce (prevents replay attacks)
+block-04.txt	427 chars	import secrets
+block-05.txt	202 chars	# After getting a completion, verify the signature
+block-06.txt	297 chars	response = requests.get(
+block-07.txt	50 chars	npm install elliptic @noble/ciphers @noble/hashes
+block-08.txt	40 chars	pip install cryptography ecdsa requests
+block-09.txt	476 chars	async function getE2EEModels(apiKey) {
+block-10.txt	526 chars	import requests
+block-11.txt	401 chars	import { ec as EC } from 'elliptic'
+block-12.txt	513 chars	from ecdsa import SECP256k1, SigningKey
+block-13.txt	389 chars	function validateClientPubkey(pubkeyHex) {
+block-14.txt	531 chars	def validate_client_pubkey(pubkey_hex: str) -> None:
+block-15.txt	1054 chars	import crypto from 'crypto'
+block-16.txt	1191 chars	import secrets
+block-17.txt	1889 chars	import { gcm } from '@noble/ciphers/aes.js'
+block-18.txt	2266 chars	from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+block-19.txt	736 chars	async function sendE2EERequest(messages, model, e2eeContext, apiKey) {
+block-20.txt	977 chars	import requests
+block-21.txt	2556 chars	import { gcm } from '@noble/ciphers/aes.js'
+block-22.txt	2604 chars	from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+block-23.txt	4649 chars	import elliptic from 'elliptic';
+block-24.txt	4890 chars	#!/usr/bin/env python3
+block-25.txt	324 chars	curl https://api.venice.ai/api/v1/models \
+block-26.txt	300 chars	models = client.models.list()

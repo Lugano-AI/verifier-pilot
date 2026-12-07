@@ -1,0 +1,6 @@
+models = client.models.list()
+
+for model in models.data:
+    caps = getattr(model, 'model_spec', {}).get('capabilities', {})
+    if caps.get('supportsTeeAttestation') or caps.get('supportsE2EE'):
+        print(f"{model.id}: TEE={caps.get('supportsTeeAttestation')}, E2EE={caps.get('supportsE2EE')}")

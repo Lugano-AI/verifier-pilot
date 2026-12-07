@@ -1,0 +1,1 @@
+challenge.nonce 0a00cc48706fd77d5bc77b9a70587bcaa0c5aca6a1f8c8e1d9910c119bbe6b05 -> 9e90c2eeecfa5b105fb806438cef1e1d5144b4c03e66eb101a84a16c85d79b2b; challenge.report_data recomputed for the new nonce (e043eedd71805c36... -> 5fcabe48e391f741...). cpu_evidence (the signed quote) unchanged. Verified against the new nonce.

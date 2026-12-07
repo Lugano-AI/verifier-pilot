@@ -1,0 +1,1 @@
+Unchanged genuine document from the Maple dev enclave (GET https://enclave.secretgpt.ai/attestation/429c0a00-90e9-4c9f-83d3-805d6d1b3ead, 2026-11-04T14:26:54Z). Served in place of the production document, so its PCR0 is a different, correctly signed measurement.

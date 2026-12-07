@@ -1,0 +1,5 @@
+HTTP/2 200 
+content-type: application/json
+tinfoil-pt: https://tinfoil.sh/predicate/attestation/v3
+date: Wed, 04 Nov 2026 14:11:09 GMT
+

@@ -1,0 +1,1 @@
+Genuine document unchanged; the verifier is told the client sent nonce 0010d7f3-6918-422c-a073-eca33b11f5b2 (fresh random UUID).

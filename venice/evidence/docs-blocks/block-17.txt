@@ -1,0 +1,59 @@
+import { gcm } from '@noble/ciphers/aes.js'
+import { hkdf } from '@noble/hashes/hkdf.js'
+import { sha256 } from '@noble/hashes/sha2.js'
+import { ec as EC } from 'elliptic'
+import crypto from 'crypto'
+
+const HKDF_INFO = new TextEncoder().encode('ecdsa_encryption')
+
+function encryptMessage(plaintext, modelPublicKeyHex) {
+  const ec = new EC('secp256k1')
+
+  // Normalize public key (add 04 prefix if needed)
+  let normalizedKey = modelPublicKeyHex
+  if (!normalizedKey.startsWith('04') && normalizedKey.length === 128) {
+    normalizedKey = '04' + normalizedKey
+  }
+
+  const modelPublicKey = ec.keyFromPublic(normalizedKey, 'hex')
+
+  // Generate ephemeral key pair for this message
+  const ephemeralKeyPair = ec.genKeyPair()
+
+  // ECDH shared secret
+  const sharedSecret = ephemeralKeyPair.derive(modelPublicKey.getPublic())
+  const sharedSecretBytes = new Uint8Array(sharedSecret.toArray('be', 32))
+
+  // Derive AES key using HKDF
+  const aesKey = hkdf(sha256, sharedSecretBytes, undefined, HKDF_INFO, 32)
+
+  // Generate random nonce
+  const nonce = crypto.randomBytes(12)
+
+  // Encrypt with AES-GCM
+  const cipher = gcm(aesKey, nonce)
+  const encrypted = cipher.encrypt(new TextEncoder().encode(plaintext))
+
+  // Get ephemeral public key (uncompressed)
+  const ephemeralPublic = new Uint8Array(ephemeralKeyPair.getPublic(false, 'array'))
+
+  // Combine: ephemeral_public (65 bytes) + nonce (12 bytes) + ciphertext
+  const result = new Uint8Array(65 + 12 + encrypted.length)
+  result.set(ephemeralPublic, 0)
+  result.set(nonce, 65)
+  result.set(encrypted, 65 + 12)
+
+  return Buffer.from(result).toString('hex')
+}
+
+function encryptMessagesForE2EE(messages, modelPublicKey) {
+  return messages.map(msg => {
+    if (msg.role === 'user' || msg.role === 'system') {
+      return {
+        ...msg,
+        content: encryptMessage(msg.content, modelPublicKey),
+      }
+    }
+    return msg
+  })
+}

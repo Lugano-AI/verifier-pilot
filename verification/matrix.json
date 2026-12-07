@@ -1,0 +1,546 @@
+{
+  "generated_at": "2026-12-07T18:37:25.497Z",
+  "reference": "https://lugano.ai/research/verifier-pilot/ table 'What each verifier did with bad evidence', retrieved 2026-12-07",
+  "rows": [
+    {
+      "verifier": "Tinfoil Go SDK, pre-release 511d10c",
+      "replay_cells": [
+        "Yes",
+        "Yes",
+        "Yes",
+        "No GPU check"
+      ],
+      "original_cells": [
+        "Yes",
+        "Yes",
+        "Yes",
+        "No GPU check"
+      ],
+      "reference_cells": [
+        "Yes",
+        "Yes",
+        "Yes",
+        "No GPU check"
+      ],
+      "status": "MATCH",
+      "basis": {
+        "stale": [
+          "stale:freshness_expired=refused",
+          "stale:crl_next_update_passed=refused",
+          "stale:crl_next_update_passed+freshness_max_age_10y=refused",
+          "stale:vcek_not_after_passed=refused",
+          "stale:vcek_not_after_passed+freshness_max_age_10y=refused"
+        ],
+        "replayed": [
+          "replayed:different_nonce=refused",
+          "replayed:nonce_field_rewritten=refused"
+        ],
+        "altered": [
+          "altered:measurement_byte=refused",
+          "altered:quote_byte=refused",
+          "altered:signature_byte=refused",
+          "altered:crypto_material_hpke_key=refused",
+          "altered:crypto_material_hpke_key_rehashed=refused",
+          "altered:crypto_material_tls_key_rehashed=refused"
+        ],
+        "gpu": [
+          "relay=not_covered"
+        ]
+      }
+    },
+    {
+      "verifier": "Maple SDK at 22163fde",
+      "replay_cells": [
+        "Yes",
+        "Yes",
+        "Yes",
+        "No GPU"
+      ],
+      "original_cells": [
+        "Yes",
+        "Yes",
+        "Yes",
+        "No GPU"
+      ],
+      "reference_cells": [
+        "Yes",
+        "Yes",
+        "Yes",
+        "No GPU"
+      ],
+      "status": "MATCH",
+      "basis": {
+        "stale": [
+          "stale:shipped_2024_fixture@real=refused",
+          "stale:leaf_not_after_plus_1s=refused",
+          "stale:assertChainValidAt@leaf_not_after_plus_1s=refused",
+          "stale:fresh_doc_real_clock_after_leaf_expiry=refused"
+        ],
+        "replayed": [
+          "replayed:different_nonce=refused",
+          "replayed:different_nonce_authenticateBytes=refused"
+        ],
+        "altered": [
+          "altered:pcr0_byte=refused",
+          "altered:cabundle_cert_byte=refused",
+          "altered:cose_signature_byte=refused",
+          "altered:payload_public_key_byte=refused",
+          "altered:payload_module_id_byte=refused",
+          "altered:measurement_genuine_dev_enclave_doc=refused"
+        ],
+        "gpu": [
+          "relay=not_applicable"
+        ]
+      }
+    },
+    {
+      "verifier": "NEAR AI JS SDK 0.2.1",
+      "replay_cells": [
+        "Yes",
+        "Yes",
+        "Partly",
+        "No, by design"
+      ],
+      "original_cells": [
+        "Yes",
+        "Yes",
+        "Partly",
+        "No, by design"
+      ],
+      "reference_cells": [
+        "Yes, by a fresh nonce (no report-age check)",
+        "Yes",
+        "Partly: GPU evidence is optional by default",
+        "No, by design"
+      ],
+      "status": "MATCH",
+      "basis": {
+        "stale": [
+          "stale:old_model_report_new_nonce=refused",
+          "stale:old_gateway_report_new_nonce=refused"
+        ],
+        "replayed": [
+          "replayed:model_other_nonce=refused",
+          "replayed:gateway_other_nonce=refused",
+          "replayed:model_echo_rewritten=refused",
+          "replayed:model_echo_rewritten_cpu_path_only=refused",
+          "replayed:gateway_echo_rewritten=refused"
+        ],
+        "altered": [
+          "altered:app_compose=refused",
+          "altered:event_log_payload=refused",
+          "altered:event_log_consistent_rtmr3=refused",
+          "altered:quote_mrtd_byte=refused",
+          "altered:quote_signature_byte=refused",
+          "altered:signing_address=refused",
+          "altered:signing_public_key=refused",
+          "altered:compose_manager_action=refused",
+          "altered:nvidia_payload_nonce=refused",
+          "altered:nvidia_payload_removed(default policy)=accepted",
+          "altered:nvidia_payload_removed(policy gpuEvidence=required)=refused",
+          "altered:gateway_app_compose=refused",
+          "altered:gateway_quote_mrtd_byte=refused"
+        ],
+        "gpu": [
+          "relay:cpu_deepseekA_gpu_qwenD=accepted",
+          "relay:cpu_qwenD_gpu_deepseekA=accepted",
+          "relay:cpu_deepseekA_gpu_qwenD(strict: gpuEvidence=required + deployment pinned to A)=accepted",
+          "relay:whole_model_report_from_qwen_cvm=accepted",
+          "relay:whole_model_report_from_qwen_cvm(strict: gpuEvidence=required + deployment pinned to A)=refused"
+        ]
+      }
+    },
+    {
+      "verifier": "Phala TS verifier 0.11.0",
+      "replay_cells": [
+        "Partly",
+        "Yes",
+        "Partly",
+        "No GPU check"
+      ],
+      "original_cells": [
+        "Partly",
+        "Yes",
+        "Partly",
+        "No GPU check"
+      ],
+      "reference_cells": [
+        "Partly: injected out-of-date TCB statuses passed; only Revoked failed",
+        "Yes",
+        "Partly: a forged compose passed",
+        "No GPU check"
+      ],
+      "status": "MATCH",
+      "basis": {
+        "stale": [
+          "stale:keyset_not_after_passed(now=not_after)=refused",
+          "stale:keyset_not_after_passed(now=not_after+365d)=refused",
+          "stale:tcb_status=OutOfDate(injected)=accepted",
+          "stale:tcb_status=OutOfDateConfigurationNeeded(injected)=accepted",
+          "stale:tcb_status=SWHardeningNeeded(injected)=accepted",
+          "stale:tcb_status=Revoked(injected)=refused",
+          "stale:keyset_not_after_passed(now=not_after)=refused",
+          "stale:keyset_not_after_passed(now=not_after+365d)=refused",
+          "stale:tcb_status=OutOfDate(injected)=accepted",
+          "stale:tcb_status=OutOfDateConfigurationNeeded(injected)=accepted",
+          "stale:tcb_status=SWHardeningNeeded(injected)=accepted",
+          "stale:tcb_status=Revoked(injected)=refused"
+        ],
+        "replayed": [
+          "replayed:wrong_nonce(other host nonce)=refused",
+          "replayed:wrong_nonce(other host nonce)=refused"
+        ],
+        "altered": [
+          "altered:keyset_tls_spki=refused",
+          "altered:keyset_not_after=refused",
+          "altered:app_compose_byte=refused",
+          "altered:app_compose_and_event_payload=accepted",
+          "altered:event_log_imr3_digest=refused",
+          "altered:event_log_imr0_digest=accepted",
+          "altered:quote_mrtd_byte=refused",
+          "altered:quote_rtmr3_byte=refused",
+          "altered:quote_signature_byte=refused",
+          "altered:report_data=refused",
+          "altered:downstream_tls_binding=accepted",
+          "altered:vm_config_os_image_hash=accepted",
+          "altered:source_provenance_commit=accepted",
+          "altered:app_compose_and_event_payload(policy: genuine report, acceptedComposeHashes=[forged hash])=refused",
+          "altered:app_compose_and_event_payload(policy: forged report, acceptedComposeHashes=[forged hash])=accepted",
+          "altered:app_compose_and_event_payload(policy: forged report, acceptedComposeHashes=[genuine hash])=refused",
+          "altered:keyset_tls_spki=refused",
+          "altered:keyset_not_after=refused",
+          "altered:app_compose_byte=refused",
+          "altered:app_compose_and_event_payload=accepted",
+          "altered:event_log_imr3_digest=refused",
+          "altered:event_log_imr0_digest=accepted",
+          "altered:quote_mrtd_byte=refused",
+          "altered:quote_rtmr3_byte=refused",
+          "altered:quote_signature_byte=refused",
+          "altered:report_data=refused",
+          "altered:downstream_tls_binding=accepted",
+          "altered:vm_config_os_image_hash=accepted",
+          "altered:source_provenance_commit=accepted",
+          "altered:app_compose_and_event_payload(policy: genuine report, acceptedComposeHashes=[forged hash])=refused",
+          "altered:app_compose_and_event_payload(policy: forged report, acceptedComposeHashes=[forged hash])=accepted",
+          "altered:app_compose_and_event_payload(policy: forged report, acceptedComposeHashes=[genuine hash])=refused"
+        ],
+        "gpu": [
+          "relay:cpu_quote_x_gpu_attestation=not_covered",
+          "relay:cpu_quote_x_gpu_attestation=not_covered"
+        ]
+      }
+    },
+    {
+      "verifier": "Venice CLI 2.1.0",
+      "replay_cells": [
+        "Partly",
+        "Partly",
+        "Partly",
+        "No GPU check"
+      ],
+      "original_cells": [
+        "Partly",
+        "Partly",
+        "Partly",
+        "No GPU check"
+      ],
+      "reference_cells": [
+        "Partly: passed with a rewritten nonce field",
+        "Partly: passed with a rewritten nonce field",
+        "Partly",
+        "No GPU check"
+      ],
+      "status": "MATCH",
+      "basis": {
+        "stale": [
+          "stale:older_genuine_response=refused",
+          "stale:older_response_json_nonce_rewritten (extra)=accepted"
+        ],
+        "replayed": [
+          "replayed:nonce_mismatch=refused",
+          "replayed:json_nonce_rewritten (extra)=accepted"
+        ],
+        "altered": [
+          "altered:intel_quote_byte (MRTD)=accepted",
+          "altered:intel_quote_byte (REPORTDATA, extra)=refused",
+          "altered:nvidia_payload_byte=accepted",
+          "altered:signing_key=refused",
+          "altered:signing_key (signing_key + signing_public_key, extra)=refused",
+          "altered:verified_false=refused"
+        ],
+        "gpu": [
+          "relay:cpu_quote_A + gpu_payload_B (same nonce)=accepted"
+        ]
+      }
+    },
+    {
+      "verifier": "Venice docs snippet",
+      "replay_cells": [
+        "Partly",
+        "Partly",
+        "Partly",
+        "No GPU check"
+      ],
+      "original_cells": [
+        "Partly",
+        "Partly",
+        "Partly",
+        "No GPU check"
+      ],
+      "reference_cells": [
+        "Partly: passed with a rewritten nonce field",
+        "Partly: passed with a rewritten nonce field",
+        "Partly: only a false verified flag or a missing key stops it",
+        "No GPU check"
+      ],
+      "status": "MATCH",
+      "basis": {
+        "stale": [
+          "stale:older_genuine_response=refused",
+          "stale:older_response_json_nonce_rewritten (extra)=accepted"
+        ],
+        "replayed": [
+          "replayed:nonce_mismatch=refused",
+          "replayed:json_nonce_rewritten (extra)=accepted"
+        ],
+        "altered": [
+          "altered:intel_quote_byte (MRTD)=accepted",
+          "altered:intel_quote_byte (REPORTDATA, extra)=accepted",
+          "altered:nvidia_payload_byte=accepted",
+          "altered:signing_key=accepted",
+          "altered:signing_key (signing_key + signing_public_key, extra)=accepted",
+          "altered:verified_false=refused"
+        ],
+        "gpu": [
+          "relay:cpu_quote_A + gpu_payload_B (same nonce)=not_covered"
+        ]
+      }
+    }
+  ],
+  "cell_status": [
+    {
+      "verifier": "Tinfoil Go SDK, pre-release 511d10c",
+      "column": "Stale refused",
+      "replay": "Yes",
+      "original": "Yes",
+      "reference": "Yes",
+      "matches_reference_symbol": true,
+      "matches_original": true
+    },
+    {
+      "verifier": "Tinfoil Go SDK, pre-release 511d10c",
+      "column": "Replayed refused",
+      "replay": "Yes",
+      "original": "Yes",
+      "reference": "Yes",
+      "matches_reference_symbol": true,
+      "matches_original": true
+    },
+    {
+      "verifier": "Tinfoil Go SDK, pre-release 511d10c",
+      "column": "Altered refused",
+      "replay": "Yes",
+      "original": "Yes",
+      "reference": "Yes",
+      "matches_reference_symbol": true,
+      "matches_original": true
+    },
+    {
+      "verifier": "Tinfoil Go SDK, pre-release 511d10c",
+      "column": "GPU tied to CPU",
+      "replay": "No GPU check",
+      "original": "No GPU check",
+      "reference": "No GPU check",
+      "matches_reference_symbol": true,
+      "matches_original": true
+    },
+    {
+      "verifier": "Maple SDK at 22163fde",
+      "column": "Stale refused",
+      "replay": "Yes",
+      "original": "Yes",
+      "reference": "Yes",
+      "matches_reference_symbol": true,
+      "matches_original": true
+    },
+    {
+      "verifier": "Maple SDK at 22163fde",
+      "column": "Replayed refused",
+      "replay": "Yes",
+      "original": "Yes",
+      "reference": "Yes",
+      "matches_reference_symbol": true,
+      "matches_original": true
+    },
+    {
+      "verifier": "Maple SDK at 22163fde",
+      "column": "Altered refused",
+      "replay": "Yes",
+      "original": "Yes",
+      "reference": "Yes",
+      "matches_reference_symbol": true,
+      "matches_original": true
+    },
+    {
+      "verifier": "Maple SDK at 22163fde",
+      "column": "GPU tied to CPU",
+      "replay": "No GPU",
+      "original": "No GPU",
+      "reference": "No GPU",
+      "matches_reference_symbol": true,
+      "matches_original": true
+    },
+    {
+      "verifier": "NEAR AI JS SDK 0.2.1",
+      "column": "Stale refused",
+      "replay": "Yes",
+      "original": "Yes",
+      "reference": "Yes, by a fresh nonce (no report-age check)",
+      "matches_reference_symbol": true,
+      "matches_original": true
+    },
+    {
+      "verifier": "NEAR AI JS SDK 0.2.1",
+      "column": "Replayed refused",
+      "replay": "Yes",
+      "original": "Yes",
+      "reference": "Yes",
+      "matches_reference_symbol": true,
+      "matches_original": true
+    },
+    {
+      "verifier": "NEAR AI JS SDK 0.2.1",
+      "column": "Altered refused",
+      "replay": "Partly",
+      "original": "Partly",
+      "reference": "Partly: GPU evidence is optional by default",
+      "matches_reference_symbol": true,
+      "matches_original": true
+    },
+    {
+      "verifier": "NEAR AI JS SDK 0.2.1",
+      "column": "GPU tied to CPU",
+      "replay": "No, by design",
+      "original": "No, by design",
+      "reference": "No, by design",
+      "matches_reference_symbol": true,
+      "matches_original": true
+    },
+    {
+      "verifier": "Phala TS verifier 0.11.0",
+      "column": "Stale refused",
+      "replay": "Partly",
+      "original": "Partly",
+      "reference": "Partly: injected out-of-date TCB statuses passed; only Revoked failed",
+      "matches_reference_symbol": true,
+      "matches_original": true
+    },
+    {
+      "verifier": "Phala TS verifier 0.11.0",
+      "column": "Replayed refused",
+      "replay": "Yes",
+      "original": "Yes",
+      "reference": "Yes",
+      "matches_reference_symbol": true,
+      "matches_original": true
+    },
+    {
+      "verifier": "Phala TS verifier 0.11.0",
+      "column": "Altered refused",
+      "replay": "Partly",
+      "original": "Partly",
+      "reference": "Partly: a forged compose passed",
+      "matches_reference_symbol": true,
+      "matches_original": true
+    },
+    {
+      "verifier": "Phala TS verifier 0.11.0",
+      "column": "GPU tied to CPU",
+      "replay": "No GPU check",
+      "original": "No GPU check",
+      "reference": "No GPU check",
+      "matches_reference_symbol": true,
+      "matches_original": true
+    },
+    {
+      "verifier": "Venice CLI 2.1.0",
+      "column": "Stale refused",
+      "replay": "Partly",
+      "original": "Partly",
+      "reference": "Partly: passed with a rewritten nonce field",
+      "matches_reference_symbol": true,
+      "matches_original": true
+    },
+    {
+      "verifier": "Venice CLI 2.1.0",
+      "column": "Replayed refused",
+      "replay": "Partly",
+      "original": "Partly",
+      "reference": "Partly: passed with a rewritten nonce field",
+      "matches_reference_symbol": true,
+      "matches_original": true
+    },
+    {
+      "verifier": "Venice CLI 2.1.0",
+      "column": "Altered refused",
+      "replay": "Partly",
+      "original": "Partly",
+      "reference": "Partly",
+      "matches_reference_symbol": true,
+      "matches_original": true
+    },
+    {
+      "verifier": "Venice CLI 2.1.0",
+      "column": "GPU tied to CPU",
+      "replay": "No GPU check",
+      "original": "No GPU check",
+      "reference": "No GPU check",
+      "matches_reference_symbol": true,
+      "matches_original": true
+    },
+    {
+      "verifier": "Venice docs snippet",
+      "column": "Stale refused",
+      "replay": "Partly",
+      "original": "Partly",
+      "reference": "Partly: passed with a rewritten nonce field",
+      "matches_reference_symbol": true,
+      "matches_original": true
+    },
+    {
+      "verifier": "Venice docs snippet",
+      "column": "Replayed refused",
+      "replay": "Partly",
+      "original": "Partly",
+      "reference": "Partly: passed with a rewritten nonce field",
+      "matches_reference_symbol": true,
+      "matches_original": true
+    },
+    {
+      "verifier": "Venice docs snippet",
+      "column": "Altered refused",
+      "replay": "Partly",
+      "original": "Partly",
+      "reference": "Partly: only a false verified flag or a missing key stops it",
+      "matches_reference_symbol": true,
+      "matches_original": true
+    },
+    {
+      "verifier": "Venice docs snippet",
+      "column": "GPU tied to CPU",
+      "replay": "No GPU check",
+      "original": "No GPU check",
+      "reference": "No GPU check",
+      "matches_reference_symbol": true,
+      "matches_original": true
+    }
+  ],
+  "cell_notes": [
+    {
+      "verifier": "Maple SDK at 22163fde",
+      "column": "GPU tied to CPU",
+      "note": "Carried code-reading record assertion: the relay row this cell derives from (maple relay|verdict, observed not_applicable, code_ref sdk/src/lib/attestation.ts:14-24, document schema has no GPU field) is regenerated from the record, not replayed at runtime. Independently code-verifiable at the pinned commit."
+    }
+  ],
+  "failures": 0
+}

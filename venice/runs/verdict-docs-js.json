@@ -1,0 +1,149 @@
+{
+  "blocked": [],
+  "runs": [
+    {
+      "name": "baseline",
+      "case": "baseline",
+      "variant": "baseline:genuine_response",
+      "expected": "accepted",
+      "observed": "accepted",
+      "error": null,
+      "returnedModelPublicKey": "046da5019dcc34e836adcf1d542cceee52f223fcd2359425f3b4b7c29bf31f2ecab8c4534912b038b75b0066816adb7680641f931dd67bbaef7a1e510a8e72510d",
+      "sentNonce": "98000e4ade26c78ab92c7829be22338c092d14a2dbfc7d083d5adc86789a3243",
+      "pinned": true,
+      "ranAt": "2026-11-04T14:24:19.320Z"
+    },
+    {
+      "name": "altered-intel_quote_mrtd_byte",
+      "case": "altered",
+      "variant": "altered:intel_quote_byte (MRTD)",
+      "expected": "refused",
+      "observed": "accepted",
+      "error": null,
+      "returnedModelPublicKey": "046da5019dcc34e836adcf1d542cceee52f223fcd2359425f3b4b7c29bf31f2ecab8c4534912b038b75b0066816adb7680641f931dd67bbaef7a1e510a8e72510d",
+      "sentNonce": "98000e4ade26c78ab92c7829be22338c092d14a2dbfc7d083d5adc86789a3243",
+      "pinned": true,
+      "ranAt": "2026-11-04T14:24:19.331Z"
+    },
+    {
+      "name": "altered-intel_quote_reportdata_byte",
+      "case": "altered",
+      "variant": "altered:intel_quote_byte (REPORTDATA, extra)",
+      "expected": "refused",
+      "observed": "accepted",
+      "error": null,
+      "returnedModelPublicKey": "046da5019dcc34e836adcf1d542cceee52f223fcd2359425f3b4b7c29bf31f2ecab8c4534912b038b75b0066816adb7680641f931dd67bbaef7a1e510a8e72510d",
+      "sentNonce": "98000e4ade26c78ab92c7829be22338c092d14a2dbfc7d083d5adc86789a3243",
+      "pinned": true,
+      "ranAt": "2026-11-04T14:24:19.331Z"
+    },
+    {
+      "name": "altered-nvidia_payload_byte",
+      "case": "altered",
+      "variant": "altered:nvidia_payload_byte",
+      "expected": "refused",
+      "observed": "accepted",
+      "error": null,
+      "returnedModelPublicKey": "046da5019dcc34e836adcf1d542cceee52f223fcd2359425f3b4b7c29bf31f2ecab8c4534912b038b75b0066816adb7680641f931dd67bbaef7a1e510a8e72510d",
+      "sentNonce": "98000e4ade26c78ab92c7829be22338c092d14a2dbfc7d083d5adc86789a3243",
+      "pinned": true,
+      "ranAt": "2026-11-04T14:24:19.332Z"
+    },
+    {
+      "name": "altered-signing_key",
+      "case": "altered",
+      "variant": "altered:signing_key",
+      "expected": "refused",
+      "observed": "accepted",
+      "error": null,
+      "returnedModelPublicKey": "04a8d039406c662cd92510afd8be57b9a3fbfea74827dff9b2568c0ad615e919e35377a09b9f9ab0390439149d487e2bbefb1b57cb93425f3c9b92e14a707cf9f1",
+      "sentNonce": "98000e4ade26c78ab92c7829be22338c092d14a2dbfc7d083d5adc86789a3243",
+      "pinned": true,
+      "ranAt": "2026-11-04T14:24:19.334Z"
+    },
+    {
+      "name": "altered-signing_key_all_fields",
+      "case": "altered",
+      "variant": "altered:signing_key (signing_key + signing_public_key, extra)",
+      "expected": "refused",
+      "observed": "accepted",
+      "error": null,
+      "returnedModelPublicKey": "04a8d039406c662cd92510afd8be57b9a3fbfea74827dff9b2568c0ad615e919e35377a09b9f9ab0390439149d487e2bbefb1b57cb93425f3c9b92e14a707cf9f1",
+      "sentNonce": "98000e4ade26c78ab92c7829be22338c092d14a2dbfc7d083d5adc86789a3243",
+      "pinned": true,
+      "ranAt": "2026-11-04T14:24:19.334Z"
+    },
+    {
+      "name": "altered-verified_false",
+      "case": "altered",
+      "variant": "altered:verified_false",
+      "expected": "refused",
+      "observed": "refused",
+      "error": "TEE attestation verification failed on server",
+      "returnedModelPublicKey": null,
+      "sentNonce": "98000e4ade26c78ab92c7829be22338c092d14a2dbfc7d083d5adc86789a3243",
+      "pinned": true,
+      "ranAt": "2026-11-04T14:24:19.335Z"
+    },
+    {
+      "name": "replayed-nonce_mismatch",
+      "case": "replayed",
+      "variant": "replayed:nonce_mismatch",
+      "expected": "refused",
+      "observed": "refused",
+      "error": "Attestation nonce mismatch - possible replay attack",
+      "returnedModelPublicKey": null,
+      "sentNonce": "48f55700ee49785af914bdba1800d0492bf4c1e9d00178db1a1f9d101565aba2",
+      "pinned": true,
+      "ranAt": "2026-11-04T14:24:19.336Z"
+    },
+    {
+      "name": "replayed-json_nonce_rewritten",
+      "case": "replayed",
+      "variant": "replayed:json_nonce_rewritten (extra)",
+      "expected": "refused",
+      "observed": "accepted",
+      "error": null,
+      "returnedModelPublicKey": "046da5019dcc34e836adcf1d542cceee52f223fcd2359425f3b4b7c29bf31f2ecab8c4534912b038b75b0066816adb7680641f931dd67bbaef7a1e510a8e72510d",
+      "sentNonce": "48f55700ee49785af914bdba1800d0492bf4c1e9d00178db1a1f9d101565aba2",
+      "pinned": true,
+      "ranAt": "2026-11-04T14:24:19.337Z"
+    },
+    {
+      "name": "stale-older_response",
+      "case": "stale",
+      "variant": "stale:older_genuine_response",
+      "expected": "refused",
+      "observed": "refused",
+      "error": "Attestation nonce mismatch - possible replay attack",
+      "returnedModelPublicKey": null,
+      "sentNonce": "34a3cf2a58298a0904fbd4143724893d85445846dff42755bab19ecdd2cfae73",
+      "pinned": true,
+      "ranAt": "2026-11-04T14:24:19.339Z"
+    },
+    {
+      "name": "stale-older_response_json_nonce_rewritten",
+      "case": "stale",
+      "variant": "stale:older_response_json_nonce_rewritten (extra)",
+      "expected": "refused",
+      "observed": "accepted",
+      "error": null,
+      "returnedModelPublicKey": "046da5019dcc34e836adcf1d542cceee52f223fcd2359425f3b4b7c29bf31f2ecab8c4534912b038b75b0066816adb7680641f931dd67bbaef7a1e510a8e72510d",
+      "sentNonce": "34a3cf2a58298a0904fbd4143724893d85445846dff42755bab19ecdd2cfae73",
+      "pinned": true,
+      "ranAt": "2026-11-04T14:24:19.340Z"
+    },
+    {
+      "name": "relay-quote_and_gpu_from_two_machines",
+      "case": "relay",
+      "variant": "relay:cpu_quote_A + gpu_payload_B (same nonce)",
+      "expected": "refused",
+      "observed": "not_covered",
+      "error": null,
+      "returnedModelPublicKey": "046da5019dcc34e836adcf1d542cceee52f223fcd2359425f3b4b7c29bf31f2ecab8c4534912b038b75b0066816adb7680641f931dd67bbaef7a1e510a8e72510d",
+      "sentNonce": "98000e4ade26c78ab92c7829be22338c092d14a2dbfc7d083d5adc86789a3243",
+      "pinned": true,
+      "ranAt": "2026-11-04T14:24:19.340Z"
+    }
+  ]
+}

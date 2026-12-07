@@ -1,0 +1,84 @@
+from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+from cryptography.hazmat.primitives.kdf.hkdf import HKDF
+from cryptography.hazmat.primitives import hashes
+from ecdsa import SECP256k1, VerifyingKey, SigningKey
+import json
+import re
+
+HKDF_INFO = b'ecdsa_encryption'
+
+def is_hex_encrypted(s: str) -> bool:
+    """Check if string looks like hex-encrypted content."""
+    if len(s) < 186:  # Minimum: 65 + 12 + 16 = 93 bytes = 186 hex
+        return False
+    return bool(re.match(r'^[0-9a-fA-F]+$', s))
+
+def decrypt_chunk(ciphertext_hex: str, client_private_key: bytes) -> str:
+    """Decrypt an E2EE response chunk."""
+    raw = bytes.fromhex(ciphertext_hex)
+
+    # Parse components
+    server_ephemeral_pub = raw[:65]
+    nonce = raw[65:77]
+    ciphertext = raw[77:]
+
+    # Parse server's ephemeral public key (skip 04 prefix)
+    server_verifying_key = VerifyingKey.from_string(
+        server_ephemeral_pub[1:],
+        curve=SECP256k1
+    )
+
+    # Reconstruct client's private key
+    client_signing_key = SigningKey.from_string(client_private_key, curve=SECP256k1)
+
+    # ECDH: compute shared secret
+    shared_point = server_verifying_key.pubkey.point * client_signing_key.privkey.secret_multiplier
+    shared_secret = shared_point.x().to_bytes(32, 'big')
+
+    # Derive AES key
+    hkdf = HKDF(
+        algorithm=hashes.SHA256(),
+        length=32,
+        salt=None,
+        info=HKDF_INFO,
+    )
+    aes_key = hkdf.derive(shared_secret)
+
+    # Decrypt
+    aesgcm = AESGCM(aes_key)
+    plaintext = aesgcm.decrypt(nonce, ciphertext, None)
+
+    return plaintext.decode('utf-8')
+
+def process_e2ee_stream(response, client_private_key: bytes) -> str:
+    """Process streaming E2EE response."""
+    full_content = ''
+
+    for line in response.iter_lines():
+        if not line:
+            continue
+
+        line_str = line.decode('utf-8')
+        if not line_str.startswith('data: '):
+            continue
+
+        data = line_str[6:]
+        if data == '[DONE]':
+            continue
+
+        try:
+            chunk = json.loads(data)
+            content = chunk.get('choices', [{}])[0].get('delta', {}).get('content', '')
+
+            if content and is_hex_encrypted(content):
+                decrypted = decrypt_chunk(content, client_private_key)
+                full_content += decrypted
+                print(decrypted, end='', flush=True)  # Real-time output
+            elif content:
+                full_content += content
+                print(content, end='', flush=True)
+        except json.JSONDecodeError:
+            pass
+
+    print()  # Final newline
+    return full_content

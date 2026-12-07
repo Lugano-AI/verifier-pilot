@@ -1,0 +1,23 @@
+# Maple pilot fetch log. All requests are read-only GETs with no credentials.
+# Columns: UTC time | method URL | HTTP status | SHA-256 of the saved body | saved as
+
+## Genuine evidence
+2026-11-04T14:20:53Z | GET https://enclave.trymaple.ai/attestation/74618ffc-b440-4503-b3a0-f360989da6e4 | 200 (HTTP/2; server date Wed, 04 Nov 2026 14:20:57 GMT) | ee5d1f5ec7daa02b4cfbc1ed9a0fee0c4a4e173f8251ae5031d76e1c7ec2ec35 | maple-attestation.json, headers.txt (load-balancer cookie value redacted)
+2026-11-04T14:26:54Z | GET https://enclave.secretgpt.ai/attestation/429c0a00-90e9-4c9f-83d3-805d6d1b3ead | 200 (HTTP/2; server date Wed, 04 Nov 2026 14:26:57 GMT) | 2f094d4c2fbb9b369fa405420ea7ea9cf256021551ffe7ed5e77833141cc25b3 | maple-dev-attestation.json, dev-headers.txt (cookie redacted)
+
+Nonces sent: nonce.txt (74618ffc-b440-4503-b3a0-f360989da6e4), dev-nonce.txt (429c0a00-90e9-4c9f-83d3-805d6d1b3ead). Both are UUIDs, the V1 nonce format.
+The shipped stale fixture needs no fetch: it is NITRO_ATTESTATION_DOCUMENT_2024 in sdk/src/lib/test/fixtures/nitroAttestationDocument2024.ts.
+
+## PCR trust policy input (GitHub)
+2026-11-04T14:23:50Z | GET https://raw.githubusercontent.com/MaplePrivacyLabs/Maple/master/services/opensecret/pcrProdHistory.json | 200 | e027e3c41da27e5a4ac17f471120ce54e34ace30cd120112208bf597ca9a234a | pcrProdHistory.json (168 entries; the live PCR0 db70ca1d... is the entry with timestamp 1793781016 = 2026-11-04T08:30:16Z)
+2026-11-04T14:26:42Z | GET (same URL), made by the SDK's own fetchPcrHistory (sdk/src/lib/pcr.ts:320) in verdict row baseline:authenticate+pcr_default_remote_history | 200 implied (the SDK accepted the history and matched PCR0) | not saved | n/a
+2026-11-04T14:28:26Z and 2026-11-04T14:28:44.995Z | GET (same URL), made by the SDK in the dev-document verdict: one diagnostic rerun, then the recorded row altered:measurement_genuine_dev_enclave_doc | status not recorded (the SDK reports no match both when the fetch fails and when PCR0 is absent; the dev PCR0 is absent from the saved copy) | not saved | n/a
+
+## Source and packages (not evidence)
+2026-11-04T14:19Z | git clone --filter=blob:none --sparse https://github.com/MaplePrivacyLabs/Maple (sparse: sdk), checkout 22163fde9a0d49efc045ffe3a6b97ac5040a7c6e | ok
+2026-11-04T14:19Z | git clone https://github.com/OpenSecretCloud/OpenSecret-SDK, checkout 904fcc7917564e1c95e52150fa2da3085e69d746 | ok
+2026-11-04T14:22Z | bun install --frozen-lockfile --ignore-scripts (registry.npmjs.org, Maple sdk/bun.lock) | 283 packages
+2026-11-04T14:29Z | npm ci --ignore-scripts (registry.npmjs.org, OpenSecret-SDK package-lock.json) | ok
+
+## Send-level runs
+No network. globalThis.fetch was replaced by a counting mock before the SDK loaded. The "requests" list in each send result shows every URL the SDK asked for; the mock answered all of them in process.

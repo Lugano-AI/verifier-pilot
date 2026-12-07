@@ -1,0 +1,19 @@
+# Tinfoil pilot fetch log. All requests are read-only GETs with no credentials.
+# Columns: UTC time | method URL | HTTP status | SHA-256 of the saved body | saved as
+
+## Genuine evidence
+2026-11-04T14:10:41Z | GET https://inference.tinfoil.sh/.well-known/tinfoil-attestation?nonce=0a00cc48706fd77d5bc77b9a70587bcaa0c5aca6a1f8c8e1d9910c119bbe6b05 | 2xx (made by tinfoil-conformance capture through the SDK's fetch.Document, which rejects any status above 299 at internal/fetch/fetch.go:63; the HTTP/2 trace in capture-stderr.txt shows one HEADERS frame and 77380 data bytes; the status code itself is not decoded at http2debug=1) | 1fa0bc4e0f0bdb5a7bc6b9bcd59752e46e91e838643f63cafae55b7c8fb1ec33 | tinfoil-v3-capture.json (raw bytes, decoded from the fixture's document_b64) and tinfoil-v3-capture-fixture.json
+2026-11-04T14:11:07Z | GET https://inference.tinfoil.sh/.well-known/tinfoil-attestation?nonce=f14436ec2e2224afeaacdf856004810f26e5047c94172e492963582fdc22f540 | 200 (HTTP/2; server date Wed, 04 Nov 2026 14:11:09 GMT) | b26ef495d7859b870fc98e4255cffcf527086d1f1746d8537445f01a38029a64 | tinfoil-v3-curl.json, curl-headers.txt
+
+Nonces sent: nonce-capture.txt (0a00cc48706fd77d5bc77b9a70587bcaa0c5aca6a1f8c8e1d9910c119bbe6b05), nonce-curl.txt (f14436ec2e2224afeaacdf856004810f26e5047c94172e492963582fdc22f540).
+Fixture sha256: 4d514ee81aff7c0720c23fcb8e2db51d4c30c7b188da3df3b6527ea1406260fd
+
+## Toolchain and source (not evidence)
+2026-11-04T14:06Z | GET https://go.dev/dl/?mode=json | 200 | e0324e8717deaa8ba77ec05b672086e755e57d816c052d3b25d36d5533c3160e | release index; go1.27.3 darwin-arm64 sha256 dd3908cf20959d798c1e06ebe5b72213f0505ce01373b40ce3110975a6cd99c2
+2026-11-04T14:06Z | GET https://go.dev/dl/?mode=json&include=all | 200 | 6b83804b8dd2d6052bb93cc03e4aba2ddee834f82c15f7bf8faacf5f91825950 | full release index (used only to list versions)
+2026-11-04T14:06Z | GET https://go.dev/dl/go1.27.3.darwin-arm64.tar.gz -> https://dl.google.com/go/go1.27.3.darwin-arm64.tar.gz | 200 | dd3908cf20959d798c1e06ebe5b72213f0505ce01373b40ce3110975a6cd99c2 | matches the index
+2026-11-04T14:07Z | git clone https://github.com/tinfoilsh/tinfoil-go, checkout 511d10c2a2d8450097f196eece86f524f1c06bf5 | ok | n/a | scratchpad
+2026-11-04T14:08Z-14:13Z | go mod download / go mod tidy via proxy.golang.org (go checks new modules against go.sum and sum.golang.org; go mod verify then reported "all modules verified") | ok | n/a | GOMODCACHE in scratchpad
+
+## Send-level runs
+No network. The harness replaced http.DefaultTransport with one whose DialContext connects every address to a local httptest TLS server on 127.0.0.1. The dials list in each send result shows the addresses the SDK asked for (inference.tinfoil.sh:443, atc.tinfoil.sh:443). The harness connected each of them to the 127.0.0.1 mock, so no connection left the machine.

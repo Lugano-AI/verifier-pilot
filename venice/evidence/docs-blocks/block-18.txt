@@ -1,0 +1,67 @@
+from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+from cryptography.hazmat.primitives.kdf.hkdf import HKDF
+from cryptography.hazmat.primitives import hashes
+from ecdsa import SECP256k1, VerifyingKey, SigningKey
+import os
+
+HKDF_INFO = b'ecdsa_encryption'
+
+def encrypt_message(plaintext: str, model_public_key_hex: str) -> str:
+    """Encrypt a message using ECDH + HKDF + AES-GCM."""
+    # Normalize public key
+    key_hex = model_public_key_hex
+    if not key_hex.startswith('04') and len(key_hex) == 128:
+        key_hex = '04' + key_hex
+
+    model_public_key_bytes = bytes.fromhex(key_hex)
+
+    # Parse model's public key (skip 04 prefix)
+    model_verifying_key = VerifyingKey.from_string(
+        model_public_key_bytes[1:],
+        curve=SECP256k1
+    )
+
+    # Generate ephemeral key pair for this message
+    ephemeral_private = SigningKey.generate(curve=SECP256k1)
+    ephemeral_public = ephemeral_private.get_verifying_key()
+
+    # ECDH: compute shared secret
+    shared_point = model_verifying_key.pubkey.point * ephemeral_private.privkey.secret_multiplier
+    shared_secret = shared_point.x().to_bytes(32, 'big')
+
+    # Derive AES key using HKDF
+    hkdf = HKDF(
+        algorithm=hashes.SHA256(),
+        length=32,
+        salt=None,
+        info=HKDF_INFO,
+    )
+    aes_key = hkdf.derive(shared_secret)
+
+    # Generate random nonce
+    nonce = os.urandom(12)
+
+    # Encrypt with AES-GCM
+    aesgcm = AESGCM(aes_key)
+    ciphertext = aesgcm.encrypt(nonce, plaintext.encode('utf-8'), None)
+
+    # Get ephemeral public key (uncompressed: 04 || x || y)
+    ephemeral_public_bytes = b'\x04' + ephemeral_public.to_string()
+
+    # Combine: ephemeral_public (65 bytes) + nonce (12 bytes) + ciphertext
+    result = ephemeral_public_bytes + nonce + ciphertext
+
+    return result.hex()
+
+def encrypt_messages_for_e2ee(messages: list, model_public_key: str) -> list:
+    """Encrypt user and system messages."""
+    encrypted_messages = []
+    for msg in messages:
+        if msg['role'] in ('user', 'system'):
+            encrypted_messages.append({
+                **msg,
+                'content': encrypt_message(msg['content'], model_public_key)
+            })
+        else:
+            encrypted_messages.append(msg)
+    return encrypted_messages

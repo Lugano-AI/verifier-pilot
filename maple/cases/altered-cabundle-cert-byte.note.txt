@@ -1,0 +1,1 @@
+cabundle[3] DER byte 696 of 706 (inside its signature value): COSE byte offset 4322 0xc5 -> 0xc4. Nothing else changed.

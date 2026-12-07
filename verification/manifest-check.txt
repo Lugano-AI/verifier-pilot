@@ -1,0 +1,3 @@
+listed: 327 verified, 0 missing, 0 bad
+disk sweep: no unlisted files outside the documented exclusions
+manifest check: COMPLETE

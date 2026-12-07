@@ -1,0 +1,1 @@
+cpu_evidence.report_base64: SEV-SNP report byte 0x090 (MEASUREMENT[0]) 0x64 -> 0x65. Nothing else changed.

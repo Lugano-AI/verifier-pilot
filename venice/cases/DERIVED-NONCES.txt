@@ -1,0 +1,4 @@
+98000e4ade26c78ab92c7829be22338c092d14a2dbfc7d083d5adc86789a3243	baseline nonce (sent in the live GET)
+48f55700ee49785af914bdba1800d0492bf4c1e9d00178db1a1f9d101565aba2	client nonce for replayed-* cases (never sent)
+34a3cf2a58298a0904fbd4143724893d85445846dff42755bab19ecdd2cfae73	client nonce for stale-* cases (never sent)
+04a8d039406c662cd92510afd8be57b9a3fbfea74827dff9b2568c0ad615e919e35377a09b9f9ab0390439149d487e2bbefb1b57cb93425f3c9b92e14a707cf9f1	local attacker public key for altered-signing_key*

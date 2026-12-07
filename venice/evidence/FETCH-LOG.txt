@@ -1,0 +1,14 @@
+2026-11-04T14:13:11Z	GET	https://docs.venice.ai/guides/features/tee-e2ee-models	200	16644e3753d227af9cb89525094e0ad40d6ae0f2b861cc0f46b9ab9ab3355fc7	docs-tee-e2ee-models.html
+2026-11-04T14:14:59Z	GET	https://api.venice.ai/api/v1/tee/attestation?model=e2ee-qwen3-6-35b-a3b&nonce=98000e4ade26c78ab92c7829be22338c092d14a2dbfc7d083d5adc86789a3243	200	20831f99f896f075ed23a185aad62d11d0951a7566c2f9197d304e1b339edfee	attestation-baseline.json
+2026-11-04T14:15:11Z	GET	https://api.venice.ai/api/v1/models	200	91f39e0d61c8af0adb9661ac42ba661d0b781cbb1edc370fce9f625d398209b9	models.json
+2026-11-04T14:15:20Z	GET	https://api.venice.ai/api/v1/tee/attestation?model=e2ee-qwen3-8-27b&nonce=98000e4ade26c78ab92c7829be22338c092d14a2dbfc7d083d5adc86789a3243	200	2334c5adf13045fba89ca991d394e1aeac91a8a3d8e2254cf5a0b655c9bed779	attestation-relay-donor.json
+2026-11-04T14:16:36Z	GET	https://api.github.com/orgs/veniceai/repos?per_page=100&type=public	200	67e1da8e014277eca710a9f973d19d2c2993ae6130dbdca81d5ca817b1d900ab	github-veniceai-repos.json
+2026-11-04T14:16:48Z	GIT	git clone --depth 1 https://github.com/veniceai/api-docs.git	ok	HEAD 3f5d0fc83347ae651d19ab11ebfad685a5dd175c	(source only)
+2026-11-04T14:16:49Z	GIT	git clone --depth 1 https://github.com/veniceai/venice-cli.git	ok	HEAD efa0d6c3c8258bbee00d4daa8067c3858bafbcdf	(source only)
+2026-11-04T14:16:49Z	GIT	git clone --depth 1 https://github.com/veniceai/venice-mcp-server.git	ok	HEAD a030c0e4cf31728eefdbcf893d80b5ce432ae55a	(source only)
+2026-11-04T14:16:50Z	GIT	git clone --depth 1 https://github.com/veniceai/x402-client.git	ok	HEAD af98a196b925651bfcff006b7cf8c86c2e84daff	(source only)
+2026-11-04T14:16:51Z	GIT	git clone --depth 1 https://github.com/veniceai/skills.git	ok	HEAD 960e3adab31f16a4d10b993db4174f6fcf9e5023	(source only)
+2026-11-04T14:19:13Z	GIT	git fetch --depth 1 origin 96864a3611028b05bfdb8e726628c3088f43d9c7 (venice-cli, npm gitHead)	ok	-	(source only)
+2026-11-04T14:19:46Z	NPM	npm view veniceai-cli; npm pack veniceai-cli@2.1.0 --ignore-scripts	ok	c69fed1e97f13d25aaf80784708a0e0bdd9b545f00aa0931a27c6b2da16dfb9c	veniceai-cli-2.1.0.tgz
+2026-11-04T14:22:17Z	NPM	npm install --ignore-scripts elliptic @noble/ciphers @noble/hashes (docs example deps; docs give no versions)	ok	10 packages	(registry)
+2026-11-04T14:25:55Z	NPM	npm install --ignore-scripts --omit=dev (in the unpacked veniceai-cli 2.1.0; no lockfile shipped)	ok	77 packages	(registry)

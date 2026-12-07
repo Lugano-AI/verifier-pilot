@@ -1,0 +1,1 @@
+payload module_id character 2 (outside the PCRs): COSE byte offset 25 0x30 -> 0x31. Nothing else changed.

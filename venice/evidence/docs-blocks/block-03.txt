@@ -1,0 +1,6 @@
+# Generate a random 32-byte nonce (prevents replay attacks)
+NONCE=$(openssl rand -hex 32)
+
+# Fetch attestation
+curl "https://api.venice.ai/api/v1/tee/attestation?model=e2ee-qwen3-6-35b-a3b&nonce=$NONCE" \
+  -H "Authorization: Bearer $API_KEY_VENICE"

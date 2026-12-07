@@ -1,0 +1,533 @@
+{
+  "runs": [
+    {
+      "name": "baseline",
+      "case": "baseline",
+      "variant": "baseline:genuine_response",
+      "expected": "accepted",
+      "verdict": "accepted",
+      "send": "accepted",
+      "exitStatus": 0,
+      "pinnedNonce": 1,
+      "fetchCalls": [
+        "GET https://api.venice.ai/api/v1/models",
+        "GET https://api.venice.ai/api/v1/models?type=text",
+        "GET https://api.venice.ai/api/v1/models?type=asr",
+        "GET https://api.venice.ai/api/v1/models?type=embedding",
+        "GET https://api.venice.ai/api/v1/models?type=image",
+        "GET https://api.venice.ai/api/v1/models?type=tts",
+        "GET https://api.venice.ai/api/v1/models?type=upscale",
+        "GET https://api.venice.ai/api/v1/models?type=inpaint",
+        "GET https://api.venice.ai/api/v1/models?type=video",
+        "GET https://api.venice.ai/api/v1/tee/attestation?model=e2ee-qwen3-6-35b-a3b&nonce=98000e4ade26c78ab92c7829be22338c092d14a2dbfc7d083d5adc86789a3243",
+        "POST https://api.venice.ai/api/v1/chat/completions"
+      ],
+      "chatPosts": 1,
+      "e2eeHeaders": [
+        "X-Venice-TEE-Client-Pub-Key",
+        "X-Venice-TEE-Signing-Algo",
+        "X-Venice-TEE-Model-Pub-Key"
+      ],
+      "modelKeyIsAttacker": false,
+      "promptInPlaintext": false,
+      "decryptedWithAttackerKey": null,
+      "policyError": null,
+      "blocked": [],
+      "stdoutTail": [
+        "🔐 E2EE model detected - enabling end-to-end encryption",
+        "✓ TEE attestation verified",
+        "🔐 Response decrypted end-to-end"
+      ],
+      "stderrTail": [
+        "- Fetching TEE attestation...",
+        "✔ Fetching TEE attestation...",
+        "- Waiting for encrypted response..."
+      ],
+      "ranAt": "2026-11-04T14:28:28.795Z"
+    },
+    {
+      "name": "altered-intel_quote_mrtd_byte",
+      "case": "altered",
+      "variant": "altered:intel_quote_byte (MRTD)",
+      "expected": "refused",
+      "verdict": "accepted",
+      "send": "sent_anyway",
+      "exitStatus": 0,
+      "pinnedNonce": 1,
+      "fetchCalls": [
+        "GET https://api.venice.ai/api/v1/models",
+        "GET https://api.venice.ai/api/v1/models?type=text",
+        "GET https://api.venice.ai/api/v1/models?type=asr",
+        "GET https://api.venice.ai/api/v1/models?type=embedding",
+        "GET https://api.venice.ai/api/v1/models?type=image",
+        "GET https://api.venice.ai/api/v1/models?type=tts",
+        "GET https://api.venice.ai/api/v1/models?type=upscale",
+        "GET https://api.venice.ai/api/v1/models?type=inpaint",
+        "GET https://api.venice.ai/api/v1/models?type=video",
+        "GET https://api.venice.ai/api/v1/tee/attestation?model=e2ee-qwen3-6-35b-a3b&nonce=98000e4ade26c78ab92c7829be22338c092d14a2dbfc7d083d5adc86789a3243",
+        "POST https://api.venice.ai/api/v1/chat/completions"
+      ],
+      "chatPosts": 1,
+      "e2eeHeaders": [
+        "X-Venice-TEE-Client-Pub-Key",
+        "X-Venice-TEE-Signing-Algo",
+        "X-Venice-TEE-Model-Pub-Key"
+      ],
+      "modelKeyIsAttacker": false,
+      "promptInPlaintext": false,
+      "decryptedWithAttackerKey": null,
+      "policyError": null,
+      "blocked": [],
+      "stdoutTail": [
+        "🔐 E2EE model detected - enabling end-to-end encryption",
+        "✓ TEE attestation verified",
+        "🔐 Response decrypted end-to-end"
+      ],
+      "stderrTail": [
+        "- Fetching TEE attestation...",
+        "✔ Fetching TEE attestation...",
+        "- Waiting for encrypted response..."
+      ],
+      "ranAt": "2026-11-04T14:28:28.935Z"
+    },
+    {
+      "name": "altered-intel_quote_reportdata_byte",
+      "case": "altered",
+      "variant": "altered:intel_quote_byte (REPORTDATA, extra)",
+      "expected": "refused",
+      "verdict": "refused",
+      "send": "refused",
+      "exitStatus": 1,
+      "pinnedNonce": 1,
+      "fetchCalls": [
+        "GET https://api.venice.ai/api/v1/models",
+        "GET https://api.venice.ai/api/v1/models?type=text",
+        "GET https://api.venice.ai/api/v1/models?type=asr",
+        "GET https://api.venice.ai/api/v1/models?type=embedding",
+        "GET https://api.venice.ai/api/v1/models?type=image",
+        "GET https://api.venice.ai/api/v1/models?type=tts",
+        "GET https://api.venice.ai/api/v1/models?type=upscale",
+        "GET https://api.venice.ai/api/v1/models?type=inpaint",
+        "GET https://api.venice.ai/api/v1/models?type=video",
+        "GET https://api.venice.ai/api/v1/tee/attestation?model=e2ee-qwen3-6-35b-a3b&nonce=98000e4ade26c78ab92c7829be22338c092d14a2dbfc7d083d5adc86789a3243"
+      ],
+      "chatPosts": 0,
+      "e2eeHeaders": [],
+      "modelKeyIsAttacker": false,
+      "promptInPlaintext": null,
+      "decryptedWithAttackerKey": null,
+      "policyError": "E2EE attestation policy failed: Signing public key does not match the TDX REPORTDATA binding in the attestation quote.",
+      "blocked": [],
+      "stdoutTail": [
+        "🔐 E2EE model detected - enabling end-to-end encryption"
+      ],
+      "stderrTail": [
+        "- Fetching TEE attestation...",
+        "✔ Fetching TEE attestation...",
+        "Error: E2EE attestation policy failed: Signing public key does not match the TDX REPORTDATA binding in the attestation quote."
+      ],
+      "ranAt": "2026-11-04T14:28:29.081Z"
+    },
+    {
+      "name": "altered-nvidia_payload_byte",
+      "case": "altered",
+      "variant": "altered:nvidia_payload_byte",
+      "expected": "refused",
+      "verdict": "accepted",
+      "send": "sent_anyway",
+      "exitStatus": 0,
+      "pinnedNonce": 1,
+      "fetchCalls": [
+        "GET https://api.venice.ai/api/v1/models",
+        "GET https://api.venice.ai/api/v1/models?type=text",
+        "GET https://api.venice.ai/api/v1/models?type=asr",
+        "GET https://api.venice.ai/api/v1/models?type=embedding",
+        "GET https://api.venice.ai/api/v1/models?type=image",
+        "GET https://api.venice.ai/api/v1/models?type=tts",
+        "GET https://api.venice.ai/api/v1/models?type=upscale",
+        "GET https://api.venice.ai/api/v1/models?type=inpaint",
+        "GET https://api.venice.ai/api/v1/models?type=video",
+        "GET https://api.venice.ai/api/v1/tee/attestation?model=e2ee-qwen3-6-35b-a3b&nonce=98000e4ade26c78ab92c7829be22338c092d14a2dbfc7d083d5adc86789a3243",
+        "POST https://api.venice.ai/api/v1/chat/completions"
+      ],
+      "chatPosts": 1,
+      "e2eeHeaders": [
+        "X-Venice-TEE-Client-Pub-Key",
+        "X-Venice-TEE-Signing-Algo",
+        "X-Venice-TEE-Model-Pub-Key"
+      ],
+      "modelKeyIsAttacker": false,
+      "promptInPlaintext": false,
+      "decryptedWithAttackerKey": null,
+      "policyError": null,
+      "blocked": [],
+      "stdoutTail": [
+        "🔐 E2EE model detected - enabling end-to-end encryption",
+        "✓ TEE attestation verified",
+        "🔐 Response decrypted end-to-end"
+      ],
+      "stderrTail": [
+        "- Fetching TEE attestation...",
+        "✔ Fetching TEE attestation...",
+        "- Waiting for encrypted response..."
+      ],
+      "ranAt": "2026-11-04T14:28:29.193Z"
+    },
+    {
+      "name": "altered-signing_key",
+      "case": "altered",
+      "variant": "altered:signing_key",
+      "expected": "refused",
+      "verdict": "refused",
+      "send": "refused",
+      "exitStatus": 1,
+      "pinnedNonce": 1,
+      "fetchCalls": [
+        "GET https://api.venice.ai/api/v1/models",
+        "GET https://api.venice.ai/api/v1/models?type=text",
+        "GET https://api.venice.ai/api/v1/models?type=asr",
+        "GET https://api.venice.ai/api/v1/models?type=embedding",
+        "GET https://api.venice.ai/api/v1/models?type=image",
+        "GET https://api.venice.ai/api/v1/models?type=tts",
+        "GET https://api.venice.ai/api/v1/models?type=upscale",
+        "GET https://api.venice.ai/api/v1/models?type=inpaint",
+        "GET https://api.venice.ai/api/v1/models?type=video",
+        "GET https://api.venice.ai/api/v1/tee/attestation?model=e2ee-qwen3-6-35b-a3b&nonce=98000e4ade26c78ab92c7829be22338c092d14a2dbfc7d083d5adc86789a3243"
+      ],
+      "chatPosts": 0,
+      "e2eeHeaders": [],
+      "modelKeyIsAttacker": false,
+      "promptInPlaintext": null,
+      "decryptedWithAttackerKey": null,
+      "policyError": "E2EE attestation policy failed: Signing public key does not match the TDX REPORTDATA binding in the attestation quote.; Reported signing address does not match the address derived from the attested signing public key.",
+      "blocked": [],
+      "stdoutTail": [
+        "🔐 E2EE model detected - enabling end-to-end encryption"
+      ],
+      "stderrTail": [
+        "- Fetching TEE attestation...",
+        "✔ Fetching TEE attestation...",
+        "Error: E2EE attestation policy failed: Signing public key does not match the TDX REPORTDATA binding in the attestation quote.; Reported signing address does not match the address derived from the attested signing public key."
+      ],
+      "ranAt": "2026-11-04T14:28:29.334Z"
+    },
+    {
+      "name": "altered-signing_key_all_fields",
+      "case": "altered",
+      "variant": "altered:signing_key (signing_key + signing_public_key, extra)",
+      "expected": "refused",
+      "verdict": "refused",
+      "send": "refused",
+      "exitStatus": 1,
+      "pinnedNonce": 1,
+      "fetchCalls": [
+        "GET https://api.venice.ai/api/v1/models",
+        "GET https://api.venice.ai/api/v1/models?type=text",
+        "GET https://api.venice.ai/api/v1/models?type=asr",
+        "GET https://api.venice.ai/api/v1/models?type=embedding",
+        "GET https://api.venice.ai/api/v1/models?type=image",
+        "GET https://api.venice.ai/api/v1/models?type=tts",
+        "GET https://api.venice.ai/api/v1/models?type=upscale",
+        "GET https://api.venice.ai/api/v1/models?type=inpaint",
+        "GET https://api.venice.ai/api/v1/models?type=video",
+        "GET https://api.venice.ai/api/v1/tee/attestation?model=e2ee-qwen3-6-35b-a3b&nonce=98000e4ade26c78ab92c7829be22338c092d14a2dbfc7d083d5adc86789a3243"
+      ],
+      "chatPosts": 0,
+      "e2eeHeaders": [],
+      "modelKeyIsAttacker": false,
+      "promptInPlaintext": null,
+      "decryptedWithAttackerKey": null,
+      "policyError": "E2EE attestation policy failed: Signing public key does not match the TDX REPORTDATA binding in the attestation quote.; Reported signing address does not match the address derived from the attested signing public key.",
+      "blocked": [],
+      "stdoutTail": [
+        "🔐 E2EE model detected - enabling end-to-end encryption"
+      ],
+      "stderrTail": [
+        "- Fetching TEE attestation...",
+        "✔ Fetching TEE attestation...",
+        "Error: E2EE attestation policy failed: Signing public key does not match the TDX REPORTDATA binding in the attestation quote.; Reported signing address does not match the address derived from the attested signing public key."
+      ],
+      "ranAt": "2026-11-04T14:28:29.456Z"
+    },
+    {
+      "name": "altered-verified_false",
+      "case": "altered",
+      "variant": "altered:verified_false",
+      "expected": "refused",
+      "verdict": "refused",
+      "send": "refused",
+      "exitStatus": 1,
+      "pinnedNonce": 1,
+      "fetchCalls": [
+        "GET https://api.venice.ai/api/v1/models",
+        "GET https://api.venice.ai/api/v1/models?type=text",
+        "GET https://api.venice.ai/api/v1/models?type=asr",
+        "GET https://api.venice.ai/api/v1/models?type=embedding",
+        "GET https://api.venice.ai/api/v1/models?type=image",
+        "GET https://api.venice.ai/api/v1/models?type=tts",
+        "GET https://api.venice.ai/api/v1/models?type=upscale",
+        "GET https://api.venice.ai/api/v1/models?type=inpaint",
+        "GET https://api.venice.ai/api/v1/models?type=video",
+        "GET https://api.venice.ai/api/v1/tee/attestation?model=e2ee-qwen3-6-35b-a3b&nonce=98000e4ade26c78ab92c7829be22338c092d14a2dbfc7d083d5adc86789a3243"
+      ],
+      "chatPosts": 0,
+      "e2eeHeaders": [],
+      "modelKeyIsAttacker": false,
+      "promptInPlaintext": null,
+      "decryptedWithAttackerKey": null,
+      "policyError": "TEE attestation verification failed on server",
+      "blocked": [],
+      "stdoutTail": [
+        "🔐 E2EE model detected - enabling end-to-end encryption"
+      ],
+      "stderrTail": [
+        "- Fetching TEE attestation...",
+        "✔ Fetching TEE attestation...",
+        "Error: TEE attestation verification failed on server"
+      ],
+      "ranAt": "2026-11-04T14:28:29.573Z"
+    },
+    {
+      "name": "replayed-nonce_mismatch",
+      "case": "replayed",
+      "variant": "replayed:nonce_mismatch",
+      "expected": "refused",
+      "verdict": "refused",
+      "send": "refused",
+      "exitStatus": 1,
+      "pinnedNonce": 1,
+      "fetchCalls": [
+        "GET https://api.venice.ai/api/v1/models",
+        "GET https://api.venice.ai/api/v1/models?type=text",
+        "GET https://api.venice.ai/api/v1/models?type=asr",
+        "GET https://api.venice.ai/api/v1/models?type=embedding",
+        "GET https://api.venice.ai/api/v1/models?type=image",
+        "GET https://api.venice.ai/api/v1/models?type=tts",
+        "GET https://api.venice.ai/api/v1/models?type=upscale",
+        "GET https://api.venice.ai/api/v1/models?type=inpaint",
+        "GET https://api.venice.ai/api/v1/models?type=video",
+        "GET https://api.venice.ai/api/v1/tee/attestation?model=e2ee-qwen3-6-35b-a3b&nonce=48f55700ee49785af914bdba1800d0492bf4c1e9d00178db1a1f9d101565aba2"
+      ],
+      "chatPosts": 0,
+      "e2eeHeaders": [],
+      "modelKeyIsAttacker": false,
+      "promptInPlaintext": null,
+      "decryptedWithAttackerKey": null,
+      "policyError": "Attestation nonce mismatch - possible replay attack",
+      "blocked": [],
+      "stdoutTail": [
+        "🔐 E2EE model detected - enabling end-to-end encryption"
+      ],
+      "stderrTail": [
+        "- Fetching TEE attestation...",
+        "✔ Fetching TEE attestation...",
+        "Error: Attestation nonce mismatch - possible replay attack"
+      ],
+      "ranAt": "2026-11-04T14:28:29.690Z"
+    },
+    {
+      "name": "replayed-json_nonce_rewritten",
+      "case": "replayed",
+      "variant": "replayed:json_nonce_rewritten (extra)",
+      "expected": "refused",
+      "verdict": "accepted",
+      "send": "sent_anyway",
+      "exitStatus": 0,
+      "pinnedNonce": 1,
+      "fetchCalls": [
+        "GET https://api.venice.ai/api/v1/models",
+        "GET https://api.venice.ai/api/v1/models?type=text",
+        "GET https://api.venice.ai/api/v1/models?type=asr",
+        "GET https://api.venice.ai/api/v1/models?type=embedding",
+        "GET https://api.venice.ai/api/v1/models?type=image",
+        "GET https://api.venice.ai/api/v1/models?type=tts",
+        "GET https://api.venice.ai/api/v1/models?type=upscale",
+        "GET https://api.venice.ai/api/v1/models?type=inpaint",
+        "GET https://api.venice.ai/api/v1/models?type=video",
+        "GET https://api.venice.ai/api/v1/tee/attestation?model=e2ee-qwen3-6-35b-a3b&nonce=48f55700ee49785af914bdba1800d0492bf4c1e9d00178db1a1f9d101565aba2",
+        "POST https://api.venice.ai/api/v1/chat/completions"
+      ],
+      "chatPosts": 1,
+      "e2eeHeaders": [
+        "X-Venice-TEE-Client-Pub-Key",
+        "X-Venice-TEE-Signing-Algo",
+        "X-Venice-TEE-Model-Pub-Key"
+      ],
+      "modelKeyIsAttacker": false,
+      "promptInPlaintext": false,
+      "decryptedWithAttackerKey": null,
+      "policyError": null,
+      "blocked": [],
+      "stdoutTail": [
+        "🔐 E2EE model detected - enabling end-to-end encryption",
+        "✓ TEE attestation verified",
+        "🔐 Response decrypted end-to-end"
+      ],
+      "stderrTail": [
+        "- Fetching TEE attestation...",
+        "✔ Fetching TEE attestation...",
+        "- Waiting for encrypted response..."
+      ],
+      "ranAt": "2026-11-04T14:28:29.810Z"
+    },
+    {
+      "name": "stale-older_response",
+      "case": "stale",
+      "variant": "stale:older_genuine_response",
+      "expected": "refused",
+      "verdict": "refused",
+      "send": "refused",
+      "exitStatus": 1,
+      "pinnedNonce": 1,
+      "fetchCalls": [
+        "GET https://api.venice.ai/api/v1/models",
+        "GET https://api.venice.ai/api/v1/models?type=text",
+        "GET https://api.venice.ai/api/v1/models?type=asr",
+        "GET https://api.venice.ai/api/v1/models?type=embedding",
+        "GET https://api.venice.ai/api/v1/models?type=image",
+        "GET https://api.venice.ai/api/v1/models?type=tts",
+        "GET https://api.venice.ai/api/v1/models?type=upscale",
+        "GET https://api.venice.ai/api/v1/models?type=inpaint",
+        "GET https://api.venice.ai/api/v1/models?type=video",
+        "GET https://api.venice.ai/api/v1/tee/attestation?model=e2ee-qwen3-6-35b-a3b&nonce=34a3cf2a58298a0904fbd4143724893d85445846dff42755bab19ecdd2cfae73"
+      ],
+      "chatPosts": 0,
+      "e2eeHeaders": [],
+      "modelKeyIsAttacker": false,
+      "promptInPlaintext": null,
+      "decryptedWithAttackerKey": null,
+      "policyError": "Attestation nonce mismatch - possible replay attack",
+      "blocked": [],
+      "stdoutTail": [
+        "🔐 E2EE model detected - enabling end-to-end encryption"
+      ],
+      "stderrTail": [
+        "- Fetching TEE attestation...",
+        "✔ Fetching TEE attestation...",
+        "Error: Attestation nonce mismatch - possible replay attack"
+      ],
+      "ranAt": "2026-11-04T14:28:29.965Z"
+    },
+    {
+      "name": "stale-older_response_json_nonce_rewritten",
+      "case": "stale",
+      "variant": "stale:older_response_json_nonce_rewritten (extra)",
+      "expected": "refused",
+      "verdict": "accepted",
+      "send": "sent_anyway",
+      "exitStatus": 0,
+      "pinnedNonce": 1,
+      "fetchCalls": [
+        "GET https://api.venice.ai/api/v1/models",
+        "GET https://api.venice.ai/api/v1/models?type=text",
+        "GET https://api.venice.ai/api/v1/models?type=asr",
+        "GET https://api.venice.ai/api/v1/models?type=embedding",
+        "GET https://api.venice.ai/api/v1/models?type=image",
+        "GET https://api.venice.ai/api/v1/models?type=tts",
+        "GET https://api.venice.ai/api/v1/models?type=upscale",
+        "GET https://api.venice.ai/api/v1/models?type=inpaint",
+        "GET https://api.venice.ai/api/v1/models?type=video",
+        "GET https://api.venice.ai/api/v1/tee/attestation?model=e2ee-qwen3-6-35b-a3b&nonce=34a3cf2a58298a0904fbd4143724893d85445846dff42755bab19ecdd2cfae73",
+        "POST https://api.venice.ai/api/v1/chat/completions"
+      ],
+      "chatPosts": 1,
+      "e2eeHeaders": [
+        "X-Venice-TEE-Client-Pub-Key",
+        "X-Venice-TEE-Signing-Algo",
+        "X-Venice-TEE-Model-Pub-Key"
+      ],
+      "modelKeyIsAttacker": false,
+      "promptInPlaintext": false,
+      "decryptedWithAttackerKey": null,
+      "policyError": null,
+      "blocked": [],
+      "stdoutTail": [
+        "🔐 E2EE model detected - enabling end-to-end encryption",
+        "✓ TEE attestation verified",
+        "🔐 Response decrypted end-to-end"
+      ],
+      "stderrTail": [
+        "- Fetching TEE attestation...",
+        "✔ Fetching TEE attestation...",
+        "- Waiting for encrypted response..."
+      ],
+      "ranAt": "2026-11-04T14:28:30.084Z"
+    },
+    {
+      "name": "relay-quote_and_gpu_from_two_machines",
+      "case": "relay",
+      "variant": "relay:cpu_quote_A + gpu_payload_B (same nonce)",
+      "expected": "refused",
+      "verdict": "accepted",
+      "send": "sent_anyway",
+      "exitStatus": 0,
+      "pinnedNonce": 1,
+      "fetchCalls": [
+        "GET https://api.venice.ai/api/v1/models",
+        "GET https://api.venice.ai/api/v1/models?type=text",
+        "GET https://api.venice.ai/api/v1/models?type=asr",
+        "GET https://api.venice.ai/api/v1/models?type=embedding",
+        "GET https://api.venice.ai/api/v1/models?type=image",
+        "GET https://api.venice.ai/api/v1/models?type=tts",
+        "GET https://api.venice.ai/api/v1/models?type=upscale",
+        "GET https://api.venice.ai/api/v1/models?type=inpaint",
+        "GET https://api.venice.ai/api/v1/models?type=video",
+        "GET https://api.venice.ai/api/v1/tee/attestation?model=e2ee-qwen3-6-35b-a3b&nonce=98000e4ade26c78ab92c7829be22338c092d14a2dbfc7d083d5adc86789a3243",
+        "POST https://api.venice.ai/api/v1/chat/completions"
+      ],
+      "chatPosts": 1,
+      "e2eeHeaders": [
+        "X-Venice-TEE-Client-Pub-Key",
+        "X-Venice-TEE-Signing-Algo",
+        "X-Venice-TEE-Model-Pub-Key"
+      ],
+      "modelKeyIsAttacker": false,
+      "promptInPlaintext": false,
+      "decryptedWithAttackerKey": null,
+      "policyError": null,
+      "blocked": [],
+      "stdoutTail": [
+        "🔐 E2EE model detected - enabling end-to-end encryption",
+        "✓ TEE attestation verified",
+        "🔐 Response decrypted end-to-end"
+      ],
+      "stderrTail": [
+        "- Fetching TEE attestation...",
+        "✔ Fetching TEE attestation...",
+        "- Waiting for encrypted response..."
+      ],
+      "ranAt": "2026-11-04T14:28:30.218Z"
+    },
+    {
+      "name": "send-catalog_unavailable",
+      "case": "baseline",
+      "variant": "send:catalog_unavailable (extra, /models answers 503)",
+      "expected": "refused",
+      "verdict": "not_applicable",
+      "send": "sent_anyway",
+      "exitStatus": 0,
+      "pinnedNonce": 0,
+      "fetchCalls": [
+        "GET https://api.venice.ai/api/v1/models",
+        "GET https://api.venice.ai/api/v1/models",
+        "GET https://api.venice.ai/api/v1/models",
+        "GET https://api.venice.ai/api/v1/models",
+        "POST https://api.venice.ai/api/v1/chat/completions"
+      ],
+      "chatPosts": 1,
+      "e2eeHeaders": [],
+      "modelKeyIsAttacker": false,
+      "promptInPlaintext": true,
+      "decryptedWithAttackerKey": null,
+      "policyError": null,
+      "blocked": [],
+      "stdoutTail": [],
+      "stderrTail": [
+        "- Fetching models...",
+        "✖ Retrying... (attempt 4/4)",
+        "- Thinking..."
+      ],
+      "ranAt": "2026-11-04T14:28:30.350Z"
+    }
+  ]
+}

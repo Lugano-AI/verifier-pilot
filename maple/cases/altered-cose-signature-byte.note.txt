@@ -1,0 +1,1 @@
+COSE_Sign1 signature byte 10 of 96: COSE byte offset 4445 0x06 -> 0x07. Nothing else changed.

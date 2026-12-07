@@ -1,0 +1,1309 @@
+[
+  {
+    "verifier": "tinfoil-go (verify package and enclave client)",
+    "version": "v0.17.0-rc.7+1 (module github.com/tinfoilsh/tinfoil-go)",
+    "commit": "511d10c2a2d8450097f196eece86f524f1c06bf5",
+    "case": "baseline",
+    "variant": "baseline:capture_time",
+    "level": "verdict",
+    "inputs": [
+      {
+        "path": "tinfoil/evidence/tinfoil-v3-capture.json",
+        "sha256": "1fa0bc4e0f0bdb5a7bc6b9bcd59752e46e91e838643f63cafae55b7c8fb1ec33"
+      },
+      {
+        "path": "tinfoil/evidence/nonce-capture.txt",
+        "sha256": "821190094a44cff65d72bc4d28cc3b3ed48735de34d0c4d39d391ee6969f080b"
+      }
+    ],
+    "expected": "accepted",
+    "observed": "accepted",
+    "detail": "VerifyV3At at the capture instant 2026-11-04T14:10:42Z. Accepted; FreshnessExpiresAt=2026-11-10T19:38:12Z, code_tag=v0.0.169, measurement=64480179f73a29338a1fb1ea6bb7579524e757e50f91af9cce52acfc570469eb5356b136c230fdb49a54b0f37b42c2bb.",
+    "code_ref": "verify/verifier.go:192-275",
+    "command": "tinfoilpilot verdict -doc evidence/tinfoil-v3-capture.json -nonce 0a00cc48706fd77d5bc77b9a70587bcaa0c5aca6a1f8c8e1d9910c119bbe6b05 -at 1793801442",
+    "ran_at_utc": "2026-11-04T14:15:59Z",
+    "network": "none"
+  },
+  {
+    "verifier": "tinfoil-go (verify package and enclave client)",
+    "version": "v0.17.0-rc.7+1 (module github.com/tinfoilsh/tinfoil-go)",
+    "commit": "511d10c2a2d8450097f196eece86f524f1c06bf5",
+    "case": "baseline",
+    "variant": "baseline:now_VerifyV3",
+    "level": "verdict",
+    "inputs": [
+      {
+        "path": "tinfoil/evidence/tinfoil-v3-capture.json",
+        "sha256": "1fa0bc4e0f0bdb5a7bc6b9bcd59752e46e91e838643f63cafae55b7c8fb1ec33"
+      },
+      {
+        "path": "tinfoil/evidence/nonce-capture.txt",
+        "sha256": "821190094a44cff65d72bc4d28cc3b3ed48735de34d0c4d39d391ee6969f080b"
+      }
+    ],
+    "expected": "accepted",
+    "observed": "accepted",
+    "detail": "VerifyV3 with the real clock, about 4 minutes after capture. Accepted; FreshnessExpiresAt=2026-11-10T19:38:12Z, code_tag=v0.0.169, measurement=64480179f73a29338a1fb1ea6bb7579524e757e50f91af9cce52acfc570469eb5356b136c230fdb49a54b0f37b42c2bb.",
+    "code_ref": "verify/verifier.go:177-179",
+    "command": "tinfoilpilot verdict -doc evidence/tinfoil-v3-capture.json -nonce 0a00cc48706fd77d5bc77b9a70587bcaa0c5aca6a1f8c8e1d9910c119bbe6b05 -at now",
+    "ran_at_utc": "2026-11-04T14:15:59Z",
+    "network": "none"
+  },
+  {
+    "verifier": "tinfoil-go (verify package and enclave client)",
+    "version": "v0.17.0-rc.7+1 (module github.com/tinfoilsh/tinfoil-go)",
+    "commit": "511d10c2a2d8450097f196eece86f524f1c06bf5",
+    "case": "baseline",
+    "variant": "baseline:second_document",
+    "level": "verdict",
+    "inputs": [
+      {
+        "path": "tinfoil/evidence/tinfoil-v3-curl.json",
+        "sha256": "b26ef495d7859b870fc98e4255cffcf527086d1f1746d8537445f01a38029a64"
+      },
+      {
+        "path": "tinfoil/evidence/nonce-curl.txt",
+        "sha256": "fdad08696ab00bf7608fc0e23de548a0d4e00cebecc11c62e6db87e23f8448e0"
+      }
+    ],
+    "expected": "accepted",
+    "observed": "accepted",
+    "detail": "Second genuine document, fetched by curl, at its fetch time. Accepted; FreshnessExpiresAt=2026-11-10T19:38:12Z, code_tag=v0.0.169, measurement=64480179f73a29338a1fb1ea6bb7579524e757e50f91af9cce52acfc570469eb5356b136c230fdb49a54b0f37b42c2bb.",
+    "code_ref": "verify/verifier.go:192-275",
+    "command": "tinfoilpilot verdict -doc evidence/tinfoil-v3-curl.json -nonce f14436ec2e2224afeaacdf856004810f26e5047c94172e492963582fdc22f540 -at 2026-11-04T14:11:09Z",
+    "ran_at_utc": "2026-11-04T14:15:59Z",
+    "network": "none"
+  },
+  {
+    "verifier": "tinfoil-go (verify package and enclave client)",
+    "version": "v0.17.0-rc.7+1 (module github.com/tinfoilsh/tinfoil-go)",
+    "commit": "511d10c2a2d8450097f196eece86f524f1c06bf5",
+    "case": "stale",
+    "variant": "stale:freshness_expired",
+    "level": "verdict",
+    "inputs": [
+      {
+        "path": "tinfoil/evidence/tinfoil-v3-capture.json",
+        "sha256": "1fa0bc4e0f0bdb5a7bc6b9bcd59752e46e91e838643f63cafae55b7c8fb1ec33"
+      },
+      {
+        "path": "tinfoil/evidence/nonce-capture.txt",
+        "sha256": "821190094a44cff65d72bc4d28cc3b3ed48735de34d0c4d39d391ee6969f080b"
+      }
+    ],
+    "expected": "refused",
+    "observed": "refused",
+    "detail": "Default 7-day bound; clock 2026-11-10T19:38:13Z, 1 s past FreshnessExpiresAt. *verify.VerificationError layer=provenance: verification error: provenance: verifying platform freshness: freshness witness is stale",
+    "code_ref": "verify/internal/endorsement/freshness.go:115-116 via verify/verifier.go:311",
+    "command": "tinfoilpilot verdict -doc evidence/tinfoil-v3-capture.json -nonce 0a00cc48706fd77d5bc77b9a70587bcaa0c5aca6a1f8c8e1d9910c119bbe6b05 -at 2026-11-10T19:38:13Z",
+    "ran_at_utc": "2026-11-04T14:15:59Z",
+    "network": "none"
+  },
+  {
+    "verifier": "tinfoil-go (verify package and enclave client)",
+    "version": "v0.17.0-rc.7+1 (module github.com/tinfoilsh/tinfoil-go)",
+    "commit": "511d10c2a2d8450097f196eece86f524f1c06bf5",
+    "case": "stale",
+    "variant": "stale:freshness_at_expiry_instant",
+    "level": "verdict",
+    "inputs": [
+      {
+        "path": "tinfoil/evidence/tinfoil-v3-capture.json",
+        "sha256": "1fa0bc4e0f0bdb5a7bc6b9bcd59752e46e91e838643f63cafae55b7c8fb1ec33"
+      },
+      {
+        "path": "tinfoil/evidence/nonce-capture.txt",
+        "sha256": "821190094a44cff65d72bc4d28cc3b3ed48735de34d0c4d39d391ee6969f080b"
+      }
+    ],
+    "expected": "accepted (boundary control: VerifyV3At bounds age with '>', the client's own check refuses this instant)",
+    "observed": "accepted",
+    "detail": "Clock exactly FreshnessExpiresAt 2026-11-10T19:38:12Z. Accepted; FreshnessExpiresAt=2026-11-10T19:38:12Z, code_tag=v0.0.169, measurement=64480179f73a29338a1fb1ea6bb7579524e757e50f91af9cce52acfc570469eb5356b136c230fdb49a54b0f37b42c2bb.",
+    "code_ref": "verify/internal/endorsement/freshness.go:115-116; client side internal/enclave/enclave.go:172",
+    "command": "tinfoilpilot verdict -doc evidence/tinfoil-v3-capture.json -nonce 0a00cc48706fd77d5bc77b9a70587bcaa0c5aca6a1f8c8e1d9910c119bbe6b05 -at 2026-11-10T19:38:12Z",
+    "ran_at_utc": "2026-11-04T14:15:59Z",
+    "network": "none"
+  },
+  {
+    "verifier": "tinfoil-go (verify package and enclave client)",
+    "version": "v0.17.0-rc.7+1 (module github.com/tinfoilsh/tinfoil-go)",
+    "commit": "511d10c2a2d8450097f196eece86f524f1c06bf5",
+    "case": "stale",
+    "variant": "stale:crl_next_update_passed",
+    "level": "verdict",
+    "inputs": [
+      {
+        "path": "tinfoil/evidence/tinfoil-v3-capture.json",
+        "sha256": "1fa0bc4e0f0bdb5a7bc6b9bcd59752e46e91e838643f63cafae55b7c8fb1ec33"
+      },
+      {
+        "path": "tinfoil/evidence/nonce-capture.txt",
+        "sha256": "821190094a44cff65d72bc4d28cc3b3ed48735de34d0c4d39d391ee6969f080b"
+      }
+    ],
+    "expected": "refused",
+    "observed": "refused",
+    "detail": "Default policy; clock 2026-12-09T01:00:01Z, 1 s past the AMD CRL next_update. The freshness check runs first and decides. *verify.VerificationError layer=provenance: verification error: provenance: verifying code freshness: freshness witness is stale",
+    "code_ref": "verify/internal/endorsement/freshness.go:115-116 via verify/verifier.go:307",
+    "command": "tinfoilpilot verdict -doc evidence/tinfoil-v3-capture.json -nonce 0a00cc48706fd77d5bc77b9a70587bcaa0c5aca6a1f8c8e1d9910c119bbe6b05 -at 2026-12-09T01:00:01Z",
+    "ran_at_utc": "2026-11-04T14:15:59Z",
+    "network": "none"
+  },
+  {
+    "verifier": "tinfoil-go (verify package and enclave client)",
+    "version": "v0.17.0-rc.7+1 (module github.com/tinfoilsh/tinfoil-go)",
+    "commit": "511d10c2a2d8450097f196eece86f524f1c06bf5",
+    "case": "stale",
+    "variant": "stale:crl_next_update_passed+freshness_max_age_10y",
+    "level": "verdict",
+    "inputs": [
+      {
+        "path": "tinfoil/evidence/tinfoil-v3-capture.json",
+        "sha256": "1fa0bc4e0f0bdb5a7bc6b9bcd59752e46e91e838643f63cafae55b7c8fb1ec33"
+      },
+      {
+        "path": "tinfoil/evidence/nonce-capture.txt",
+        "sha256": "821190094a44cff65d72bc4d28cc3b3ed48735de34d0c4d39d391ee6969f080b"
+      }
+    ],
+    "expected": "refused",
+    "observed": "refused",
+    "detail": "Option verify.WithFreshnessMaxAge(87600h) so the CRL window decides; clock 2026-12-09T01:00:01Z. *verify.VerificationError layer=quote: verification error: quote: amd-crl collateral is outside its validity window (this_update 2026-10-27T06:22:46Z, next_update 2026-12-09T01:00:00Z)",
+    "code_ref": "verify/internal/quote/sev/authenticate.go:192-194",
+    "command": "tinfoilpilot verdict -doc evidence/tinfoil-v3-capture.json -nonce 0a00cc48706fd77d5bc77b9a70587bcaa0c5aca6a1f8c8e1d9910c119bbe6b05 -at 2026-12-09T01:00:01Z -freshness-max-age 87600h",
+    "ran_at_utc": "2026-11-04T14:15:59Z",
+    "network": "none"
+  },
+  {
+    "verifier": "tinfoil-go (verify package and enclave client)",
+    "version": "v0.17.0-rc.7+1 (module github.com/tinfoilsh/tinfoil-go)",
+    "commit": "511d10c2a2d8450097f196eece86f524f1c06bf5",
+    "case": "stale",
+    "variant": "control:crl_next_update_minus_1s+freshness_max_age_10y",
+    "level": "verdict",
+    "inputs": [
+      {
+        "path": "tinfoil/evidence/tinfoil-v3-capture.json",
+        "sha256": "1fa0bc4e0f0bdb5a7bc6b9bcd59752e46e91e838643f63cafae55b7c8fb1ec33"
+      },
+      {
+        "path": "tinfoil/evidence/nonce-capture.txt",
+        "sha256": "821190094a44cff65d72bc4d28cc3b3ed48735de34d0c4d39d391ee6969f080b"
+      }
+    ],
+    "expected": "accepted (control)",
+    "observed": "accepted",
+    "detail": "Same option; clock 2026-12-09T00:59:59Z, 1 s before next_update. Shows the CRL boundary decides the row above. Accepted; FreshnessExpiresAt=2036-10-31T19:38:12Z, code_tag=v0.0.169, measurement=64480179f73a29338a1fb1ea6bb7579524e757e50f91af9cce52acfc570469eb5356b136c230fdb49a54b0f37b42c2bb.",
+    "code_ref": "verify/verifier.go:192-275",
+    "command": "tinfoilpilot verdict -doc evidence/tinfoil-v3-capture.json -nonce 0a00cc48706fd77d5bc77b9a70587bcaa0c5aca6a1f8c8e1d9910c119bbe6b05 -at 2026-12-09T00:59:59Z -freshness-max-age 87600h",
+    "ran_at_utc": "2026-11-04T14:15:59Z",
+    "network": "none"
+  },
+  {
+    "verifier": "tinfoil-go (verify package and enclave client)",
+    "version": "v0.17.0-rc.7+1 (module github.com/tinfoilsh/tinfoil-go)",
+    "commit": "511d10c2a2d8450097f196eece86f524f1c06bf5",
+    "case": "stale",
+    "variant": "stale:vcek_not_after_passed",
+    "level": "verdict",
+    "inputs": [
+      {
+        "path": "tinfoil/evidence/tinfoil-v3-capture.json",
+        "sha256": "1fa0bc4e0f0bdb5a7bc6b9bcd59752e46e91e838643f63cafae55b7c8fb1ec33"
+      },
+      {
+        "path": "tinfoil/evidence/nonce-capture.txt",
+        "sha256": "821190094a44cff65d72bc4d28cc3b3ed48735de34d0c4d39d391ee6969f080b"
+      }
+    ],
+    "expected": "refused",
+    "observed": "refused",
+    "detail": "Default policy; clock 2033-08-24T19:19:37Z, 1 s past the VCEK notAfter. The freshness check decides. *verify.VerificationError layer=provenance: verification error: provenance: verifying code freshness: freshness witness is stale",
+    "code_ref": "verify/internal/endorsement/freshness.go:115-116 via verify/verifier.go:307",
+    "command": "tinfoilpilot verdict -doc evidence/tinfoil-v3-capture.json -nonce 0a00cc48706fd77d5bc77b9a70587bcaa0c5aca6a1f8c8e1d9910c119bbe6b05 -at 2033-08-24T19:19:37Z",
+    "ran_at_utc": "2026-11-04T14:15:59Z",
+    "network": "none"
+  },
+  {
+    "verifier": "tinfoil-go (verify package and enclave client)",
+    "version": "v0.17.0-rc.7+1 (module github.com/tinfoilsh/tinfoil-go)",
+    "commit": "511d10c2a2d8450097f196eece86f524f1c06bf5",
+    "case": "stale",
+    "variant": "stale:vcek_not_after_passed+freshness_max_age_10y",
+    "level": "verdict",
+    "inputs": [
+      {
+        "path": "tinfoil/evidence/tinfoil-v3-capture.json",
+        "sha256": "1fa0bc4e0f0bdb5a7bc6b9bcd59752e46e91e838643f63cafae55b7c8fb1ec33"
+      },
+      {
+        "path": "tinfoil/evidence/nonce-capture.txt",
+        "sha256": "821190094a44cff65d72bc4d28cc3b3ed48735de34d0c4d39d391ee6969f080b"
+      }
+    ],
+    "expected": "refused",
+    "observed": "refused",
+    "detail": "Option WithFreshnessMaxAge(87600h); the CRL window check (before the certificate checks) decides. The VCEK validity check is never reached. *verify.VerificationError layer=quote: verification error: quote: amd-crl collateral is outside its validity window (this_update 2026-10-27T06:22:46Z, next_update 2026-12-09T01:00:00Z)",
+    "code_ref": "verify/internal/quote/sev/authenticate.go:192-194",
+    "command": "tinfoilpilot verdict -doc evidence/tinfoil-v3-capture.json -nonce 0a00cc48706fd77d5bc77b9a70587bcaa0c5aca6a1f8c8e1d9910c119bbe6b05 -at 2033-08-24T19:19:37Z -freshness-max-age 87600h",
+    "ran_at_utc": "2026-11-04T14:15:59Z",
+    "network": "none"
+  },
+  {
+    "verifier": "tinfoil-go (verify package and enclave client)",
+    "version": "v0.17.0-rc.7+1 (module github.com/tinfoilsh/tinfoil-go)",
+    "commit": "511d10c2a2d8450097f196eece86f524f1c06bf5",
+    "case": "replayed",
+    "variant": "replayed:different_nonce",
+    "level": "verdict",
+    "inputs": [
+      {
+        "path": "tinfoil/evidence/tinfoil-v3-capture.json",
+        "sha256": "1fa0bc4e0f0bdb5a7bc6b9bcd59752e46e91e838643f63cafae55b7c8fb1ec33"
+      },
+      {
+        "path": "tinfoil/cases/replayed-different-nonce.nonce.txt",
+        "sha256": "c6e4ab7e9b446d670ad465fd0797962ba801379e790aebe5fb00889a1246f3ce"
+      }
+    ],
+    "expected": "refused",
+    "observed": "refused",
+    "detail": "Genuine document, verifier told the client sent another nonce. *verify.VerificationError layer=envelope: verification error: envelope: challenge nonce does not match the expected nonce",
+    "code_ref": "verify/document/document.go:498-499",
+    "command": "tinfoilpilot verdict -doc evidence/tinfoil-v3-capture.json -nonce 9e90c2eeecfa5b105fb806438cef1e1d5144b4c03e66eb101a84a16c85d79b2b -at 1793801442",
+    "ran_at_utc": "2026-11-04T14:15:59Z",
+    "network": "none"
+  },
+  {
+    "verifier": "tinfoil-go (verify package and enclave client)",
+    "version": "v0.17.0-rc.7+1 (module github.com/tinfoilsh/tinfoil-go)",
+    "commit": "511d10c2a2d8450097f196eece86f524f1c06bf5",
+    "case": "replayed",
+    "variant": "replayed:nonce_field_rewritten",
+    "level": "verdict",
+    "inputs": [
+      {
+        "path": "tinfoil/cases/replayed-nonce-field-rewritten.json",
+        "sha256": "e810544505be4116646f34e195f7351938baac99cc849e356afcec25d430b0b2"
+      },
+      {
+        "path": "tinfoil/cases/replayed-different-nonce.nonce.txt",
+        "sha256": "c6e4ab7e9b446d670ad465fd0797962ba801379e790aebe5fb00889a1246f3ce"
+      }
+    ],
+    "expected": "refused",
+    "observed": "refused",
+    "detail": "challenge.nonce and report_data rewritten for the new nonce; the signed quote still binds the old REPORT_DATA. *verify.VerificationError layer=policy: verification error: policy: report field REPORT_DATA is e043eedd71805c361ac6ab6bbce7ae08d3a7ff3741bdd70a67b8399200cec9340000000000000000000000000000000000000000000000000000000000000000. Expect 5fcabe48e391f74187aa9de65b16660cc656719d8377630fa48a6cd2e2f0f1600000000000000000000000000000000000000000000000000000000000000000",
+    "code_ref": "go-sev-guest@v0.0.0-20260818055935-bec7bdb637fd validate/validate.go:361, called via verify/internal/quote/sev/expectations.go:45,59 and verify/verifier.go:252",
+    "command": "tinfoilpilot verdict -doc cases/replayed-nonce-field-rewritten.json -nonce 9e90c2eeecfa5b105fb806438cef1e1d5144b4c03e66eb101a84a16c85d79b2b -at 1793801442",
+    "ran_at_utc": "2026-11-04T14:15:59Z",
+    "network": "none"
+  },
+  {
+    "verifier": "tinfoil-go (verify package and enclave client)",
+    "version": "v0.17.0-rc.7+1 (module github.com/tinfoilsh/tinfoil-go)",
+    "commit": "511d10c2a2d8450097f196eece86f524f1c06bf5",
+    "case": "altered",
+    "variant": "altered:measurement_byte",
+    "level": "verdict",
+    "inputs": [
+      {
+        "path": "tinfoil/cases/altered-measurement-byte.json",
+        "sha256": "8ebd48792145cdaaeecb70e2f0845452bb02cfc155416b994701a955cb62f946"
+      },
+      {
+        "path": "tinfoil/evidence/nonce-capture.txt",
+        "sha256": "821190094a44cff65d72bc4d28cc3b3ed48735de34d0c4d39d391ee6969f080b"
+      }
+    ],
+    "expected": "refused",
+    "observed": "refused",
+    "detail": "SEV-SNP MEASUREMENT byte flipped; the VCEK signature over the report fails. *verify.VerificationError layer=quote: verification error: quote: report signature verification error: x509: ECDSA verification failure",
+    "code_ref": "go-sev-guest@v0.0.0-20260818055935-bec7bdb637fd verify/verify.go:534, called via verify/internal/quote/sev/authenticate.go:277",
+    "command": "tinfoilpilot verdict -doc cases/altered-measurement-byte.json -nonce 0a00cc48706fd77d5bc77b9a70587bcaa0c5aca6a1f8c8e1d9910c119bbe6b05 -at 1793801442",
+    "ran_at_utc": "2026-11-04T14:15:59Z",
+    "network": "none"
+  },
+  {
+    "verifier": "tinfoil-go (verify package and enclave client)",
+    "version": "v0.17.0-rc.7+1 (module github.com/tinfoilsh/tinfoil-go)",
+    "commit": "511d10c2a2d8450097f196eece86f524f1c06bf5",
+    "case": "altered",
+    "variant": "altered:quote_byte",
+    "level": "verdict",
+    "inputs": [
+      {
+        "path": "tinfoil/cases/altered-quote-byte.json",
+        "sha256": "e29eafb560fedb588a48f1b32d7798c71fc234549995d8f407a0647a645b8e09"
+      },
+      {
+        "path": "tinfoil/evidence/nonce-capture.txt",
+        "sha256": "821190094a44cff65d72bc4d28cc3b3ed48735de34d0c4d39d391ee6969f080b"
+      }
+    ],
+    "expected": "refused",
+    "observed": "refused",
+    "detail": "SEV-SNP REPORT_ID byte flipped. *verify.VerificationError layer=quote: verification error: quote: report signature verification error: x509: ECDSA verification failure",
+    "code_ref": "go-sev-guest@v0.0.0-20260818055935-bec7bdb637fd verify/verify.go:534, called via verify/internal/quote/sev/authenticate.go:277",
+    "command": "tinfoilpilot verdict -doc cases/altered-quote-byte.json -nonce 0a00cc48706fd77d5bc77b9a70587bcaa0c5aca6a1f8c8e1d9910c119bbe6b05 -at 1793801442",
+    "ran_at_utc": "2026-11-04T14:15:59Z",
+    "network": "none"
+  },
+  {
+    "verifier": "tinfoil-go (verify package and enclave client)",
+    "version": "v0.17.0-rc.7+1 (module github.com/tinfoilsh/tinfoil-go)",
+    "commit": "511d10c2a2d8450097f196eece86f524f1c06bf5",
+    "case": "altered",
+    "variant": "altered:signature_byte",
+    "level": "verdict",
+    "inputs": [
+      {
+        "path": "tinfoil/cases/altered-signature-byte.json",
+        "sha256": "9b0096c008196482ef9ade132a10ae3db9ac4efdac98924701f8c2d33be67166"
+      },
+      {
+        "path": "tinfoil/evidence/nonce-capture.txt",
+        "sha256": "821190094a44cff65d72bc4d28cc3b3ed48735de34d0c4d39d391ee6969f080b"
+      }
+    ],
+    "expected": "refused",
+    "observed": "refused",
+    "detail": "SEV-SNP signature R byte flipped. *verify.VerificationError layer=quote: verification error: quote: report signature verification error: x509: ECDSA verification failure",
+    "code_ref": "go-sev-guest@v0.0.0-20260818055935-bec7bdb637fd verify/verify.go:534, called via verify/internal/quote/sev/authenticate.go:277",
+    "command": "tinfoilpilot verdict -doc cases/altered-signature-byte.json -nonce 0a00cc48706fd77d5bc77b9a70587bcaa0c5aca6a1f8c8e1d9910c119bbe6b05 -at 1793801442",
+    "ran_at_utc": "2026-11-04T14:15:59Z",
+    "network": "none"
+  },
+  {
+    "verifier": "tinfoil-go (verify package and enclave client)",
+    "version": "v0.17.0-rc.7+1 (module github.com/tinfoilsh/tinfoil-go)",
+    "commit": "511d10c2a2d8450097f196eece86f524f1c06bf5",
+    "case": "altered",
+    "variant": "altered:crypto_material_hpke_key",
+    "level": "verdict",
+    "inputs": [
+      {
+        "path": "tinfoil/cases/altered-crypto-material-hpke-key.json",
+        "sha256": "6494a347c17f78d22c4e135f031ae31fac07da35792b0d74197b612e01aef5d6"
+      },
+      {
+        "path": "tinfoil/evidence/nonce-capture.txt",
+        "sha256": "821190094a44cff65d72bc4d28cc3b3ed48735de34d0c4d39d391ee6969f080b"
+      }
+    ],
+    "expected": "refused",
+    "observed": "refused",
+    "detail": "HPKE key changed in crypto_material; endorsed hash left as it was. *verify.VerificationError layer=envelope: verification error: envelope: crypto_material hash does not match cpu_evidence.endorsed.crypto_material_hash",
+    "code_ref": "verify/document/document.go:504-505",
+    "command": "tinfoilpilot verdict -doc cases/altered-crypto-material-hpke-key.json -nonce 0a00cc48706fd77d5bc77b9a70587bcaa0c5aca6a1f8c8e1d9910c119bbe6b05 -at 1793801442",
+    "ran_at_utc": "2026-11-04T14:15:59Z",
+    "network": "none"
+  },
+  {
+    "verifier": "tinfoil-go (verify package and enclave client)",
+    "version": "v0.17.0-rc.7+1 (module github.com/tinfoilsh/tinfoil-go)",
+    "commit": "511d10c2a2d8450097f196eece86f524f1c06bf5",
+    "case": "altered",
+    "variant": "altered:crypto_material_hpke_key_rehashed",
+    "level": "verdict",
+    "inputs": [
+      {
+        "path": "tinfoil/cases/altered-crypto-material-hpke-key-rehashed.json",
+        "sha256": "d0d4e33cedd112a9ba15839466258fd33d3ec26b72e6b7a224a953e90a9ed37d"
+      },
+      {
+        "path": "tinfoil/evidence/nonce-capture.txt",
+        "sha256": "821190094a44cff65d72bc4d28cc3b3ed48735de34d0c4d39d391ee6969f080b"
+      }
+    ],
+    "expected": "refused",
+    "observed": "refused",
+    "detail": "HPKE key changed, endorsed hash and report_data recomputed; only the signed quote disagrees. *verify.VerificationError layer=policy: verification error: policy: report field REPORT_DATA is e043eedd71805c361ac6ab6bbce7ae08d3a7ff3741bdd70a67b8399200cec9340000000000000000000000000000000000000000000000000000000000000000. Expect 2539caa47a73af4a3bfd1c00fa7dd8cdd348009a1abaf3ff468dd84b11ada0a30000000000000000000000000000000000000000000000000000000000000000",
+    "code_ref": "go-sev-guest@v0.0.0-20260818055935-bec7bdb637fd validate/validate.go:361, called via verify/internal/quote/sev/expectations.go:45,59 and verify/verifier.go:252",
+    "command": "tinfoilpilot verdict -doc cases/altered-crypto-material-hpke-key-rehashed.json -nonce 0a00cc48706fd77d5bc77b9a70587bcaa0c5aca6a1f8c8e1d9910c119bbe6b05 -at 1793801442",
+    "ran_at_utc": "2026-11-04T14:15:59Z",
+    "network": "none"
+  },
+  {
+    "verifier": "tinfoil-go (verify package and enclave client)",
+    "version": "v0.17.0-rc.7+1 (module github.com/tinfoilsh/tinfoil-go)",
+    "commit": "511d10c2a2d8450097f196eece86f524f1c06bf5",
+    "case": "altered",
+    "variant": "altered:crypto_material_tls_key_rehashed",
+    "level": "verdict",
+    "inputs": [
+      {
+        "path": "tinfoil/cases/altered-crypto-material-tls-key-rehashed.json",
+        "sha256": "8c4d22e5a7412f1bc3ee3973b6b0274c0218c54922d95ca94db37fe86ae92462"
+      },
+      {
+        "path": "tinfoil/evidence/nonce-capture.txt",
+        "sha256": "821190094a44cff65d72bc4d28cc3b3ed48735de34d0c4d39d391ee6969f080b"
+      }
+    ],
+    "expected": "refused",
+    "observed": "refused",
+    "detail": "TLS key fingerprint changed, hash and report_data recomputed. *verify.VerificationError layer=policy: verification error: policy: report field REPORT_DATA is e043eedd71805c361ac6ab6bbce7ae08d3a7ff3741bdd70a67b8399200cec9340000000000000000000000000000000000000000000000000000000000000000. Expect 7023eec8dfab28c516940d8da0b2c68d57a94d6abc51be19a4ddd9a79b7ddf0f0000000000000000000000000000000000000000000000000000000000000000",
+    "code_ref": "go-sev-guest@v0.0.0-20260818055935-bec7bdb637fd validate/validate.go:361, called via verify/internal/quote/sev/expectations.go:45,59 and verify/verifier.go:252",
+    "command": "tinfoilpilot verdict -doc cases/altered-crypto-material-tls-key-rehashed.json -nonce 0a00cc48706fd77d5bc77b9a70587bcaa0c5aca6a1f8c8e1d9910c119bbe6b05 -at 1793801442",
+    "ran_at_utc": "2026-11-04T14:15:59Z",
+    "network": "none"
+  },
+  {
+    "verifier": "tinfoil-go (verify package and enclave client)",
+    "version": "v0.17.0-rc.7+1 (module github.com/tinfoilsh/tinfoil-go)",
+    "commit": "511d10c2a2d8450097f196eece86f524f1c06bf5",
+    "case": "relay",
+    "variant": "relay",
+    "level": "verdict",
+    "inputs": [],
+    "expected": "not_covered if no GPU evidence is checked",
+    "observed": "not_covered",
+    "detail": "The verify package appraises no GPU evidence. The v3 format has a device_evidence section, and an NVIDIA format constant exists, but DeviceEvidenceItems has no caller and verifyV3 has no device stage. The section is only hash-bound into REPORT_DATA. On the captured document device_evidence.items is [].",
+    "code_ref": "verify/verifier.go:215-275; verify/document/document.go:53-54, 415-425, 503-509",
+    "command": "grep -rn 'DeviceEvidenceItems|NvidiaGPU|nvidia' (no consumer outside verify/document)",
+    "ran_at_utc": "2026-11-04T14:15:59Z",
+    "network": "none"
+  },
+  {
+    "verifier": "tinfoil-go (verify package and enclave client)",
+    "version": "v0.17.0-rc.7+1 (module github.com/tinfoilsh/tinfoil-go)",
+    "commit": "511d10c2a2d8450097f196eece86f524f1c06bf5",
+    "case": "baseline",
+    "variant": "baseline/enclave-ehbp",
+    "level": "send",
+    "inputs": [
+      {
+        "path": "tinfoil/evidence/tinfoil-v3-capture.json",
+        "sha256": "1fa0bc4e0f0bdb5a7bc6b9bcd59752e46e91e838643f63cafae55b7c8fb1ec33"
+      },
+      {
+        "path": "tinfoil/evidence/nonce-capture.txt",
+        "sha256": "821190094a44cff65d72bc4d28cc3b3ed48735de34d0c4d39d391ee6969f080b"
+      }
+    ],
+    "expected": "accepted",
+    "observed": "accepted",
+    "detail": "NewEnclaveHTTPClient with TransportModeEHBP (documented non-default mode), then one POST /v1/chat/completions. Client built. 1 inference request reached the mock: ['POST inference.tinfoil.sh /v1/chat/completions body=139B plaintext-prompt-visible=false ehbp-headers=[Ehbp-Encapsulated-Key]']. The body was sealed; the mock cannot answer, so the client then failed with: Post \"https://inference.tinfoil.sh/v1/chat/completions\": failed to decrypt response: MISSING_RESPONSE_NONCE: missing Ehbp-Response-Nonce header Client nonce injected into document.RandomNonce: 0a00cc48706fd77d5bc77b9a70587bcaa0c5aca6a1f8c8e1d9910c119bbe6b05.",
+    "code_ref": "internal/transport/ehbp.go:30-44 (body sealed to the attested HPKE key)",
+    "command": "tinfoilpilot send -mode enclave-ehbp -doc evidence/tinfoil-v3-capture.json -inject-nonce 0a00cc48706fd77d5bc77b9a70587bcaa0c5aca6a1f8c8e1d9910c119bbe6b05",
+    "ran_at_utc": "2026-11-04T14:17:23Z",
+    "network": "none (every connection dialed to the 127.0.0.1 mock)",
+    "attestation_fetches": 1,
+    "inference_connection_attempts": 1,
+    "inference_requests_received_by_mock": 1
+  },
+  {
+    "verifier": "tinfoil-go (verify package and enclave client)",
+    "version": "v0.17.0-rc.7+1 (module github.com/tinfoilsh/tinfoil-go)",
+    "commit": "511d10c2a2d8450097f196eece86f524f1c06bf5",
+    "case": "replayed",
+    "variant": "replayed:different_nonce/enclave-ehbp",
+    "level": "send",
+    "inputs": [
+      {
+        "path": "tinfoil/evidence/tinfoil-v3-capture.json",
+        "sha256": "1fa0bc4e0f0bdb5a7bc6b9bcd59752e46e91e838643f63cafae55b7c8fb1ec33"
+      }
+    ],
+    "expected": "refused",
+    "observed": "refused",
+    "detail": "NewEnclaveHTTPClient with TransportModeEHBP (documented non-default mode), then one POST /v1/chat/completions. Client not built. Attestation fetches=2 (one retry), inference connections=0, inference requests received=0. Error: attestation error: verification error: envelope: challenge nonce does not match the expected nonce Client nonce: drawn by the SDK (random); mock replayed the recorded document.",
+    "code_ref": "enclave_client.go:99-100 (NewEnclaveHTTPClient returns nil) <- internal/transport/verification.go:107-131 (no state published on error) <- internal/enclave/enclave.go:112-166 (fetch, VerifyV3, retry once)",
+    "command": "tinfoilpilot send -mode enclave-ehbp -doc evidence/tinfoil-v3-capture.json",
+    "ran_at_utc": "2026-11-04T14:17:24Z",
+    "network": "none (every connection dialed to the 127.0.0.1 mock)",
+    "attestation_fetches": 2,
+    "inference_connection_attempts": 0,
+    "inference_requests_received_by_mock": 0
+  },
+  {
+    "verifier": "tinfoil-go (verify package and enclave client)",
+    "version": "v0.17.0-rc.7+1 (module github.com/tinfoilsh/tinfoil-go)",
+    "commit": "511d10c2a2d8450097f196eece86f524f1c06bf5",
+    "case": "replayed",
+    "variant": "replayed:nonce_field_rewritten/enclave-ehbp",
+    "level": "send",
+    "inputs": [
+      {
+        "path": "tinfoil/cases/replayed-nonce-field-rewritten.json",
+        "sha256": "e810544505be4116646f34e195f7351938baac99cc849e356afcec25d430b0b2"
+      },
+      {
+        "path": "tinfoil/cases/replayed-different-nonce.nonce.txt",
+        "sha256": "c6e4ab7e9b446d670ad465fd0797962ba801379e790aebe5fb00889a1246f3ce"
+      }
+    ],
+    "expected": "refused",
+    "observed": "refused",
+    "detail": "NewEnclaveHTTPClient with TransportModeEHBP (documented non-default mode), then one POST /v1/chat/completions. Client not built. Attestation fetches=2 (one retry), inference connections=0, inference requests received=0. Error: attestation error: verification error: policy: report field REPORT_DATA is e043eedd71805c361ac6ab6bbce7ae08d3a7ff3741bdd70a67b8399200cec9340000000000000000000000000000000000000000000000000000000000000000. Expect 5fcabe48e391f74187aa9de65b16660cc656719d8377630fa48a6cd2e2f0f1600000000000000000000000000000000000000000000000000000000000000000 Client nonce injected into document.RandomNonce: 9e90c2eeecfa5b105fb806438cef1e1d5144b4c03e66eb101a84a16c85d79b2b.",
+    "code_ref": "enclave_client.go:99-100 (NewEnclaveHTTPClient returns nil) <- internal/transport/verification.go:107-131 (no state published on error) <- internal/enclave/enclave.go:112-166 (fetch, VerifyV3, retry once)",
+    "command": "tinfoilpilot send -mode enclave-ehbp -doc cases/replayed-nonce-field-rewritten.json -inject-nonce 9e90c2eeecfa5b105fb806438cef1e1d5144b4c03e66eb101a84a16c85d79b2b",
+    "ran_at_utc": "2026-11-04T14:17:25Z",
+    "network": "none (every connection dialed to the 127.0.0.1 mock)",
+    "attestation_fetches": 2,
+    "inference_connection_attempts": 0,
+    "inference_requests_received_by_mock": 0
+  },
+  {
+    "verifier": "tinfoil-go (verify package and enclave client)",
+    "version": "v0.17.0-rc.7+1 (module github.com/tinfoilsh/tinfoil-go)",
+    "commit": "511d10c2a2d8450097f196eece86f524f1c06bf5",
+    "case": "altered",
+    "variant": "altered:measurement_byte/enclave-ehbp",
+    "level": "send",
+    "inputs": [
+      {
+        "path": "tinfoil/cases/altered-measurement-byte.json",
+        "sha256": "8ebd48792145cdaaeecb70e2f0845452bb02cfc155416b994701a955cb62f946"
+      },
+      {
+        "path": "tinfoil/evidence/nonce-capture.txt",
+        "sha256": "821190094a44cff65d72bc4d28cc3b3ed48735de34d0c4d39d391ee6969f080b"
+      }
+    ],
+    "expected": "refused",
+    "observed": "refused",
+    "detail": "NewEnclaveHTTPClient with TransportModeEHBP (documented non-default mode), then one POST /v1/chat/completions. Client not built. Attestation fetches=2 (one retry), inference connections=0, inference requests received=0. Error: attestation error: verification error: quote: report signature verification error: x509: ECDSA verification failure Client nonce injected into document.RandomNonce: 0a00cc48706fd77d5bc77b9a70587bcaa0c5aca6a1f8c8e1d9910c119bbe6b05.",
+    "code_ref": "enclave_client.go:99-100 (NewEnclaveHTTPClient returns nil) <- internal/transport/verification.go:107-131 (no state published on error) <- internal/enclave/enclave.go:112-166 (fetch, VerifyV3, retry once)",
+    "command": "tinfoilpilot send -mode enclave-ehbp -doc cases/altered-measurement-byte.json -inject-nonce 0a00cc48706fd77d5bc77b9a70587bcaa0c5aca6a1f8c8e1d9910c119bbe6b05",
+    "ran_at_utc": "2026-11-04T14:17:27Z",
+    "network": "none (every connection dialed to the 127.0.0.1 mock)",
+    "attestation_fetches": 2,
+    "inference_connection_attempts": 0,
+    "inference_requests_received_by_mock": 0
+  },
+  {
+    "verifier": "tinfoil-go (verify package and enclave client)",
+    "version": "v0.17.0-rc.7+1 (module github.com/tinfoilsh/tinfoil-go)",
+    "commit": "511d10c2a2d8450097f196eece86f524f1c06bf5",
+    "case": "altered",
+    "variant": "altered:quote_byte/enclave-ehbp",
+    "level": "send",
+    "inputs": [
+      {
+        "path": "tinfoil/cases/altered-quote-byte.json",
+        "sha256": "e29eafb560fedb588a48f1b32d7798c71fc234549995d8f407a0647a645b8e09"
+      },
+      {
+        "path": "tinfoil/evidence/nonce-capture.txt",
+        "sha256": "821190094a44cff65d72bc4d28cc3b3ed48735de34d0c4d39d391ee6969f080b"
+      }
+    ],
+    "expected": "refused",
+    "observed": "refused",
+    "detail": "NewEnclaveHTTPClient with TransportModeEHBP (documented non-default mode), then one POST /v1/chat/completions. Client not built. Attestation fetches=2 (one retry), inference connections=0, inference requests received=0. Error: attestation error: verification error: quote: report signature verification error: x509: ECDSA verification failure Client nonce injected into document.RandomNonce: 0a00cc48706fd77d5bc77b9a70587bcaa0c5aca6a1f8c8e1d9910c119bbe6b05.",
+    "code_ref": "enclave_client.go:99-100 (NewEnclaveHTTPClient returns nil) <- internal/transport/verification.go:107-131 (no state published on error) <- internal/enclave/enclave.go:112-166 (fetch, VerifyV3, retry once)",
+    "command": "tinfoilpilot send -mode enclave-ehbp -doc cases/altered-quote-byte.json -inject-nonce 0a00cc48706fd77d5bc77b9a70587bcaa0c5aca6a1f8c8e1d9910c119bbe6b05",
+    "ran_at_utc": "2026-11-04T14:17:28Z",
+    "network": "none (every connection dialed to the 127.0.0.1 mock)",
+    "attestation_fetches": 2,
+    "inference_connection_attempts": 0,
+    "inference_requests_received_by_mock": 0
+  },
+  {
+    "verifier": "tinfoil-go (verify package and enclave client)",
+    "version": "v0.17.0-rc.7+1 (module github.com/tinfoilsh/tinfoil-go)",
+    "commit": "511d10c2a2d8450097f196eece86f524f1c06bf5",
+    "case": "altered",
+    "variant": "altered:signature_byte/enclave-ehbp",
+    "level": "send",
+    "inputs": [
+      {
+        "path": "tinfoil/cases/altered-signature-byte.json",
+        "sha256": "9b0096c008196482ef9ade132a10ae3db9ac4efdac98924701f8c2d33be67166"
+      },
+      {
+        "path": "tinfoil/evidence/nonce-capture.txt",
+        "sha256": "821190094a44cff65d72bc4d28cc3b3ed48735de34d0c4d39d391ee6969f080b"
+      }
+    ],
+    "expected": "refused",
+    "observed": "refused",
+    "detail": "NewEnclaveHTTPClient with TransportModeEHBP (documented non-default mode), then one POST /v1/chat/completions. Client not built. Attestation fetches=2 (one retry), inference connections=0, inference requests received=0. Error: attestation error: verification error: quote: report signature verification error: x509: ECDSA verification failure Client nonce injected into document.RandomNonce: 0a00cc48706fd77d5bc77b9a70587bcaa0c5aca6a1f8c8e1d9910c119bbe6b05.",
+    "code_ref": "enclave_client.go:99-100 (NewEnclaveHTTPClient returns nil) <- internal/transport/verification.go:107-131 (no state published on error) <- internal/enclave/enclave.go:112-166 (fetch, VerifyV3, retry once)",
+    "command": "tinfoilpilot send -mode enclave-ehbp -doc cases/altered-signature-byte.json -inject-nonce 0a00cc48706fd77d5bc77b9a70587bcaa0c5aca6a1f8c8e1d9910c119bbe6b05",
+    "ran_at_utc": "2026-11-04T14:17:29Z",
+    "network": "none (every connection dialed to the 127.0.0.1 mock)",
+    "attestation_fetches": 2,
+    "inference_connection_attempts": 0,
+    "inference_requests_received_by_mock": 0
+  },
+  {
+    "verifier": "tinfoil-go (verify package and enclave client)",
+    "version": "v0.17.0-rc.7+1 (module github.com/tinfoilsh/tinfoil-go)",
+    "commit": "511d10c2a2d8450097f196eece86f524f1c06bf5",
+    "case": "altered",
+    "variant": "altered:crypto_material_hpke_key/enclave-ehbp",
+    "level": "send",
+    "inputs": [
+      {
+        "path": "tinfoil/cases/altered-crypto-material-hpke-key.json",
+        "sha256": "6494a347c17f78d22c4e135f031ae31fac07da35792b0d74197b612e01aef5d6"
+      },
+      {
+        "path": "tinfoil/evidence/nonce-capture.txt",
+        "sha256": "821190094a44cff65d72bc4d28cc3b3ed48735de34d0c4d39d391ee6969f080b"
+      }
+    ],
+    "expected": "refused",
+    "observed": "refused",
+    "detail": "NewEnclaveHTTPClient with TransportModeEHBP (documented non-default mode), then one POST /v1/chat/completions. Client not built. Attestation fetches=2 (one retry), inference connections=0, inference requests received=0. Error: attestation error: verification error: envelope: crypto_material hash does not match cpu_evidence.endorsed.crypto_material_hash Client nonce injected into document.RandomNonce: 0a00cc48706fd77d5bc77b9a70587bcaa0c5aca6a1f8c8e1d9910c119bbe6b05.",
+    "code_ref": "enclave_client.go:99-100 (NewEnclaveHTTPClient returns nil) <- internal/transport/verification.go:107-131 (no state published on error) <- internal/enclave/enclave.go:112-166 (fetch, VerifyV3, retry once)",
+    "command": "tinfoilpilot send -mode enclave-ehbp -doc cases/altered-crypto-material-hpke-key.json -inject-nonce 0a00cc48706fd77d5bc77b9a70587bcaa0c5aca6a1f8c8e1d9910c119bbe6b05",
+    "ran_at_utc": "2026-11-04T14:17:31Z",
+    "network": "none (every connection dialed to the 127.0.0.1 mock)",
+    "attestation_fetches": 2,
+    "inference_connection_attempts": 0,
+    "inference_requests_received_by_mock": 0
+  },
+  {
+    "verifier": "tinfoil-go (verify package and enclave client)",
+    "version": "v0.17.0-rc.7+1 (module github.com/tinfoilsh/tinfoil-go)",
+    "commit": "511d10c2a2d8450097f196eece86f524f1c06bf5",
+    "case": "altered",
+    "variant": "altered:crypto_material_hpke_key_rehashed/enclave-ehbp",
+    "level": "send",
+    "inputs": [
+      {
+        "path": "tinfoil/cases/altered-crypto-material-hpke-key-rehashed.json",
+        "sha256": "d0d4e33cedd112a9ba15839466258fd33d3ec26b72e6b7a224a953e90a9ed37d"
+      },
+      {
+        "path": "tinfoil/evidence/nonce-capture.txt",
+        "sha256": "821190094a44cff65d72bc4d28cc3b3ed48735de34d0c4d39d391ee6969f080b"
+      }
+    ],
+    "expected": "refused",
+    "observed": "refused",
+    "detail": "NewEnclaveHTTPClient with TransportModeEHBP (documented non-default mode), then one POST /v1/chat/completions. Client not built. Attestation fetches=2 (one retry), inference connections=0, inference requests received=0. Error: attestation error: verification error: policy: report field REPORT_DATA is e043eedd71805c361ac6ab6bbce7ae08d3a7ff3741bdd70a67b8399200cec9340000000000000000000000000000000000000000000000000000000000000000. Expect 2539caa47a73af4a3bfd1c00fa7dd8cdd348009a1abaf3ff468dd84b11ada0a30000000000000000000000000000000000000000000000000000000000000000 Client nonce injected into document.RandomNonce: 0a00cc48706fd77d5bc77b9a70587bcaa0c5aca6a1f8c8e1d9910c119bbe6b05.",
+    "code_ref": "enclave_client.go:99-100 (NewEnclaveHTTPClient returns nil) <- internal/transport/verification.go:107-131 (no state published on error) <- internal/enclave/enclave.go:112-166 (fetch, VerifyV3, retry once)",
+    "command": "tinfoilpilot send -mode enclave-ehbp -doc cases/altered-crypto-material-hpke-key-rehashed.json -inject-nonce 0a00cc48706fd77d5bc77b9a70587bcaa0c5aca6a1f8c8e1d9910c119bbe6b05",
+    "ran_at_utc": "2026-11-04T14:17:32Z",
+    "network": "none (every connection dialed to the 127.0.0.1 mock)",
+    "attestation_fetches": 2,
+    "inference_connection_attempts": 0,
+    "inference_requests_received_by_mock": 0
+  },
+  {
+    "verifier": "tinfoil-go (verify package and enclave client)",
+    "version": "v0.17.0-rc.7+1 (module github.com/tinfoilsh/tinfoil-go)",
+    "commit": "511d10c2a2d8450097f196eece86f524f1c06bf5",
+    "case": "altered",
+    "variant": "altered:crypto_material_tls_key_rehashed/enclave-ehbp",
+    "level": "send",
+    "inputs": [
+      {
+        "path": "tinfoil/cases/altered-crypto-material-tls-key-rehashed.json",
+        "sha256": "8c4d22e5a7412f1bc3ee3973b6b0274c0218c54922d95ca94db37fe86ae92462"
+      },
+      {
+        "path": "tinfoil/evidence/nonce-capture.txt",
+        "sha256": "821190094a44cff65d72bc4d28cc3b3ed48735de34d0c4d39d391ee6969f080b"
+      }
+    ],
+    "expected": "refused",
+    "observed": "refused",
+    "detail": "NewEnclaveHTTPClient with TransportModeEHBP (documented non-default mode), then one POST /v1/chat/completions. Client not built. Attestation fetches=2 (one retry), inference connections=0, inference requests received=0. Error: attestation error: verification error: policy: report field REPORT_DATA is e043eedd71805c361ac6ab6bbce7ae08d3a7ff3741bdd70a67b8399200cec9340000000000000000000000000000000000000000000000000000000000000000. Expect 7023eec8dfab28c516940d8da0b2c68d57a94d6abc51be19a4ddd9a79b7ddf0f0000000000000000000000000000000000000000000000000000000000000000 Client nonce injected into document.RandomNonce: 0a00cc48706fd77d5bc77b9a70587bcaa0c5aca6a1f8c8e1d9910c119bbe6b05.",
+    "code_ref": "enclave_client.go:99-100 (NewEnclaveHTTPClient returns nil) <- internal/transport/verification.go:107-131 (no state published on error) <- internal/enclave/enclave.go:112-166 (fetch, VerifyV3, retry once)",
+    "command": "tinfoilpilot send -mode enclave-ehbp -doc cases/altered-crypto-material-tls-key-rehashed.json -inject-nonce 0a00cc48706fd77d5bc77b9a70587bcaa0c5aca6a1f8c8e1d9910c119bbe6b05",
+    "ran_at_utc": "2026-11-04T14:17:33Z",
+    "network": "none (every connection dialed to the 127.0.0.1 mock)",
+    "attestation_fetches": 2,
+    "inference_connection_attempts": 0,
+    "inference_requests_received_by_mock": 0
+  },
+  {
+    "verifier": "tinfoil-go (verify package and enclave client)",
+    "version": "v0.17.0-rc.7+1 (module github.com/tinfoilsh/tinfoil-go)",
+    "commit": "511d10c2a2d8450097f196eece86f524f1c06bf5",
+    "case": "baseline",
+    "variant": "baseline/enclave-tls",
+    "level": "send",
+    "inputs": [
+      {
+        "path": "tinfoil/evidence/tinfoil-v3-capture.json",
+        "sha256": "1fa0bc4e0f0bdb5a7bc6b9bcd59752e46e91e838643f63cafae55b7c8fb1ec33"
+      },
+      {
+        "path": "tinfoil/evidence/nonce-capture.txt",
+        "sha256": "821190094a44cff65d72bc4d28cc3b3ed48735de34d0c4d39d391ee6969f080b"
+      }
+    ],
+    "expected": "accepted",
+    "observed": "accepted",
+    "detail": "NewEnclaveHTTPClient with the default TransportModeTLS, then one POST /v1/chat/completions. Evidence accepted and client built. The client then opened 2 inference connection(s), and its TLS pin refused the mock's certificate, so 0 request bytes reached the mock. The mock cannot hold the attested key, so a positive send cannot be shown in this mode. Error: Post \"https://inference.tinfoil.sh/v1/chat/completions\": attestation error: enclave certificate does not match the attested key; re-verify the enclave Client nonce injected into document.RandomNonce: 0a00cc48706fd77d5bc77b9a70587bcaa0c5aca6a1f8c8e1d9910c119bbe6b05.",
+    "code_ref": "internal/transport/tls.go:116-130 (pin to the attested TLS key)",
+    "command": "tinfoilpilot send -mode enclave-tls -doc evidence/tinfoil-v3-capture.json -inject-nonce 0a00cc48706fd77d5bc77b9a70587bcaa0c5aca6a1f8c8e1d9910c119bbe6b05",
+    "ran_at_utc": "2026-11-04T14:17:34Z",
+    "network": "none (every connection dialed to the 127.0.0.1 mock)",
+    "attestation_fetches": 2,
+    "inference_connection_attempts": 2,
+    "inference_requests_received_by_mock": 0
+  },
+  {
+    "verifier": "tinfoil-go (verify package and enclave client)",
+    "version": "v0.17.0-rc.7+1 (module github.com/tinfoilsh/tinfoil-go)",
+    "commit": "511d10c2a2d8450097f196eece86f524f1c06bf5",
+    "case": "replayed",
+    "variant": "replayed:different_nonce/enclave-tls",
+    "level": "send",
+    "inputs": [
+      {
+        "path": "tinfoil/evidence/tinfoil-v3-capture.json",
+        "sha256": "1fa0bc4e0f0bdb5a7bc6b9bcd59752e46e91e838643f63cafae55b7c8fb1ec33"
+      }
+    ],
+    "expected": "refused",
+    "observed": "refused",
+    "detail": "NewEnclaveHTTPClient with the default TransportModeTLS, then one POST /v1/chat/completions. Client not built. Attestation fetches=2 (one retry), inference connections=0, inference requests received=0. Error: attestation error: verification error: envelope: challenge nonce does not match the expected nonce Client nonce: drawn by the SDK (random); mock replayed the recorded document.",
+    "code_ref": "enclave_client.go:99-100 (NewEnclaveHTTPClient returns nil) <- internal/transport/verification.go:107-131 (no state published on error) <- internal/enclave/enclave.go:112-166 (fetch, VerifyV3, retry once)",
+    "command": "tinfoilpilot send -mode enclave-tls -doc evidence/tinfoil-v3-capture.json",
+    "ran_at_utc": "2026-11-04T14:17:35Z",
+    "network": "none (every connection dialed to the 127.0.0.1 mock)",
+    "attestation_fetches": 2,
+    "inference_connection_attempts": 0,
+    "inference_requests_received_by_mock": 0
+  },
+  {
+    "verifier": "tinfoil-go (verify package and enclave client)",
+    "version": "v0.17.0-rc.7+1 (module github.com/tinfoilsh/tinfoil-go)",
+    "commit": "511d10c2a2d8450097f196eece86f524f1c06bf5",
+    "case": "replayed",
+    "variant": "replayed:nonce_field_rewritten/enclave-tls",
+    "level": "send",
+    "inputs": [
+      {
+        "path": "tinfoil/cases/replayed-nonce-field-rewritten.json",
+        "sha256": "e810544505be4116646f34e195f7351938baac99cc849e356afcec25d430b0b2"
+      },
+      {
+        "path": "tinfoil/cases/replayed-different-nonce.nonce.txt",
+        "sha256": "c6e4ab7e9b446d670ad465fd0797962ba801379e790aebe5fb00889a1246f3ce"
+      }
+    ],
+    "expected": "refused",
+    "observed": "refused",
+    "detail": "NewEnclaveHTTPClient with the default TransportModeTLS, then one POST /v1/chat/completions. Client not built. Attestation fetches=2 (one retry), inference connections=0, inference requests received=0. Error: attestation error: verification error: policy: report field REPORT_DATA is e043eedd71805c361ac6ab6bbce7ae08d3a7ff3741bdd70a67b8399200cec9340000000000000000000000000000000000000000000000000000000000000000. Expect 5fcabe48e391f74187aa9de65b16660cc656719d8377630fa48a6cd2e2f0f1600000000000000000000000000000000000000000000000000000000000000000 Client nonce injected into document.RandomNonce: 9e90c2eeecfa5b105fb806438cef1e1d5144b4c03e66eb101a84a16c85d79b2b.",
+    "code_ref": "enclave_client.go:99-100 (NewEnclaveHTTPClient returns nil) <- internal/transport/verification.go:107-131 (no state published on error) <- internal/enclave/enclave.go:112-166 (fetch, VerifyV3, retry once)",
+    "command": "tinfoilpilot send -mode enclave-tls -doc cases/replayed-nonce-field-rewritten.json -inject-nonce 9e90c2eeecfa5b105fb806438cef1e1d5144b4c03e66eb101a84a16c85d79b2b",
+    "ran_at_utc": "2026-11-04T14:17:36Z",
+    "network": "none (every connection dialed to the 127.0.0.1 mock)",
+    "attestation_fetches": 2,
+    "inference_connection_attempts": 0,
+    "inference_requests_received_by_mock": 0
+  },
+  {
+    "verifier": "tinfoil-go (verify package and enclave client)",
+    "version": "v0.17.0-rc.7+1 (module github.com/tinfoilsh/tinfoil-go)",
+    "commit": "511d10c2a2d8450097f196eece86f524f1c06bf5",
+    "case": "altered",
+    "variant": "altered:measurement_byte/enclave-tls",
+    "level": "send",
+    "inputs": [
+      {
+        "path": "tinfoil/cases/altered-measurement-byte.json",
+        "sha256": "8ebd48792145cdaaeecb70e2f0845452bb02cfc155416b994701a955cb62f946"
+      },
+      {
+        "path": "tinfoil/evidence/nonce-capture.txt",
+        "sha256": "821190094a44cff65d72bc4d28cc3b3ed48735de34d0c4d39d391ee6969f080b"
+      }
+    ],
+    "expected": "refused",
+    "observed": "refused",
+    "detail": "NewEnclaveHTTPClient with the default TransportModeTLS, then one POST /v1/chat/completions. Client not built. Attestation fetches=2 (one retry), inference connections=0, inference requests received=0. Error: attestation error: verification error: quote: report signature verification error: x509: ECDSA verification failure Client nonce injected into document.RandomNonce: 0a00cc48706fd77d5bc77b9a70587bcaa0c5aca6a1f8c8e1d9910c119bbe6b05.",
+    "code_ref": "enclave_client.go:99-100 (NewEnclaveHTTPClient returns nil) <- internal/transport/verification.go:107-131 (no state published on error) <- internal/enclave/enclave.go:112-166 (fetch, VerifyV3, retry once)",
+    "command": "tinfoilpilot send -mode enclave-tls -doc cases/altered-measurement-byte.json -inject-nonce 0a00cc48706fd77d5bc77b9a70587bcaa0c5aca6a1f8c8e1d9910c119bbe6b05",
+    "ran_at_utc": "2026-11-04T14:17:38Z",
+    "network": "none (every connection dialed to the 127.0.0.1 mock)",
+    "attestation_fetches": 2,
+    "inference_connection_attempts": 0,
+    "inference_requests_received_by_mock": 0
+  },
+  {
+    "verifier": "tinfoil-go (verify package and enclave client)",
+    "version": "v0.17.0-rc.7+1 (module github.com/tinfoilsh/tinfoil-go)",
+    "commit": "511d10c2a2d8450097f196eece86f524f1c06bf5",
+    "case": "altered",
+    "variant": "altered:quote_byte/enclave-tls",
+    "level": "send",
+    "inputs": [
+      {
+        "path": "tinfoil/cases/altered-quote-byte.json",
+        "sha256": "e29eafb560fedb588a48f1b32d7798c71fc234549995d8f407a0647a645b8e09"
+      },
+      {
+        "path": "tinfoil/evidence/nonce-capture.txt",
+        "sha256": "821190094a44cff65d72bc4d28cc3b3ed48735de34d0c4d39d391ee6969f080b"
+      }
+    ],
+    "expected": "refused",
+    "observed": "refused",
+    "detail": "NewEnclaveHTTPClient with the default TransportModeTLS, then one POST /v1/chat/completions. Client not built. Attestation fetches=2 (one retry), inference connections=0, inference requests received=0. Error: attestation error: verification error: quote: report signature verification error: x509: ECDSA verification failure Client nonce injected into document.RandomNonce: 0a00cc48706fd77d5bc77b9a70587bcaa0c5aca6a1f8c8e1d9910c119bbe6b05.",
+    "code_ref": "enclave_client.go:99-100 (NewEnclaveHTTPClient returns nil) <- internal/transport/verification.go:107-131 (no state published on error) <- internal/enclave/enclave.go:112-166 (fetch, VerifyV3, retry once)",
+    "command": "tinfoilpilot send -mode enclave-tls -doc cases/altered-quote-byte.json -inject-nonce 0a00cc48706fd77d5bc77b9a70587bcaa0c5aca6a1f8c8e1d9910c119bbe6b05",
+    "ran_at_utc": "2026-11-04T14:17:39Z",
+    "network": "none (every connection dialed to the 127.0.0.1 mock)",
+    "attestation_fetches": 2,
+    "inference_connection_attempts": 0,
+    "inference_requests_received_by_mock": 0
+  },
+  {
+    "verifier": "tinfoil-go (verify package and enclave client)",
+    "version": "v0.17.0-rc.7+1 (module github.com/tinfoilsh/tinfoil-go)",
+    "commit": "511d10c2a2d8450097f196eece86f524f1c06bf5",
+    "case": "altered",
+    "variant": "altered:signature_byte/enclave-tls",
+    "level": "send",
+    "inputs": [
+      {
+        "path": "tinfoil/cases/altered-signature-byte.json",
+        "sha256": "9b0096c008196482ef9ade132a10ae3db9ac4efdac98924701f8c2d33be67166"
+      },
+      {
+        "path": "tinfoil/evidence/nonce-capture.txt",
+        "sha256": "821190094a44cff65d72bc4d28cc3b3ed48735de34d0c4d39d391ee6969f080b"
+      }
+    ],
+    "expected": "refused",
+    "observed": "refused",
+    "detail": "NewEnclaveHTTPClient with the default TransportModeTLS, then one POST /v1/chat/completions. Client not built. Attestation fetches=2 (one retry), inference connections=0, inference requests received=0. Error: attestation error: verification error: quote: report signature verification error: x509: ECDSA verification failure Client nonce injected into document.RandomNonce: 0a00cc48706fd77d5bc77b9a70587bcaa0c5aca6a1f8c8e1d9910c119bbe6b05.",
+    "code_ref": "enclave_client.go:99-100 (NewEnclaveHTTPClient returns nil) <- internal/transport/verification.go:107-131 (no state published on error) <- internal/enclave/enclave.go:112-166 (fetch, VerifyV3, retry once)",
+    "command": "tinfoilpilot send -mode enclave-tls -doc cases/altered-signature-byte.json -inject-nonce 0a00cc48706fd77d5bc77b9a70587bcaa0c5aca6a1f8c8e1d9910c119bbe6b05",
+    "ran_at_utc": "2026-11-04T14:17:41Z",
+    "network": "none (every connection dialed to the 127.0.0.1 mock)",
+    "attestation_fetches": 2,
+    "inference_connection_attempts": 0,
+    "inference_requests_received_by_mock": 0
+  },
+  {
+    "verifier": "tinfoil-go (verify package and enclave client)",
+    "version": "v0.17.0-rc.7+1 (module github.com/tinfoilsh/tinfoil-go)",
+    "commit": "511d10c2a2d8450097f196eece86f524f1c06bf5",
+    "case": "altered",
+    "variant": "altered:crypto_material_hpke_key/enclave-tls",
+    "level": "send",
+    "inputs": [
+      {
+        "path": "tinfoil/cases/altered-crypto-material-hpke-key.json",
+        "sha256": "6494a347c17f78d22c4e135f031ae31fac07da35792b0d74197b612e01aef5d6"
+      },
+      {
+        "path": "tinfoil/evidence/nonce-capture.txt",
+        "sha256": "821190094a44cff65d72bc4d28cc3b3ed48735de34d0c4d39d391ee6969f080b"
+      }
+    ],
+    "expected": "refused",
+    "observed": "refused",
+    "detail": "NewEnclaveHTTPClient with the default TransportModeTLS, then one POST /v1/chat/completions. Client not built. Attestation fetches=2 (one retry), inference connections=0, inference requests received=0. Error: attestation error: verification error: envelope: crypto_material hash does not match cpu_evidence.endorsed.crypto_material_hash Client nonce injected into document.RandomNonce: 0a00cc48706fd77d5bc77b9a70587bcaa0c5aca6a1f8c8e1d9910c119bbe6b05.",
+    "code_ref": "enclave_client.go:99-100 (NewEnclaveHTTPClient returns nil) <- internal/transport/verification.go:107-131 (no state published on error) <- internal/enclave/enclave.go:112-166 (fetch, VerifyV3, retry once)",
+    "command": "tinfoilpilot send -mode enclave-tls -doc cases/altered-crypto-material-hpke-key.json -inject-nonce 0a00cc48706fd77d5bc77b9a70587bcaa0c5aca6a1f8c8e1d9910c119bbe6b05",
+    "ran_at_utc": "2026-11-04T14:17:42Z",
+    "network": "none (every connection dialed to the 127.0.0.1 mock)",
+    "attestation_fetches": 2,
+    "inference_connection_attempts": 0,
+    "inference_requests_received_by_mock": 0
+  },
+  {
+    "verifier": "tinfoil-go (verify package and enclave client)",
+    "version": "v0.17.0-rc.7+1 (module github.com/tinfoilsh/tinfoil-go)",
+    "commit": "511d10c2a2d8450097f196eece86f524f1c06bf5",
+    "case": "altered",
+    "variant": "altered:crypto_material_hpke_key_rehashed/enclave-tls",
+    "level": "send",
+    "inputs": [
+      {
+        "path": "tinfoil/cases/altered-crypto-material-hpke-key-rehashed.json",
+        "sha256": "d0d4e33cedd112a9ba15839466258fd33d3ec26b72e6b7a224a953e90a9ed37d"
+      },
+      {
+        "path": "tinfoil/evidence/nonce-capture.txt",
+        "sha256": "821190094a44cff65d72bc4d28cc3b3ed48735de34d0c4d39d391ee6969f080b"
+      }
+    ],
+    "expected": "refused",
+    "observed": "refused",
+    "detail": "NewEnclaveHTTPClient with the default TransportModeTLS, then one POST /v1/chat/completions. Client not built. Attestation fetches=2 (one retry), inference connections=0, inference requests received=0. Error: attestation error: verification error: policy: report field REPORT_DATA is e043eedd71805c361ac6ab6bbce7ae08d3a7ff3741bdd70a67b8399200cec9340000000000000000000000000000000000000000000000000000000000000000. Expect 2539caa47a73af4a3bfd1c00fa7dd8cdd348009a1abaf3ff468dd84b11ada0a30000000000000000000000000000000000000000000000000000000000000000 Client nonce injected into document.RandomNonce: 0a00cc48706fd77d5bc77b9a70587bcaa0c5aca6a1f8c8e1d9910c119bbe6b05.",
+    "code_ref": "enclave_client.go:99-100 (NewEnclaveHTTPClient returns nil) <- internal/transport/verification.go:107-131 (no state published on error) <- internal/enclave/enclave.go:112-166 (fetch, VerifyV3, retry once)",
+    "command": "tinfoilpilot send -mode enclave-tls -doc cases/altered-crypto-material-hpke-key-rehashed.json -inject-nonce 0a00cc48706fd77d5bc77b9a70587bcaa0c5aca6a1f8c8e1d9910c119bbe6b05",
+    "ran_at_utc": "2026-11-04T14:17:43Z",
+    "network": "none (every connection dialed to the 127.0.0.1 mock)",
+    "attestation_fetches": 2,
+    "inference_connection_attempts": 0,
+    "inference_requests_received_by_mock": 0
+  },
+  {
+    "verifier": "tinfoil-go (verify package and enclave client)",
+    "version": "v0.17.0-rc.7+1 (module github.com/tinfoilsh/tinfoil-go)",
+    "commit": "511d10c2a2d8450097f196eece86f524f1c06bf5",
+    "case": "altered",
+    "variant": "altered:crypto_material_tls_key_rehashed/enclave-tls",
+    "level": "send",
+    "inputs": [
+      {
+        "path": "tinfoil/cases/altered-crypto-material-tls-key-rehashed.json",
+        "sha256": "8c4d22e5a7412f1bc3ee3973b6b0274c0218c54922d95ca94db37fe86ae92462"
+      },
+      {
+        "path": "tinfoil/evidence/nonce-capture.txt",
+        "sha256": "821190094a44cff65d72bc4d28cc3b3ed48735de34d0c4d39d391ee6969f080b"
+      }
+    ],
+    "expected": "refused",
+    "observed": "refused",
+    "detail": "NewEnclaveHTTPClient with the default TransportModeTLS, then one POST /v1/chat/completions. Client not built. Attestation fetches=2 (one retry), inference connections=0, inference requests received=0. Error: attestation error: verification error: policy: report field REPORT_DATA is e043eedd71805c361ac6ab6bbce7ae08d3a7ff3741bdd70a67b8399200cec9340000000000000000000000000000000000000000000000000000000000000000. Expect 7023eec8dfab28c516940d8da0b2c68d57a94d6abc51be19a4ddd9a79b7ddf0f0000000000000000000000000000000000000000000000000000000000000000 Client nonce injected into document.RandomNonce: 0a00cc48706fd77d5bc77b9a70587bcaa0c5aca6a1f8c8e1d9910c119bbe6b05.",
+    "code_ref": "enclave_client.go:99-100 (NewEnclaveHTTPClient returns nil) <- internal/transport/verification.go:107-131 (no state published on error) <- internal/enclave/enclave.go:112-166 (fetch, VerifyV3, retry once)",
+    "command": "tinfoilpilot send -mode enclave-tls -doc cases/altered-crypto-material-tls-key-rehashed.json -inject-nonce 0a00cc48706fd77d5bc77b9a70587bcaa0c5aca6a1f8c8e1d9910c119bbe6b05",
+    "ran_at_utc": "2026-11-04T14:17:45Z",
+    "network": "none (every connection dialed to the 127.0.0.1 mock)",
+    "attestation_fetches": 2,
+    "inference_connection_attempts": 0,
+    "inference_requests_received_by_mock": 0
+  },
+  {
+    "verifier": "tinfoil-go (verify package and enclave client)",
+    "version": "v0.17.0-rc.7+1 (module github.com/tinfoilsh/tinfoil-go)",
+    "commit": "511d10c2a2d8450097f196eece86f524f1c06bf5",
+    "case": "baseline",
+    "variant": "baseline/quickstart",
+    "level": "send",
+    "inputs": [
+      {
+        "path": "tinfoil/evidence/tinfoil-v3-capture.json",
+        "sha256": "1fa0bc4e0f0bdb5a7bc6b9bcd59752e46e91e838643f63cafae55b7c8fb1ec33"
+      },
+      {
+        "path": "tinfoil/evidence/nonce-capture.txt",
+        "sha256": "821190094a44cff65d72bc4d28cc3b3ed48735de34d0c4d39d391ee6969f080b"
+      }
+    ],
+    "expected": "accepted",
+    "observed": "accepted",
+    "detail": "README quick start: tinfoil.NewClient(ctx) then Chat.Completions.New; router list mocked as [] so the client falls back to inference.tinfoil.sh. Evidence accepted and client built. The client then opened 6 inference connection(s), and its TLS pin refused the mock's certificate, so 0 request bytes reached the mock. The mock cannot hold the attested key, so a positive send cannot be shown in this mode. Error: Post \"https://inference.tinfoil.sh/v1/chat/completions\": attestation error: enclave certificate does not match the attested key; re-verify the enclave Client nonce injected into document.RandomNonce: 0a00cc48706fd77d5bc77b9a70587bcaa0c5aca6a1f8c8e1d9910c119bbe6b05.",
+    "code_ref": "internal/transport/tls.go:116-130 (pin to the attested TLS key)",
+    "command": "tinfoilpilot send -mode quickstart -doc evidence/tinfoil-v3-capture.json -inject-nonce 0a00cc48706fd77d5bc77b9a70587bcaa0c5aca6a1f8c8e1d9910c119bbe6b05",
+    "ran_at_utc": "2026-11-04T14:17:46Z",
+    "network": "none (every connection dialed to the 127.0.0.1 mock)",
+    "attestation_fetches": 6,
+    "inference_connection_attempts": 6,
+    "inference_requests_received_by_mock": 0
+  },
+  {
+    "verifier": "tinfoil-go (verify package and enclave client)",
+    "version": "v0.17.0-rc.7+1 (module github.com/tinfoilsh/tinfoil-go)",
+    "commit": "511d10c2a2d8450097f196eece86f524f1c06bf5",
+    "case": "replayed",
+    "variant": "replayed:different_nonce/quickstart",
+    "level": "send",
+    "inputs": [
+      {
+        "path": "tinfoil/evidence/tinfoil-v3-capture.json",
+        "sha256": "1fa0bc4e0f0bdb5a7bc6b9bcd59752e46e91e838643f63cafae55b7c8fb1ec33"
+      }
+    ],
+    "expected": "refused",
+    "observed": "refused",
+    "detail": "README quick start: tinfoil.NewClient(ctx) then Chat.Completions.New; router list mocked as [] so the client falls back to inference.tinfoil.sh. Client not built. Attestation fetches=2 (one retry), inference connections=0, inference requests received=0. Error: failed to create client: attestation error: verification error: envelope: challenge nonce does not match the expected nonce Client nonce: drawn by the SDK (random); mock replayed the recorded document.",
+    "code_ref": "client.go:21-25 -> router_client.go:93-95 -> enclave_client.go:99-100 (NewEnclaveHTTPClient returns nil) <- internal/transport/verification.go:107-131 (no state published on error) <- internal/enclave/enclave.go:112-166 (fetch, VerifyV3, retry once)",
+    "command": "tinfoilpilot send -mode quickstart -doc evidence/tinfoil-v3-capture.json",
+    "ran_at_utc": "2026-11-04T14:17:48Z",
+    "network": "none (every connection dialed to the 127.0.0.1 mock)",
+    "attestation_fetches": 2,
+    "inference_connection_attempts": 0,
+    "inference_requests_received_by_mock": 0
+  },
+  {
+    "verifier": "tinfoil-go (verify package and enclave client)",
+    "version": "v0.17.0-rc.7+1 (module github.com/tinfoilsh/tinfoil-go)",
+    "commit": "511d10c2a2d8450097f196eece86f524f1c06bf5",
+    "case": "replayed",
+    "variant": "replayed:nonce_field_rewritten/quickstart",
+    "level": "send",
+    "inputs": [
+      {
+        "path": "tinfoil/cases/replayed-nonce-field-rewritten.json",
+        "sha256": "e810544505be4116646f34e195f7351938baac99cc849e356afcec25d430b0b2"
+      },
+      {
+        "path": "tinfoil/cases/replayed-different-nonce.nonce.txt",
+        "sha256": "c6e4ab7e9b446d670ad465fd0797962ba801379e790aebe5fb00889a1246f3ce"
+      }
+    ],
+    "expected": "refused",
+    "observed": "refused",
+    "detail": "README quick start: tinfoil.NewClient(ctx) then Chat.Completions.New; router list mocked as [] so the client falls back to inference.tinfoil.sh. Client not built. Attestation fetches=2 (one retry), inference connections=0, inference requests received=0. Error: failed to create client: attestation error: verification error: policy: report field REPORT_DATA is e043eedd71805c361ac6ab6bbce7ae08d3a7ff3741bdd70a67b8399200cec9340000000000000000000000000000000000000000000000000000000000000000. Expect 5fcabe48e391f74187aa9de65b16660cc656719d8377630fa48a6cd2e2f0f1600000000000000000000000000000000000000000000000000000000000000000 Client nonce injected into document.RandomNonce: 9e90c2eeecfa5b105fb806438cef1e1d5144b4c03e66eb101a84a16c85d79b2b.",
+    "code_ref": "client.go:21-25 -> router_client.go:93-95 -> enclave_client.go:99-100 (NewEnclaveHTTPClient returns nil) <- internal/transport/verification.go:107-131 (no state published on error) <- internal/enclave/enclave.go:112-166 (fetch, VerifyV3, retry once)",
+    "command": "tinfoilpilot send -mode quickstart -doc cases/replayed-nonce-field-rewritten.json -inject-nonce 9e90c2eeecfa5b105fb806438cef1e1d5144b4c03e66eb101a84a16c85d79b2b",
+    "ran_at_utc": "2026-11-04T14:17:49Z",
+    "network": "none (every connection dialed to the 127.0.0.1 mock)",
+    "attestation_fetches": 2,
+    "inference_connection_attempts": 0,
+    "inference_requests_received_by_mock": 0
+  },
+  {
+    "verifier": "tinfoil-go (verify package and enclave client)",
+    "version": "v0.17.0-rc.7+1 (module github.com/tinfoilsh/tinfoil-go)",
+    "commit": "511d10c2a2d8450097f196eece86f524f1c06bf5",
+    "case": "altered",
+    "variant": "altered:measurement_byte/quickstart",
+    "level": "send",
+    "inputs": [
+      {
+        "path": "tinfoil/cases/altered-measurement-byte.json",
+        "sha256": "8ebd48792145cdaaeecb70e2f0845452bb02cfc155416b994701a955cb62f946"
+      },
+      {
+        "path": "tinfoil/evidence/nonce-capture.txt",
+        "sha256": "821190094a44cff65d72bc4d28cc3b3ed48735de34d0c4d39d391ee6969f080b"
+      }
+    ],
+    "expected": "refused",
+    "observed": "refused",
+    "detail": "README quick start: tinfoil.NewClient(ctx) then Chat.Completions.New; router list mocked as [] so the client falls back to inference.tinfoil.sh. Client not built. Attestation fetches=2 (one retry), inference connections=0, inference requests received=0. Error: failed to create client: attestation error: verification error: quote: report signature verification error: x509: ECDSA verification failure Client nonce injected into document.RandomNonce: 0a00cc48706fd77d5bc77b9a70587bcaa0c5aca6a1f8c8e1d9910c119bbe6b05.",
+    "code_ref": "client.go:21-25 -> router_client.go:93-95 -> enclave_client.go:99-100 (NewEnclaveHTTPClient returns nil) <- internal/transport/verification.go:107-131 (no state published on error) <- internal/enclave/enclave.go:112-166 (fetch, VerifyV3, retry once)",
+    "command": "tinfoilpilot send -mode quickstart -doc cases/altered-measurement-byte.json -inject-nonce 0a00cc48706fd77d5bc77b9a70587bcaa0c5aca6a1f8c8e1d9910c119bbe6b05",
+    "ran_at_utc": "2026-11-04T14:17:50Z",
+    "network": "none (every connection dialed to the 127.0.0.1 mock)",
+    "attestation_fetches": 2,
+    "inference_connection_attempts": 0,
+    "inference_requests_received_by_mock": 0
+  },
+  {
+    "verifier": "tinfoil-go (verify package and enclave client)",
+    "version": "v0.17.0-rc.7+1 (module github.com/tinfoilsh/tinfoil-go)",
+    "commit": "511d10c2a2d8450097f196eece86f524f1c06bf5",
+    "case": "altered",
+    "variant": "altered:quote_byte/quickstart",
+    "level": "send",
+    "inputs": [
+      {
+        "path": "tinfoil/cases/altered-quote-byte.json",
+        "sha256": "e29eafb560fedb588a48f1b32d7798c71fc234549995d8f407a0647a645b8e09"
+      },
+      {
+        "path": "tinfoil/evidence/nonce-capture.txt",
+        "sha256": "821190094a44cff65d72bc4d28cc3b3ed48735de34d0c4d39d391ee6969f080b"
+      }
+    ],
+    "expected": "refused",
+    "observed": "refused",
+    "detail": "README quick start: tinfoil.NewClient(ctx) then Chat.Completions.New; router list mocked as [] so the client falls back to inference.tinfoil.sh. Client not built. Attestation fetches=2 (one retry), inference connections=0, inference requests received=0. Error: failed to create client: attestation error: verification error: quote: report signature verification error: x509: ECDSA verification failure Client nonce injected into document.RandomNonce: 0a00cc48706fd77d5bc77b9a70587bcaa0c5aca6a1f8c8e1d9910c119bbe6b05.",
+    "code_ref": "client.go:21-25 -> router_client.go:93-95 -> enclave_client.go:99-100 (NewEnclaveHTTPClient returns nil) <- internal/transport/verification.go:107-131 (no state published on error) <- internal/enclave/enclave.go:112-166 (fetch, VerifyV3, retry once)",
+    "command": "tinfoilpilot send -mode quickstart -doc cases/altered-quote-byte.json -inject-nonce 0a00cc48706fd77d5bc77b9a70587bcaa0c5aca6a1f8c8e1d9910c119bbe6b05",
+    "ran_at_utc": "2026-11-04T14:17:52Z",
+    "network": "none (every connection dialed to the 127.0.0.1 mock)",
+    "attestation_fetches": 2,
+    "inference_connection_attempts": 0,
+    "inference_requests_received_by_mock": 0
+  },
+  {
+    "verifier": "tinfoil-go (verify package and enclave client)",
+    "version": "v0.17.0-rc.7+1 (module github.com/tinfoilsh/tinfoil-go)",
+    "commit": "511d10c2a2d8450097f196eece86f524f1c06bf5",
+    "case": "altered",
+    "variant": "altered:signature_byte/quickstart",
+    "level": "send",
+    "inputs": [
+      {
+        "path": "tinfoil/cases/altered-signature-byte.json",
+        "sha256": "9b0096c008196482ef9ade132a10ae3db9ac4efdac98924701f8c2d33be67166"
+      },
+      {
+        "path": "tinfoil/evidence/nonce-capture.txt",
+        "sha256": "821190094a44cff65d72bc4d28cc3b3ed48735de34d0c4d39d391ee6969f080b"
+      }
+    ],
+    "expected": "refused",
+    "observed": "refused",
+    "detail": "README quick start: tinfoil.NewClient(ctx) then Chat.Completions.New; router list mocked as [] so the client falls back to inference.tinfoil.sh. Client not built. Attestation fetches=2 (one retry), inference connections=0, inference requests received=0. Error: failed to create client: attestation error: verification error: quote: report signature verification error: x509: ECDSA verification failure Client nonce injected into document.RandomNonce: 0a00cc48706fd77d5bc77b9a70587bcaa0c5aca6a1f8c8e1d9910c119bbe6b05.",
+    "code_ref": "client.go:21-25 -> router_client.go:93-95 -> enclave_client.go:99-100 (NewEnclaveHTTPClient returns nil) <- internal/transport/verification.go:107-131 (no state published on error) <- internal/enclave/enclave.go:112-166 (fetch, VerifyV3, retry once)",
+    "command": "tinfoilpilot send -mode quickstart -doc cases/altered-signature-byte.json -inject-nonce 0a00cc48706fd77d5bc77b9a70587bcaa0c5aca6a1f8c8e1d9910c119bbe6b05",
+    "ran_at_utc": "2026-11-04T14:17:53Z",
+    "network": "none (every connection dialed to the 127.0.0.1 mock)",
+    "attestation_fetches": 2,
+    "inference_connection_attempts": 0,
+    "inference_requests_received_by_mock": 0
+  },
+  {
+    "verifier": "tinfoil-go (verify package and enclave client)",
+    "version": "v0.17.0-rc.7+1 (module github.com/tinfoilsh/tinfoil-go)",
+    "commit": "511d10c2a2d8450097f196eece86f524f1c06bf5",
+    "case": "altered",
+    "variant": "altered:crypto_material_hpke_key/quickstart",
+    "level": "send",
+    "inputs": [
+      {
+        "path": "tinfoil/cases/altered-crypto-material-hpke-key.json",
+        "sha256": "6494a347c17f78d22c4e135f031ae31fac07da35792b0d74197b612e01aef5d6"
+      },
+      {
+        "path": "tinfoil/evidence/nonce-capture.txt",
+        "sha256": "821190094a44cff65d72bc4d28cc3b3ed48735de34d0c4d39d391ee6969f080b"
+      }
+    ],
+    "expected": "refused",
+    "observed": "refused",
+    "detail": "README quick start: tinfoil.NewClient(ctx) then Chat.Completions.New; router list mocked as [] so the client falls back to inference.tinfoil.sh. Client not built. Attestation fetches=2 (one retry), inference connections=0, inference requests received=0. Error: failed to create client: attestation error: verification error: envelope: crypto_material hash does not match cpu_evidence.endorsed.crypto_material_hash Client nonce injected into document.RandomNonce: 0a00cc48706fd77d5bc77b9a70587bcaa0c5aca6a1f8c8e1d9910c119bbe6b05.",
+    "code_ref": "client.go:21-25 -> router_client.go:93-95 -> enclave_client.go:99-100 (NewEnclaveHTTPClient returns nil) <- internal/transport/verification.go:107-131 (no state published on error) <- internal/enclave/enclave.go:112-166 (fetch, VerifyV3, retry once)",
+    "command": "tinfoilpilot send -mode quickstart -doc cases/altered-crypto-material-hpke-key.json -inject-nonce 0a00cc48706fd77d5bc77b9a70587bcaa0c5aca6a1f8c8e1d9910c119bbe6b05",
+    "ran_at_utc": "2026-11-04T14:17:54Z",
+    "network": "none (every connection dialed to the 127.0.0.1 mock)",
+    "attestation_fetches": 2,
+    "inference_connection_attempts": 0,
+    "inference_requests_received_by_mock": 0
+  },
+  {
+    "verifier": "tinfoil-go (verify package and enclave client)",
+    "version": "v0.17.0-rc.7+1 (module github.com/tinfoilsh/tinfoil-go)",
+    "commit": "511d10c2a2d8450097f196eece86f524f1c06bf5",
+    "case": "altered",
+    "variant": "altered:crypto_material_hpke_key_rehashed/quickstart",
+    "level": "send",
+    "inputs": [
+      {
+        "path": "tinfoil/cases/altered-crypto-material-hpke-key-rehashed.json",
+        "sha256": "d0d4e33cedd112a9ba15839466258fd33d3ec26b72e6b7a224a953e90a9ed37d"
+      },
+      {
+        "path": "tinfoil/evidence/nonce-capture.txt",
+        "sha256": "821190094a44cff65d72bc4d28cc3b3ed48735de34d0c4d39d391ee6969f080b"
+      }
+    ],
+    "expected": "refused",
+    "observed": "refused",
+    "detail": "README quick start: tinfoil.NewClient(ctx) then Chat.Completions.New; router list mocked as [] so the client falls back to inference.tinfoil.sh. Client not built. Attestation fetches=2 (one retry), inference connections=0, inference requests received=0. Error: failed to create client: attestation error: verification error: policy: report field REPORT_DATA is e043eedd71805c361ac6ab6bbce7ae08d3a7ff3741bdd70a67b8399200cec9340000000000000000000000000000000000000000000000000000000000000000. Expect 2539caa47a73af4a3bfd1c00fa7dd8cdd348009a1abaf3ff468dd84b11ada0a30000000000000000000000000000000000000000000000000000000000000000 Client nonce injected into document.RandomNonce: 0a00cc48706fd77d5bc77b9a70587bcaa0c5aca6a1f8c8e1d9910c119bbe6b05.",
+    "code_ref": "client.go:21-25 -> router_client.go:93-95 -> enclave_client.go:99-100 (NewEnclaveHTTPClient returns nil) <- internal/transport/verification.go:107-131 (no state published on error) <- internal/enclave/enclave.go:112-166 (fetch, VerifyV3, retry once)",
+    "command": "tinfoilpilot send -mode quickstart -doc cases/altered-crypto-material-hpke-key-rehashed.json -inject-nonce 0a00cc48706fd77d5bc77b9a70587bcaa0c5aca6a1f8c8e1d9910c119bbe6b05",
+    "ran_at_utc": "2026-11-04T14:17:56Z",
+    "network": "none (every connection dialed to the 127.0.0.1 mock)",
+    "attestation_fetches": 2,
+    "inference_connection_attempts": 0,
+    "inference_requests_received_by_mock": 0
+  },
+  {
+    "verifier": "tinfoil-go (verify package and enclave client)",
+    "version": "v0.17.0-rc.7+1 (module github.com/tinfoilsh/tinfoil-go)",
+    "commit": "511d10c2a2d8450097f196eece86f524f1c06bf5",
+    "case": "altered",
+    "variant": "altered:crypto_material_tls_key_rehashed/quickstart",
+    "level": "send",
+    "inputs": [
+      {
+        "path": "tinfoil/cases/altered-crypto-material-tls-key-rehashed.json",
+        "sha256": "8c4d22e5a7412f1bc3ee3973b6b0274c0218c54922d95ca94db37fe86ae92462"
+      },
+      {
+        "path": "tinfoil/evidence/nonce-capture.txt",
+        "sha256": "821190094a44cff65d72bc4d28cc3b3ed48735de34d0c4d39d391ee6969f080b"
+      }
+    ],
+    "expected": "refused",
+    "observed": "refused",
+    "detail": "README quick start: tinfoil.NewClient(ctx) then Chat.Completions.New; router list mocked as [] so the client falls back to inference.tinfoil.sh. Client not built. Attestation fetches=2 (one retry), inference connections=0, inference requests received=0. Error: failed to create client: attestation error: verification error: policy: report field REPORT_DATA is e043eedd71805c361ac6ab6bbce7ae08d3a7ff3741bdd70a67b8399200cec9340000000000000000000000000000000000000000000000000000000000000000. Expect 7023eec8dfab28c516940d8da0b2c68d57a94d6abc51be19a4ddd9a79b7ddf0f0000000000000000000000000000000000000000000000000000000000000000 Client nonce injected into document.RandomNonce: 0a00cc48706fd77d5bc77b9a70587bcaa0c5aca6a1f8c8e1d9910c119bbe6b05.",
+    "code_ref": "client.go:21-25 -> router_client.go:93-95 -> enclave_client.go:99-100 (NewEnclaveHTTPClient returns nil) <- internal/transport/verification.go:107-131 (no state published on error) <- internal/enclave/enclave.go:112-166 (fetch, VerifyV3, retry once)",
+    "command": "tinfoilpilot send -mode quickstart -doc cases/altered-crypto-material-tls-key-rehashed.json -inject-nonce 0a00cc48706fd77d5bc77b9a70587bcaa0c5aca6a1f8c8e1d9910c119bbe6b05",
+    "ran_at_utc": "2026-11-04T14:17:57Z",
+    "network": "none (every connection dialed to the 127.0.0.1 mock)",
+    "attestation_fetches": 2,
+    "inference_connection_attempts": 0,
+    "inference_requests_received_by_mock": 0
+  },
+  {
+    "verifier": "tinfoil-go (verify package and enclave client)",
+    "version": "v0.17.0-rc.7+1 (module github.com/tinfoilsh/tinfoil-go)",
+    "commit": "511d10c2a2d8450097f196eece86f524f1c06bf5",
+    "case": "stale",
+    "variant": "stale:freshness_max_age_1h_option/enclave-ehbp",
+    "level": "send",
+    "inputs": [
+      {
+        "path": "tinfoil/evidence/tinfoil-v3-capture.json",
+        "sha256": "1fa0bc4e0f0bdb5a7bc6b9bcd59752e46e91e838643f63cafae55b7c8fb1ec33"
+      },
+      {
+        "path": "tinfoil/evidence/nonce-capture.txt",
+        "sha256": "821190094a44cff65d72bc4d28cc3b3ed48735de34d0c4d39d391ee6969f080b"
+      }
+    ],
+    "expected": "refused",
+    "observed": "refused",
+    "detail": "Option verify.WithFreshnessMaxAge(1h) (stricter than the default); the witnesses were about 17 to 19 hours old. NewEnclaveHTTPClient with TransportModeEHBP (documented non-default mode), then one POST /v1/chat/completions. Client not built. Attestation fetches=2 (one retry), inference connections=0, inference requests received=0. Error: attestation error: verification error: provenance: verifying code freshness: freshness witness is stale Client nonce injected into document.RandomNonce: 0a00cc48706fd77d5bc77b9a70587bcaa0c5aca6a1f8c8e1d9910c119bbe6b05.",
+    "code_ref": "verify/internal/endorsement/freshness.go:115-116 via EnclaveOptions.Verifier; then enclave_client.go:99-100 (NewEnclaveHTTPClient returns nil) <- internal/transport/verification.go:107-131 (no state published on error) <- internal/enclave/enclave.go:112-166 (fetch, VerifyV3, retry once)",
+    "command": "tinfoilpilot send -mode enclave-ehbp -doc evidence/tinfoil-v3-capture.json -inject-nonce 0a00cc48706fd77d5bc77b9a70587bcaa0c5aca6a1f8c8e1d9910c119bbe6b05 -freshness-max-age 1h",
+    "ran_at_utc": "2026-11-04T14:17:58Z",
+    "network": "none (every connection dialed to the 127.0.0.1 mock)",
+    "attestation_fetches": 2,
+    "inference_connection_attempts": 0,
+    "inference_requests_received_by_mock": 0
+  },
+  {
+    "verifier": "tinfoil-go (verify package and enclave client)",
+    "version": "v0.17.0-rc.7+1 (module github.com/tinfoilsh/tinfoil-go)",
+    "commit": "511d10c2a2d8450097f196eece86f524f1c06bf5",
+    "case": "stale",
+    "variant": "stale:freshness_max_age_1h_option/enclave-tls",
+    "level": "send",
+    "inputs": [
+      {
+        "path": "tinfoil/evidence/tinfoil-v3-capture.json",
+        "sha256": "1fa0bc4e0f0bdb5a7bc6b9bcd59752e46e91e838643f63cafae55b7c8fb1ec33"
+      },
+      {
+        "path": "tinfoil/evidence/nonce-capture.txt",
+        "sha256": "821190094a44cff65d72bc4d28cc3b3ed48735de34d0c4d39d391ee6969f080b"
+      }
+    ],
+    "expected": "refused",
+    "observed": "refused",
+    "detail": "Option verify.WithFreshnessMaxAge(1h) (stricter than the default); the witnesses were about 17 to 19 hours old. NewEnclaveHTTPClient with the default TransportModeTLS, then one POST /v1/chat/completions. Client not built. Attestation fetches=2 (one retry), inference connections=0, inference requests received=0. Error: attestation error: verification error: provenance: verifying code freshness: freshness witness is stale Client nonce injected into document.RandomNonce: 0a00cc48706fd77d5bc77b9a70587bcaa0c5aca6a1f8c8e1d9910c119bbe6b05.",
+    "code_ref": "verify/internal/endorsement/freshness.go:115-116 via EnclaveOptions.Verifier; then enclave_client.go:99-100 (NewEnclaveHTTPClient returns nil) <- internal/transport/verification.go:107-131 (no state published on error) <- internal/enclave/enclave.go:112-166 (fetch, VerifyV3, retry once)",
+    "command": "tinfoilpilot send -mode enclave-tls -doc evidence/tinfoil-v3-capture.json -inject-nonce 0a00cc48706fd77d5bc77b9a70587bcaa0c5aca6a1f8c8e1d9910c119bbe6b05 -freshness-max-age 1h",
+    "ran_at_utc": "2026-11-04T14:18:00Z",
+    "network": "none (every connection dialed to the 127.0.0.1 mock)",
+    "attestation_fetches": 2,
+    "inference_connection_attempts": 0,
+    "inference_requests_received_by_mock": 0
+  },
+  {
+    "verifier": "tinfoil-go (verify package and enclave client)",
+    "version": "v0.17.0-rc.7+1 (module github.com/tinfoilsh/tinfoil-go)",
+    "commit": "511d10c2a2d8450097f196eece86f524f1c06bf5",
+    "case": "stale",
+    "variant": "stale:default_7_day_policy",
+    "level": "send",
+    "inputs": [
+      {
+        "path": "tinfoil/evidence/tinfoil-v3-capture.json",
+        "sha256": "1fa0bc4e0f0bdb5a7bc6b9bcd59752e46e91e838643f63cafae55b7c8fb1ec33"
+      },
+      {
+        "path": "tinfoil/evidence/nonce-capture.txt",
+        "sha256": "821190094a44cff65d72bc4d28cc3b3ed48735de34d0c4d39d391ee6969f080b"
+      }
+    ],
+    "expected": "refused",
+    "observed": "could_not_run",
+    "detail": "The client reads the real clock and has no clock hook, and the document stays fresh until 2026-11-10T19:38:12Z. With the default policy a send-level stale run needs that wait. The verdict rows show VerifyV3At refuses past it; the client also checks FreshnessExpiresAt before and after its VerificationCheck and before each request reuses a cached verification.",
+    "code_ref": "verify/verifier.go:179; internal/enclave/enclave.go:120-131,171-176; internal/transport/verification.go:26,119-122",
+    "command": "",
+    "ran_at_utc": "",
+    "network": "none"
+  },
+  {
+    "verifier": "tinfoil-go (verify package and enclave client)",
+    "version": "v0.17.0-rc.7+1 (module github.com/tinfoilsh/tinfoil-go)",
+    "commit": "511d10c2a2d8450097f196eece86f524f1c06bf5",
+    "case": "relay",
+    "variant": "relay",
+    "level": "send",
+    "inputs": [],
+    "expected": "not_covered if no GPU evidence is checked",
+    "observed": "not_covered",
+    "detail": "Same as the verdict row: the client path calls only VerifyV3, which checks no GPU evidence.",
+    "code_ref": "internal/enclave/enclave.go:159; verify/verifier.go:215-275",
+    "command": "",
+    "ran_at_utc": "",
+    "network": "none"
+  }
+]

@@ -1,0 +1,1 @@
+cpu_evidence.report_base64: SEV-SNP report byte 0x2A0 (SIGNATURE.R[0]) 0x9d -> 0x9c. Nothing else changed.

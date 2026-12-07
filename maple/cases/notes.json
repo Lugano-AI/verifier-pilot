@@ -1,0 +1,8 @@
+{
+  "altered-pcr0-byte": "PCR0 value byte 0: COSE byte offset 104 0xdb -> 0xda. Nothing else changed.",
+  "altered-payload-public-key-byte": "payload public_key byte 5 (outside the PCRs): COSE byte offset 4350 0x5b -> 0x5a. Nothing else changed.",
+  "altered-payload-module-id-byte": "payload module_id character 2 (outside the PCRs): COSE byte offset 25 0x30 -> 0x31. Nothing else changed.",
+  "altered-cabundle-cert-byte": "cabundle[3] DER byte 696 of 706 (inside its signature value): COSE byte offset 4322 0xc5 -> 0xc4. Nothing else changed.",
+  "altered-cose-signature-byte": "COSE_Sign1 signature byte 10 of 96: COSE byte offset 4445 0x06 -> 0x07. Nothing else changed.",
+  "replayed-different-nonce": "Genuine document unchanged; the verifier is told the client sent nonce 0010d7f3-6918-422c-a073-eca33b11f5b2 (fresh random UUID)."
+}

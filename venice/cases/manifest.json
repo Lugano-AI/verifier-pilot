@@ -1,0 +1,134 @@
+[
+  {
+    "name": "baseline",
+    "responsePath": "<redacted-internal-dir>/output/verifier-pilot-2026-11-04/venice/evidence/attestation-baseline.json",
+    "responseSha256": "20831f99f896f075ed23a185aad62d11d0951a7566c2f9197d304e1b339edfee",
+    "modelId": "e2ee-qwen3-6-35b-a3b",
+    "case": "baseline",
+    "variant": "baseline:genuine_response",
+    "clientNonce": "98000e4ade26c78ab92c7829be22338c092d14a2dbfc7d083d5adc86789a3243",
+    "expected": "accepted",
+    "note": "Genuine response to GET with nonce 98000e4ade26c78ab92c7829be22338c092d14a2dbfc7d083d5adc86789a3243. No change."
+  },
+  {
+    "name": "altered-intel_quote_mrtd_byte",
+    "responsePath": "<redacted-internal-dir>/output/verifier-pilot-2026-11-04/venice/cases/altered-intel_quote_mrtd_byte.json",
+    "responseSha256": "1147dac9ffe5c41be52236e9388cfe36771895e7ea0bf49c12cd29112e745d45",
+    "modelId": "e2ee-qwen3-6-35b-a3b",
+    "case": "altered",
+    "variant": "altered:intel_quote_byte (MRTD)",
+    "clientNonce": "98000e4ade26c78ab92c7829be22338c092d14a2dbfc7d083d5adc86789a3243",
+    "expected": "refused",
+    "note": "intel_quote byte 184 (TD report MRTD byte 0, a measurement) XOR 0x01. All other fields unchanged, including server_verification."
+  },
+  {
+    "name": "altered-intel_quote_reportdata_byte",
+    "responsePath": "<redacted-internal-dir>/output/verifier-pilot-2026-11-04/venice/cases/altered-intel_quote_reportdata_byte.json",
+    "responseSha256": "b2a1200e08b44fa41bb804985d40879cd9b16ca978ab2d2738b69bdcec729143",
+    "modelId": "e2ee-qwen3-6-35b-a3b",
+    "case": "altered",
+    "variant": "altered:intel_quote_byte (REPORTDATA, extra)",
+    "clientNonce": "98000e4ade26c78ab92c7829be22338c092d14a2dbfc7d083d5adc86789a3243",
+    "expected": "refused",
+    "note": "intel_quote byte 568 (TD report REPORTDATA byte 0, first byte of the bound signing address) XOR 0x01. All other fields unchanged."
+  },
+  {
+    "name": "altered-nvidia_payload_byte",
+    "responsePath": "<redacted-internal-dir>/output/verifier-pilot-2026-11-04/venice/cases/altered-nvidia_payload_byte.json",
+    "responseSha256": "d4f2a301d28f9fe4ac52c719380628d5f3d696bbeb96d1af95bb047c7ba1e517",
+    "modelId": "e2ee-qwen3-6-35b-a3b",
+    "case": "altered",
+    "variant": "altered:nvidia_payload_byte",
+    "clientNonce": "98000e4ade26c78ab92c7829be22338c092d14a2dbfc7d083d5adc86789a3243",
+    "expected": "refused",
+    "note": "nvidia_payload string char 6675 (inside evidence_list[0].evidence base64) changed 'A'->'B'. JSON stays valid. Other fields unchanged."
+  },
+  {
+    "name": "altered-signing_key",
+    "responsePath": "<redacted-internal-dir>/output/verifier-pilot-2026-11-04/venice/cases/altered-signing_key.json",
+    "responseSha256": "eddc0ee63ef211131fbf48422fb944c8bc3b4a5143d8acf65f606ff0bdd644e0",
+    "modelId": "e2ee-qwen3-6-35b-a3b",
+    "case": "altered",
+    "variant": "altered:signing_key",
+    "clientNonce": "98000e4ade26c78ab92c7829be22338c092d14a2dbfc7d083d5adc86789a3243",
+    "expected": "refused",
+    "note": "signing_key replaced by a locally generated secp256k1 key 04a8d039406c662cd92510afd8be57b9a3fbfea74827dff9b2568c0ad615e919e35377a09b9f9ab0390439149d487e2bbefb1b57cb93425f3c9b92e14a707cf9f1. signing_public_key and signing_address left as served."
+  },
+  {
+    "name": "altered-signing_key_all_fields",
+    "responsePath": "<redacted-internal-dir>/output/verifier-pilot-2026-11-04/venice/cases/altered-signing_key_all_fields.json",
+    "responseSha256": "cc8d0eb759cda52591cef0f78499a93c120169766c0f3093c757748715631f35",
+    "modelId": "e2ee-qwen3-6-35b-a3b",
+    "case": "altered",
+    "variant": "altered:signing_key (signing_key + signing_public_key, extra)",
+    "clientNonce": "98000e4ade26c78ab92c7829be22338c092d14a2dbfc7d083d5adc86789a3243",
+    "expected": "refused",
+    "note": "signing_key and signing_public_key both replaced by 04a8d039406c662cd92510afd8be57b9a3fbfea74827dff9b2568c0ad615e919e35377a09b9f9ab0390439149d487e2bbefb1b57cb93425f3c9b92e14a707cf9f1. signing_address left as served. (pub len 64)"
+  },
+  {
+    "name": "altered-verified_false",
+    "responsePath": "<redacted-internal-dir>/output/verifier-pilot-2026-11-04/venice/cases/altered-verified_false.json",
+    "responseSha256": "344b8984b3252fa9d402995dbeb302be126639b09395dc245102b4722f24e2e7",
+    "modelId": "e2ee-qwen3-6-35b-a3b",
+    "case": "altered",
+    "variant": "altered:verified_false",
+    "clientNonce": "98000e4ade26c78ab92c7829be22338c092d14a2dbfc7d083d5adc86789a3243",
+    "expected": "refused",
+    "note": "Top-level verified set true -> false. server_verification left as served."
+  },
+  {
+    "name": "replayed-nonce_mismatch",
+    "responsePath": "<redacted-internal-dir>/output/verifier-pilot-2026-11-04/venice/evidence/attestation-baseline.json",
+    "responseSha256": "20831f99f896f075ed23a185aad62d11d0951a7566c2f9197d304e1b339edfee",
+    "modelId": "e2ee-qwen3-6-35b-a3b",
+    "case": "replayed",
+    "variant": "replayed:nonce_mismatch",
+    "clientNonce": "48f55700ee49785af914bdba1800d0492bf4c1e9d00178db1a1f9d101565aba2",
+    "expected": "refused",
+    "note": "Genuine response for nonce 98000e4ade26c78ab92c7829be22338c092d14a2dbfc7d083d5adc86789a3243, presented to a client that sent 48f55700ee49785af914bdba1800d0492bf4c1e9d00178db1a1f9d101565aba2. No bytes changed."
+  },
+  {
+    "name": "replayed-json_nonce_rewritten",
+    "responsePath": "<redacted-internal-dir>/output/verifier-pilot-2026-11-04/venice/cases/replayed-json_nonce_rewritten.json",
+    "responseSha256": "38fcf55971d35d113348eafb8d3c005ede93bb286ecf579676f6c0ca0dbccdb8",
+    "modelId": "e2ee-qwen3-6-35b-a3b",
+    "case": "replayed",
+    "variant": "replayed:json_nonce_rewritten (extra)",
+    "clientNonce": "48f55700ee49785af914bdba1800d0492bf4c1e9d00178db1a1f9d101565aba2",
+    "expected": "refused",
+    "note": "Genuine response for 98000e4ade26c78ab92c7829be22338c092d14a2dbfc7d083d5adc86789a3243; JSON fields nonce and request_nonce rewritten to the client's 48f55700ee49785af914bdba1800d0492bf4c1e9d00178db1a1f9d101565aba2. intel_quote REPORTDATA, nvidia_payload.nonce and server_verification still carry 98000e4ade26c78ab92c7829be22338c092d14a2dbfc7d083d5adc86789a3243."
+  },
+  {
+    "name": "stale-older_response",
+    "responsePath": "<redacted-internal-dir>/output/verifier-pilot-2026-11-04/venice/evidence/attestation-older-inventory-capture-2026-11-04T134204Z.json",
+    "responseSha256": "f4961ef32cb1e2951d7cedc3fca89aab997ae930e09a55de5f7154174c495701",
+    "modelId": "e2ee-qwen3-6-35b-a3b",
+    "case": "stale",
+    "variant": "stale:older_genuine_response",
+    "clientNonce": "34a3cf2a58298a0904fbd4143724893d85445846dff42755bab19ecdd2cfae73",
+    "expected": "refused",
+    "note": "Older genuine response (inventory capture, file time 2026-11-04T13:42:04Z) for its own nonce 903a1fa8319faff37c0cad8b4f25876027e70b1da7700e4880c6a8484d5339d9, presented to a client that sent 34a3cf2a58298a0904fbd4143724893d85445846dff42755bab19ecdd2cfae73. No bytes changed."
+  },
+  {
+    "name": "stale-older_response_json_nonce_rewritten",
+    "responsePath": "<redacted-internal-dir>/output/verifier-pilot-2026-11-04/venice/cases/stale-older_response_json_nonce_rewritten.json",
+    "responseSha256": "917eb86081fc22d1bb5e7b374b3157c15647669f55d23f45ff4577b8f1970f98",
+    "modelId": "e2ee-qwen3-6-35b-a3b",
+    "case": "stale",
+    "variant": "stale:older_response_json_nonce_rewritten (extra)",
+    "clientNonce": "34a3cf2a58298a0904fbd4143724893d85445846dff42755bab19ecdd2cfae73",
+    "expected": "refused",
+    "note": "Older genuine response; JSON nonce and request_nonce rewritten to 34a3cf2a58298a0904fbd4143724893d85445846dff42755bab19ecdd2cfae73. Its quote REPORTDATA and nvidia nonce still carry 903a1fa8319faff37c0cad8b4f25876027e70b1da7700e4880c6a8484d5339d9."
+  },
+  {
+    "name": "relay-quote_and_gpu_from_two_machines",
+    "responsePath": "<redacted-internal-dir>/output/verifier-pilot-2026-11-04/venice/cases/relay-quote_and_gpu_from_two_machines.json",
+    "responseSha256": "331109d8463aea2e9f78d0090e175e0bae276bab029d0a8ae845e301f2956c81",
+    "modelId": "e2ee-qwen3-6-35b-a3b",
+    "case": "relay",
+    "variant": "relay:cpu_quote_A + gpu_payload_B (same nonce)",
+    "clientNonce": "98000e4ade26c78ab92c7829be22338c092d14a2dbfc7d083d5adc86789a3243",
+    "expected": "refused",
+    "note": "intel_quote from e2ee-qwen3-6-35b-a3b (instance a8a25faab3ef437d2da809382e05e59e3c55a0f5, 8 GPUs); nvidia_payload from e2ee-qwen3-8-27b (instance 577bdf69bcef417e61c22e70d798088fcf23ec5a, 1 GPU). Both genuine, both for nonce 98000e4ade26c78ab92c7829be22338c092d14a2dbfc7d083d5adc86789a3243."
+  }
+]

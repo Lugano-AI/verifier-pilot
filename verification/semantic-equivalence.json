@@ -1,0 +1,72 @@
+{
+  "checked_pairs": 311,
+  "files": {
+    "INVENTORY.md": {
+      "bytes_differ": true,
+      "redacted_refs": 3
+    },
+    "PILOT-BRIEF.md": {
+      "bytes_differ": true,
+      "redacted_refs": 1
+    },
+    "maple/RUN-LOG.txt": {
+      "bytes_differ": true,
+      "redacted_refs": 88
+    },
+    "maple/SOURCE.md": {
+      "bytes_differ": true,
+      "redacted_refs": 1
+    },
+    "near/SOURCE.md": {
+      "bytes_differ": true,
+      "redacted_refs": 1
+    },
+    "near/harness/run-send.mjs": {
+      "bytes_differ": true,
+      "code_change": "path display made dynamic (strip pack root instead of a hard-coded internal prefix); compared fields unchanged"
+    },
+    "near/harness/run-verdict.mjs": {
+      "bytes_differ": true,
+      "code_change": "path display made dynamic (strip pack root instead of a hard-coded internal prefix); compared fields unchanged"
+    },
+    "near/results.json": {
+      "bytes_differ": true,
+      "changed_path_fields": 72
+    },
+    "phala/RUN-LOG.txt": {
+      "bytes_differ": true,
+      "redacted_refs": 4
+    },
+    "phala/SOURCE.md": {
+      "bytes_differ": true,
+      "redacted_refs": 2
+    },
+    "phala/results.json": {
+      "bytes_differ": true,
+      "changed_path_fields": 4
+    },
+    "tinfoil/RUN-LOG.txt": {
+      "bytes_differ": true,
+      "redacted_refs": 96
+    },
+    "tinfoil/SOURCE.md": {
+      "bytes_differ": true,
+      "redacted_refs": 1
+    },
+    "tinfoil/evidence/capture-stderr.txt": {
+      "bytes_differ": true,
+      "redacted_refs": 1
+    },
+    "venice/RUN-LOG.txt": {
+      "bytes_differ": true,
+      "redacted_refs": 1
+    },
+    "venice/cases/manifest.json": {
+      "bytes_differ": true,
+      "changed_path_fields": 12
+    }
+  },
+  "failures": [],
+  "new_files": [],
+  "failures_count": 0
+}

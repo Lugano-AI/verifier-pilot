@@ -1,0 +1,10 @@
+{
+  "replayed-different-nonce": "Genuine document unchanged; the verifier is told the client sent nonce 9e90c2eeecfa5b105fb806438cef1e1d5144b4c03e66eb101a84a16c85d79b2b (fresh random), not the capture nonce.",
+  "replayed-nonce-field-rewritten": "challenge.nonce 0a00cc48706fd77d5bc77b9a70587bcaa0c5aca6a1f8c8e1d9910c119bbe6b05 -> 9e90c2eeecfa5b105fb806438cef1e1d5144b4c03e66eb101a84a16c85d79b2b; challenge.report_data recomputed for the new nonce (e043eedd71805c36... -> 5fcabe48e391f741...). cpu_evidence (the signed quote) unchanged. Verified against the new nonce.",
+  "altered-measurement-byte": "cpu_evidence.report_base64: SEV-SNP report byte 0x090 (MEASUREMENT[0]) 0x64 -> 0x65. Nothing else changed.",
+  "altered-quote-byte": "cpu_evidence.report_base64: SEV-SNP report byte 0x140 (REPORT_ID[0]) 0xa6 -> 0xa7. Nothing else changed.",
+  "altered-signature-byte": "cpu_evidence.report_base64: SEV-SNP report byte 0x2A0 (SIGNATURE.R[0]) 0x9d -> 0x9c. Nothing else changed.",
+  "altered-crypto-material-hpke-key": "crypto_material item 'hpke' data first hex digit a -> 1 (ac4680dc87a1... -> 1c4680dc87a1...), section re-encoded in canonical base64. The endorsed hash and report_data were left as they were.",
+  "altered-crypto-material-hpke-key-rehashed": "crypto_material item 'hpke' data first hex digit a -> 1 (ac4680dc87a1... -> 1c4680dc87a1...), section re-encoded in canonical base64. Also cpu_evidence.endorsed.crypto_material_hash f0a275c5d771... -> 2554e26e9a8f... and challenge.report_data recomputed (e043eedd7180... -> 2539caa47a73...), so only the signed quote disagrees.",
+  "altered-crypto-material-tls-key-rehashed": "crypto_material item 'tls' data first hex digit 3 -> 1 (3a7a69c4e066... -> 1a7a69c4e066...), section re-encoded in canonical base64. Also cpu_evidence.endorsed.crypto_material_hash f0a275c5d771... -> ff9337f129bb... and challenge.report_data recomputed (e043eedd7180... -> 7023eec8dfab...), so only the signed quote disagrees."
+}

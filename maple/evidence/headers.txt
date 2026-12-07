@@ -1,0 +1,15 @@
+HTTP/2 200 
+date: Wed, 04 Nov 2026 14:20:57 GMT
+content-type: application/json
+content-length: 6071
+server: cloudflare
+vary: origin, access-control-request-method, access-control-request-headers
+access-control-allow-origin: *
+access-control-expose-headers: x-opensecret-error-contract,x-opensecret-error-code,x-opensecret-client-replay,retry-after
+x-opensecret-error-contract: 1
+cf-cache-status: DYNAMIC
+set-cookie: __cflb=[redacted]; HttpOnly; SameSite=None; Secure; Path=/; Expires=Thu, 05 Nov 2026 14:20:57 GMT
+report-to: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=VXDb7ZcUm1Rfq0QPbTxhVOwjCZdeYLEpbo7jIaicImSuG%2Ff3fdz2RTwHDRSd8vcO4Sz%2BAKjJh0f9G54FOkJ5VIztRLScqn3ANxR8%2B1A4NS3%2FGAC17j81UxuDppH1D1JnA8gGiEE%3D"}]}
+nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+cf-ray: a5544329dd83a63a-LAX
+

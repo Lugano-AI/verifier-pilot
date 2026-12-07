@@ -1,0 +1,34 @@
+import requests
+
+def send_e2ee_request(
+    messages: list,
+    model: str,
+    e2ee_context: dict,
+    api_key: str
+) -> requests.Response:
+    """Send an E2EE-encrypted chat completion request."""
+    # Encrypt messages
+    encrypted_messages = encrypt_messages_for_e2ee(
+        messages,
+        e2ee_context['model_public_key']
+    )
+
+    response = requests.post(
+        'https://api.venice.ai/api/v1/chat/completions',
+        headers={
+            'Authorization': f'Bearer {api_key}',
+            'Content-Type': 'application/json',
+            # E2EE headers
+            'X-Venice-TEE-Client-Pub-Key': e2ee_context['public_key_hex'],
+            'X-Venice-TEE-Model-Pub-Key': e2ee_context['model_public_key'],
+            'X-Venice-TEE-Signing-Algo': 'ecdsa'
+        },
+        json={
+            'model': model,
+            'messages': encrypted_messages,
+            'stream': True  # Recommended for E2EE
+        },
+        stream=True
+    )
+
+    return response

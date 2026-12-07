@@ -1,0 +1,51 @@
+{
+  "generated_at": "2026-12-07T18:37:25.456Z",
+  "providers": {
+    "tinfoil": {
+      "original_rows": 50,
+      "replay_rows": 50,
+      "matched": 50,
+      "mismatches": [],
+      "missing": [],
+      "extra": [],
+      "status": "MATCH"
+    },
+    "maple": {
+      "original_rows": 45,
+      "replay_rows": 45,
+      "matched": 45,
+      "mismatches": [],
+      "missing": [],
+      "extra": [],
+      "status": "MATCH"
+    },
+    "near": {
+      "original_rows": 77,
+      "replay_rows": 73,
+      "matched": 73,
+      "mismatches": [],
+      "missing": [],
+      "extra": [],
+      "status": "MATCH"
+    },
+    "phala": {
+      "original_rows": 173,
+      "replay_rows": 173,
+      "matched": 173,
+      "mismatches": [],
+      "missing": [],
+      "extra": [],
+      "status": "MATCH"
+    },
+    "venice": {
+      "original_rows": 62,
+      "replay_rows": 62,
+      "matched": 62,
+      "mismatches": [],
+      "missing": [],
+      "extra": [],
+      "status": "MATCH"
+    }
+  },
+  "failures": 0
+}

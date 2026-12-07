@@ -1,0 +1,85 @@
+import { gcm } from '@noble/ciphers/aes.js'
+import { hkdf } from '@noble/hashes/hkdf.js'
+import { sha256 } from '@noble/hashes/sha2.js'
+import { ec as EC } from 'elliptic'
+
+const HKDF_INFO = new TextEncoder().encode('ecdsa_encryption')
+
+function hexToBytes(hex) {
+  const h = hex.startsWith('0x') ? hex.slice(2) : hex
+  const bytes = new Uint8Array(h.length / 2)
+  for (let i = 0; i < bytes.length; i++) {
+    bytes[i] = parseInt(h.substring(i * 2, i * 2 + 2), 16)
+  }
+  return bytes
+}
+
+function isHexEncrypted(s) {
+  // Minimum: ephemeral_pub (65) + nonce (12) + tag (16) = 93 bytes = 186 hex chars
+  if (s.length < 186) return false
+  return /^[0-9a-fA-F]+$/.test(s)
+}
+
+function decryptChunk(ciphertextHex, clientPrivateKey) {
+  const raw = hexToBytes(ciphertextHex)
+
+  // Parse components
+  const serverEphemeralPubKey = raw.slice(0, 65)
+  const nonce = raw.slice(65, 65 + 12)
+  const ciphertext = raw.slice(65 + 12)
+
+  // ECDH with server's ephemeral key
+  const ec = new EC('secp256k1')
+  const clientKey = ec.keyFromPrivate(Buffer.from(clientPrivateKey))
+  const serverKey = ec.keyFromPublic(Buffer.from(serverEphemeralPubKey))
+  const sharedSecret = clientKey.derive(serverKey.getPublic())
+  const sharedSecretBytes = new Uint8Array(sharedSecret.toArray('be', 32))
+
+  // Derive AES key
+  const aesKey = hkdf(sha256, sharedSecretBytes, undefined, HKDF_INFO, 32)
+
+  // Decrypt
+  const cipher = gcm(aesKey, nonce)
+  const plaintext = cipher.decrypt(ciphertext)
+
+  return new TextDecoder().decode(plaintext)
+}
+
+// Process streaming response
+async function processE2EEStream(response, clientPrivateKey) {
+  const reader = response.body.getReader()
+  const decoder = new TextDecoder()
+  let fullContent = ''
+
+  while (true) {
+    const { done, value } = await reader.read()
+    if (done) break
+
+    const text = decoder.decode(value)
+    const lines = text.split('\n')
+
+    for (const line of lines) {
+      if (!line.startsWith('data: ')) continue
+      const data = line.slice(6)
+      if (data === '[DONE]') continue
+
+      try {
+        const chunk = JSON.parse(data)
+        const content = chunk.choices?.[0]?.delta?.content
+
+        if (content && isHexEncrypted(content)) {
+          const decrypted = decryptChunk(content, clientPrivateKey)
+          fullContent += decrypted
+          process.stdout.write(decrypted) // Real-time output
+        } else if (content) {
+          fullContent += content
+          process.stdout.write(content)
+        }
+      } catch (e) {
+        // Skip malformed chunks
+      }
+    }
+  }
+
+  return fullContent
+}

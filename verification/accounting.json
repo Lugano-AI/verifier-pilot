@@ -1,0 +1,101 @@
+{
+  "generated_at": "2026-12-07T18:37:25.530Z",
+  "providers": {
+    "tinfoil": {
+      "original_rows": 50,
+      "replay_rows": 50,
+      "replayed": 40,
+      "carried": 10,
+      "live_only": 0,
+      "omitted": 0,
+      "carried_keys": [
+        "stale:default_7_day_policy|send",
+        "baseline/quickstart|send",
+        "replayed:different_nonce/quickstart|send",
+        "replayed:nonce_field_rewritten/quickstart|send",
+        "altered:measurement_byte/quickstart|send",
+        "altered:quote_byte/quickstart|send",
+        "altered:signature_byte/quickstart|send",
+        "altered:crypto_material_hpke_key/quickstart|send",
+        "altered:crypto_material_hpke_key_rehashed/quickstart|send",
+        "altered:crypto_material_tls_key_rehashed/quickstart|send"
+      ],
+      "live_only_keys": [],
+      "omitted_keys": [],
+      "status": "OK"
+    },
+    "maple": {
+      "original_rows": 45,
+      "replay_rows": 45,
+      "replayed": 41,
+      "carried": 4,
+      "live_only": 0,
+      "omitted": 0,
+      "carried_keys": [
+        "relay|verdict",
+        "v2:baseline|send",
+        "v2:stale, v2:altered|send",
+        "relay|send"
+      ],
+      "live_only_keys": [],
+      "omitted_keys": [],
+      "status": "OK"
+    },
+    "near": {
+      "original_rows": 77,
+      "replay_rows": 73,
+      "replayed": 68,
+      "carried": 5,
+      "live_only": 4,
+      "omitted": 0,
+      "carried_keys": [
+        "stale:old_model_report_own_nonce|send",
+        "stale:old_gateway_report_own_nonce|send",
+        "stale:old_gateway_report_own_nonce(clock +25 days)|send",
+        "stale:old_gateway_report_own_nonce(clock +31 days)|send",
+        "baseline(NodeInferenceClient from @nearai/inference-sdk/node, TLS-pinned default)|send"
+      ],
+      "live_only_keys": [
+        "baseline:gateway|verdict",
+        "baseline:model|verdict",
+        "relay:cpu_deepseekA_gpu_qwenD|verdict",
+        "relay:cpu_qwenD_gpu_deepseekA|verdict"
+      ],
+      "omitted_keys": [],
+      "status": "OK"
+    },
+    "phala": {
+      "original_rows": 173,
+      "replay_rows": 173,
+      "replayed": 172,
+      "carried": 1,
+      "live_only": 0,
+      "omitted": 0,
+      "carried_keys": [
+        "baseline:dstack-verifier oneshot on fixtures/tdx-lite-attestation.json|verdict"
+      ],
+      "live_only_keys": [],
+      "omitted_keys": [],
+      "status": "OK"
+    },
+    "venice": {
+      "original_rows": 62,
+      "replay_rows": 62,
+      "replayed": 62,
+      "carried": 0,
+      "live_only": 0,
+      "omitted": 0,
+      "carried_keys": [],
+      "live_only_keys": [],
+      "omitted_keys": [],
+      "status": "OK"
+    }
+  },
+  "totals": {
+    "replayed": 383,
+    "carried": 20,
+    "live_only": 4,
+    "omitted": 0
+  },
+  "failures": 0
+}

@@ -1,0 +1,1 @@
+crypto_material item 'hpke' data first hex digit a -> 1 (ac4680dc87a1... -> 1c4680dc87a1...), section re-encoded in canonical base64. The endorsed hash and report_data were left as they were.
